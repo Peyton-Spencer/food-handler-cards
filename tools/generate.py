@@ -8,6 +8,12 @@ import html, os, sys
 SITE_URL = os.environ.get("SITE_URL", "https://foodhandlerguide.com").rstrip("/")
 CHECKED = "Dec 5, 2026"
 SITE_NAME = "Food Handler Card Rules"
+# Public Cloudflare Web Analytics (RUM) site token for foodhandlerguide.com
+BEACON_TOKEN = "02e2e7302e8b4b87b4a2e4eaf7ecc780"
+BEACON = (
+    "<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+    "data-cf-beacon='{\"token\": \"%s\"}'></script>" % BEACON_TOKEN
+)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def esc(s): return html.escape(s, quote=True)
@@ -42,6 +48,7 @@ def page(path, title, desc, body, depth):
 <footer class="site"><div class="wrap">
 <p>Independent information site. Not a government agency and not affiliated with any health department or training provider. Rules change; confirm with your local health department before you pay for anything. Data last checked {CHECKED}. <a href="{up}about/index.html">How we check</a>.</p>
 </div></footer>
+{BEACON}
 </body>
 </html>
 """
@@ -137,6 +144,9 @@ about = f"""
 
 <h2>Not legal advice</h2>
 <p>This is general information, not legal or compliance advice. The health department that inspects your workplace has the final say.</p>
+
+<h2>Privacy</h2>
+<p>This site uses Cloudflare Web Analytics, which does not use cookies.</p>
 """
 page("about/index.html", f"About and method | {SITE_NAME}",
      "How this food handler card directory sources its data, what 'not yet checked' means, and its affiliate disclosure.", about, 1)
