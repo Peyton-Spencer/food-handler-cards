@@ -10,6 +10,10 @@ tableSources:
     url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113948
 checked: 2026-12-05
 page: true
+fips: "06"
+localNote:
+  title: Check your county first
+  text: 'Riverside, San Diego and San Bernardino counties run their own food handler programs, and the state card below does <strong>not</strong> count there. Work in one of them and you need that county''s card, with its own deadline, price and validity. Everywhere else in California, including Los Angeles County, the state rules on this page apply.'
 related: [oregon, washington, new-mexico]
 title: "California food handler card: rules, cost, validity, county exceptions (checked Dec 2026)"
 description: "California food handler card rules from official sources: 30 days to get it, valid 3 years, employer pays, and the three counties (San Diego, San Bernardino, Riverside) that use their own cards."
@@ -103,7 +107,7 @@ The statute has conditions on several of these. Read the [full text][hsc] if you
 - **State card:** providers set their own prices. The statute requires at least one course and exam, card included, that costs **$15 or less**. If none is available at that price, the card requirement does not apply ([HSC 113948(h)(2)][hsc]). We do not list provider prices here because we have not verified any from an official source.
 - **San Bernardino County:** $22 for training and test, every three years ([county page][sb]; [county SB 476 FAQ][sb476]).
 - **San Diego County:** a county training packet is $2.00 at the county office; fees for county-authorized schools are set by each school ([county page][sd]).
-- **Riverside County:** the county says there is an exam fee ([county PDF][rivpdf]). The amount is set in the county fee ordinance, which we have not read, so: not verified.
+- **Riverside County:** $28.00 for the online training and exam or the in-person exam ([county page][riv]).
 - **Who pays:** since Jan 1, 2024 California employers must cover training costs ([113948(i)][hsc]). San Bernardino County confirms this applies to its $22 card ([FAQ][sb476]).
 
 ## County exceptions
@@ -113,7 +117,7 @@ The state law does not apply to food handlers covered by a local program that to
 <div class="tablewrap"><table class="status">
 <thead><tr><th>County</th><th>What counts</th><th>Deadline</th><th>Valid for</th><th>Source</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="/states/california/san-diego/">San Diego</a></th><td>A food handler card from a county-authorized training school, or a County of San Diego food handler test given by a certified food safety manager. "Not all courses in California are accepted here."</td><td>not verified (not on the county page we read)</td><td>3 years; renewal is a 3-hour course and test from an approved school</td><td><a href="https://www.sandiegocounty.gov/content/sdc/deh/fhd/food/foodhandler.html" rel="noopener">County of San Diego</a></td></tr>
+<tr><th scope="row"><a href="/states/california/san-diego/">San Diego</a></th><td>A food handler card from a county-authorized training school, or a County of San Diego food handler test given by a certified food safety manager. "Not all courses in California are accepted here."</td><td>Up to 10 days: the County Code lets an employer use a food handler for the first ten days of employment before they pass the county test (<a href="https://www.sandiegocounty.gov/content/dam/sdc/deh/fhd/food/pdf/publications_fhtrng.pdf" rel="noopener">County Code 61.114(a)</a>)</td><td>3 years; renewal is a 3-hour course and test from an approved school</td><td><a href="https://www.sandiegocounty.gov/content/sdc/deh/fhd/food/foodhandler.html" rel="noopener">County of San Diego</a></td></tr>
 <tr><th scope="row"><a href="/states/california/san-bernardino/">San Bernardino</a></th><td>Only a card from San Bernardino County Environmental Health Services. Cards from other counties, programs or companies are not accepted. Online training and test: 40 questions, you may miss at most 8, two attempts per payment.</td><td>14 calendar days from start of employment</td><td>3 years (the county fee is "every three years")</td><td><a href="https://ehs.sbcounty.gov/food-handlers-managers/" rel="noopener">county page</a>, <a href="https://ehs.sbcounty.gov/faq-category/food-handlers/" rel="noopener">FAQ</a>, <a href="https://www.sbcounty.gov/uploads/dph/EHS/Programs/Food/FoodFacilities/sb-476-faq.pdf" rel="noopener">SB 476 FAQ</a></td></tr>
 <tr><th scope="row"><a href="/states/california/riverside/">Riverside</a></th><td>Only the Riverside County Food Handler Certificate is valid to work in Riverside County. Take the county online exam through the county website link, or in person at a county Environmental Health office with photo ID (50-question exam, 35 correct to pass).</td><td>7 days from beginning employment</td><td>2 years</td><td><a href="https://rivcoeh.org/food-handler-certification" rel="noopener">county page</a>, <a href="https://rivcoeh.org/sites/g/files/aldnop361/files/2026-04/Food-Handler-Certification.pdf" rel="noopener">county PDF (rev 03/2022)</a></td></tr>
 </tbody></table></div>
@@ -130,21 +134,21 @@ California's health department says the courses must come from an ANSI-accredite
 
 The County of San Diego lists these providers with their ANSI IDs on its [food handler page][sd] (read Dec 5, 2026). The county warns that not every California-approved course is accepted in San Diego County, so confirm on that page before you pay. The list is also on our [San Diego County page](/states/california/san-diego/).
 
-| Provider | ANSI ID (as listed) |
-| --- | --- |
-| 1 AAA Food Handler | 8952 |
-| AboveTraining / StateFoodSafety.com | 1020 |
-| EduClasses | 1135 |
-| FoodSafePal | 9176 |
-| My FoodServiceLicense | 9154 |
-| National Registry of Food Safety Professionals | 0656 |
-| Responsible Training / Safeway Certifications, LLC | 1042 |
-| ServSafe / National Restaurant Association | 0655 |
-| The Always Food Safety Company, LLC | 1203 |
-| Trust20 | 9065 |
-| Userve | 9064 |
-| World Food Safety Organization | 9129 |
-| 360training.com, Inc. (Learn2Serve) | 0975 |
+| Provider | ANSI ID (as listed) | Website (as listed by the county) |
+| --- | --- | --- |
+| 1 AAA Food Handler | 8952 | <a href="http://www.aaafoodhandler.com" rel="nofollow noopener">aaafoodhandler.com</a> |
+| AboveTraining / StateFoodSafety.com | 1020 | <a href="http://www.statefoodsafety.com" rel="nofollow noopener">statefoodsafety.com</a> |
+| EduClasses | 1135 | <a href="http://www.educlasses.org" rel="nofollow noopener">educlasses.org</a> |
+| FoodSafePal | 9176 | <a href="https://foodsafepal.com" rel="nofollow noopener">foodsafepal.com</a> |
+| My FoodServiceLicense | 9154 | <a href="https://myfoodservicelicense.com" rel="nofollow noopener">myfoodservicelicense.com</a> |
+| National Registry of Food Safety Professionals | 0656 | <a href="http://www.nrfsp.com" rel="nofollow noopener">nrfsp.com</a> |
+| Responsible Training / Safeway Certifications, LLC | 1042 | <a href="http://www.responsibletraining.com" rel="nofollow noopener">responsibletraining.com</a> |
+| ServSafe / National Restaurant Association | 0655 | <a href="http://www.servsafe.com" rel="nofollow noopener">servsafe.com</a> |
+| The Always Food Safety Company, LLC | 1203 | <a href="https://www.alwaysfoodsafe.com" rel="nofollow noopener">alwaysfoodsafe.com</a> |
+| Trust20 | 9065 | <a href="https://trust20.co" rel="nofollow noopener">trust20.co</a> |
+| Userve | 9064 | <a href="https://www.userve.com/us" rel="nofollow noopener">userve.com</a> |
+| World Food Safety Organization | 9129 | <a href="https://academy.worldfoodsafety.org/#/fpm" rel="nofollow noopener">academy.worldfoodsafety.org</a> |
+| 360training.com, Inc. (Learn2Serve) | 0975 | <a href="http://www.learn2serve.com" rel="nofollow noopener">learn2serve.com</a> |
 
 ### San Bernardino and Riverside
 
@@ -161,11 +165,9 @@ No provider list: take the county's own training. San Bernardino sends you to it
 
 ## What we could not verify
 
-- The full list of ANSI-accredited California food handler providers (the official directory would not load for us).
-- San Diego County's new-hire deadline (not on the page we read).
-- Riverside County's exam fee amount.
-- Prices charged by any state-card provider.
-- How the three county programs interact for people who work in more than one jurisdiction.
+- The full list of ANSI-accredited California food handler providers (the official directory would not load for us). Use the ANSI directory link in the [CDPH PDF][cdph] to check a provider before you pay.
+- Prices charged by any state-card provider. Providers set their own; the law guarantees at least one option at $15 or less, paid by your employer.
+- How the three county programs interact for people who work in more than one jurisdiction. Not published; call the county health departments involved (see each county page).
 
 [hsc]: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113948
 [cdph]: https://www.cdph.ca.gov/Programs/CEH/DFDCS/CDPH%20Document%20Library/FDB/FoodSafetyProgram/RetailFood/RetailFoodSafetyTraining.pdf
@@ -174,4 +176,5 @@ No provider list: take the county's own training. San Bernardino sends you to it
 [sb]: https://ehs.sbcounty.gov/food-handlers-managers/
 [sb476]: https://www.sbcounty.gov/uploads/dph/EHS/Programs/Food/FoodFacilities/sb-476-faq.pdf
 [riv]: https://rivcoeh.org/food-handler-certification
+[code]: https://www.sandiegocounty.gov/content/dam/sdc/deh/fhd/food/pdf/publications_fhtrng.pdf
 [rivpdf]: https://rivcoeh.org/sites/g/files/aldnop361/files/2026-04/Food-Handler-Certification.pdf

@@ -1,0 +1,39 @@
+---
+import { ALL_STATES, STATUS_LABEL } from '../lib/site';
+import { statePaths, MAP_CREDIT } from '../lib/geo';
+interface Entry { slug: string; status: keyof typeof STATUS_LABEL; page: boolean }
+interface Props { byName: Record<string, Entry> }
+const { byName } = Astro.props;
+const abbr = Object.fromEntries(ALL_STATES.map((s) => [s.name, s.abbr]));
+const shapes = statePaths();
+const checked = shapes.filter((s) => byName[s.name]);
+const unchecked = shapes.filter((s) => !byName[s.name]);
+---
+<figure class="usmap">
+  <svg viewBox="0 0 975 610" role="group" aria-label="US map: states colored by whether we have checked their food handler card rules">
+    <g class="um-unchecked">
+      {unchecked.map((s) => <path d={s.d} data-name={s.name.toLowerCase()}><title>{s.name}: {STATUS_LABEL.unchecked}</title></path>)}
+    </g>
+    <g class="um-checked">
+      {checked.map((s) => {
+        const e = byName[s.name];
+        const label = `${s.name}: ${STATUS_LABEL[e.status]}${e.page ? ', full guide' : ''}`;
+        return (
+          <a href={e.page ? `/states/${e.slug}/` : `/#st-${e.slug}`} aria-label={`${abbr[s.name]}, ${label}`} class={e.page ? 'um-page' : 'um-row'} data-name={s.name.toLowerCase()}>
+            <title>{label}</title>
+            <path d={s.d} />
+            <text x={s.cx} y={s.cy} dy="0.35em" aria-hidden="true">{abbr[s.name]}</text>
+          </a>
+        );
+      })}
+    </g>
+  </svg>
+  <figcaption>
+    <ul class="legend" aria-label="Legend">
+      <li><i class="sw sw-page"></i>Full guide</li>
+      <li><i class="sw sw-row"></i>Checked (table)</li>
+      <li><i class="sw sw-un"></i>Not yet checked</li>
+    </ul>
+    <p class="map-credit">{MAP_CREDIT}</p>
+  </figcaption>
+</figure>

@@ -1,0 +1,22 @@
+---
+import { countyPaths, MAP_CREDIT } from '../lib/geo';
+interface Props { fips: string; highlight: Record<string, string>; label: string } // county name (e.g. "Riverside") -> href
+const { fips, highlight, label } = Astro.props;
+const shapes = countyPaths(fips, 400, 460);
+const on = shapes.filter((s) => highlight[s.name]);
+const off = shapes.filter((s) => !highlight[s.name]);
+---
+<figure class="countymap">
+  <svg viewBox="0 0 400 460" role="group" aria-label={label}>
+    <g class="cm-off">{off.map((s) => <path d={s.d}><title>{s.name} County: state card</title></path>)}</g>
+    <g class="cm-on">
+      {on.map((s) => (
+        <a href={highlight[s.name]} aria-label={`${s.name} County: own county program`}>
+          <title>{s.name} County: own county program</title>
+          <path d={s.d} />
+        </a>
+      ))}
+    </g>
+  </svg>
+  <figcaption class="map-credit">{MAP_CREDIT}</figcaption>
+</figure>

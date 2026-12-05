@@ -5,6 +5,8 @@ import AnswerBox from '../components/AnswerBox.astro';
 import Faq from '../components/Faq.astro';
 import Sources from '../components/Sources.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
+import Icon from '../components/Icon.astro';
+import { allGuides } from '../lib/guides';
 import { SITE_URL, fmtDate, isoDate, plain } from '../lib/site';
 
 interface Props {
@@ -14,10 +16,16 @@ interface Props {
   headings: { depth: number; slug: string; text: string }[];
   related?: { title: string; links: { href: string; name: string; note?: string }[] }[];
   kicker?: string;
+  /** state slug of this page, so related guides in the same state come first */
+  state?: string;
 }
-const { path, data, crumbs, headings, related = [], kicker } = Astro.props;
+const { path, data, crumbs, headings, related = [], kicker, state } = Astro.props;
 const url = new URL(path, SITE_URL).href;
 const toc = headings.filter((h) => h.depth === 2);
+const guides = (await allGuides())
+  .filter((g) => g.href !== path)
+  .sort((a, b) => Number(b.state === state) - Number(a.state === state));
+const ICON = { 'State guide': 'building', 'County guide': 'pin', Certification: 'card' } as const;
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -56,15 +64,28 @@ if (data.faqs?.length) {
 ---
 <Base title={data.title} description={data.description} path={path} jsonLd={jsonLd} ogType="article">
   <div class="page-head">
-    <div class="wrap">
-      <Breadcrumbs items={crumbs} />
-      {kicker && <p class="kicker">{kicker}</p>}
-      <h1>{data.h1}</h1>
-      <p class="meta">Checked {fmtDate(data.checked)}. Sources are official; every claim below links to one.</p>
+    <div class="wrap page-head-grid">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        {kicker && <p class="kicker kicker-light">{kicker}</p>}
+        <h1>{data.h1}</h1>
+        <p class="meta">Checked {fmtDate(data.checked)}. Sources are official; every claim below links to one.</p>
+      </div>
+      <svg class="head-art" viewBox="0 0 160 120" aria-hidden="true">
+        <rect x="10" y="18" width="140" height="88" rx="12" fill="#f2b53a"/>
+        <rect x="10" y="18" width="140" height="24" rx="12" fill="#e5a21f"/>
+        <rect x="10" y="32" width="140" height="10" fill="#e5a21f"/>
+        <circle cx="44" cy="70" r="15" fill="#0b3b2e"/>
+        <rect x="70" y="58" width="60" height="8" rx="4" fill="#0b3b2e"/>
+        <rect x="70" y="74" width="40" height="8" rx="4" fill="#0b3b2e" opacity=".5"/>
+        <circle cx="132" cy="96" r="20" fill="#fbfaf6"/>
+        <path d="M122 96l7 7 13-14" fill="none" stroke="#0e6b50" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
   </div>
   <div class="wrap guide">
     <div class="guide-main">
+      <slot name="top" />
       <AnswerBox answer={data.answer} checked={data.checked} />
       <article class="prose">
         <slot />
@@ -72,19 +93,42 @@ if (data.faqs?.length) {
       <Faq faqs={data.faqs ?? []} />
       <Sources sources={data.sources} checked={data.checked} />
       {related.map((r) => <RelatedLinks title={r.title} links={r.links} />)}
+      {guides.length > 0 && (
+        <section class="related-guides" aria-labelledby="rg-h">
+          <h2 id="rg-h"><Icon name="book" size={26} />Related guides</h2>
+          <ul>
+            {guides.map((g) => (
+              <li>
+                <a href={g.href}>
+                  <span class="rg-ico"><Icon name={ICON[g.kind]} size={20} /></span>
+                  <span class="rg-text"><span class="rg-kind">{g.kind}</span><span class="rg-name">{g.name}</span>{g.note && <span class="rg-note">{g.note}</span>}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
-    {toc.length > 2 && (
-      <aside class="guide-aside" aria-label="On this page">
-        <div class="toc">
-          <p class="toc-h">On this page</p>
-          <ol>
-            <li><a href="#answer-q">Short answer</a></li>
-            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-            {data.faqs?.length > 0 && <li><a href="#faq-h">Common questions</a></li>}
-            <li><a href="#sources">Sources</a></li>
-          </ol>
-        </div>
-      </aside>
-    )}
+    <aside class="guide-aside" aria-label="On this page">
+      <div class="toc">
+        {toc.length > 2 && (
+          <>
+            <p class="toc-h">On this page</p>
+            <ol>
+              <li><a href="#answer-q">Short answer</a></li>
+              {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+              {data.faqs?.length > 0 && <li><a href="#faq-h">Common questions</a></li>}
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </>
+        )}
+        {guides.length > 0 && (
+          <div class="toc-guides">
+            <p class="toc-h">Related guides</p>
+            <ul>{guides.slice(0, 6).map((g) => <li><a href={g.href}>{g.name}</a></li>)}</ul>
+          </div>
+        )}
+      </div>
+    </aside>
   </div>
 </Base>

@@ -1,6 +1,18 @@
 ---
 import { VERDICT_LABEL } from '../lib/site';
 import CheckedBadge from './CheckedBadge.astro';
+import Icon from './Icon.astro';
+const iconFor = (label: string) => {
+  const l = label.toLowerCase();
+  if (l.includes('deadline') || l.includes('how soon')) return 'clock';
+  if (l.includes('cost') || l.includes('fee') || l.includes('price')) return 'dollar';
+  if (l.includes('how long') || l.includes('time')) return 'timer';
+  if (l.includes('valid') || l.includes('renew')) return 'calendar';
+  if (l.includes('where')) return 'pin';
+  if (l.includes('test') || l.includes('exam') || l.includes('course')) return 'book';
+  if (l.includes('who')) return 'utensils';
+  return 'shield';
+};
 interface Fact { label: string; value: string; source?: string }
 interface Props {
   answer: { question: string; verdict: keyof typeof VERDICT_LABEL; headline: string; facts: Fact[]; points: string[] };
@@ -21,7 +33,7 @@ const { answer, checked } = Astro.props;
   <dl class="facts">
     {answer.facts.map((f) => (
       <div class="fact">
-        <dt>{f.label}</dt>
+        <dt><Icon name={iconFor(f.label)} size={18} />{f.label}</dt>
         <dd><span set:html={f.value} />{f.source && <> <a class="fact-src" href={f.source} rel="noopener">source</a></>}</dd>
       </div>
     ))}

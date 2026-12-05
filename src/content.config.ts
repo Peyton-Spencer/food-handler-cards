@@ -58,6 +58,9 @@ const states = defineCollection({
       checked: z.coerce.date(),
       page: z.boolean().default(false),
       related: z.array(z.string()).default([]), // other state slugs to link to
+      fips: z.string().length(2).optional(), // state FIPS code; enables the county map on the state page (e.g. "06")
+      // Box shown above the answer on the state page when local programs override the state rule. Inline HTML allowed.
+      localNote: z.object({ title: z.string(), text: z.string() }).optional(),
       ...Object.fromEntries(Object.entries(pageFields).map(([k, v]) => [k, v.optional()])),
     })
     .refine((d) => !d.page || (d.title && d.description && d.h1 && d.answer && d.sources), {
@@ -71,6 +74,7 @@ const counties = defineCollection({
   schema: z.object({
     name: z.string(), // "San Diego County"
     state: reference('states'),
+    cities: z.array(z.string()).default([]), // main cities in the county; the home finder maps them to this page
     checked: z.coerce.date(),
     ...pageFields,
   }),

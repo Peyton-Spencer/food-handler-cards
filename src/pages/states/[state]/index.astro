@@ -2,6 +2,8 @@
 import Guide from '../../../layouts/Guide.astro';
 import { getCollection, render } from 'astro:content';
 import { STATUS_LABEL } from '../../../lib/site';
+import CountyMap from '../../../components/CountyMap.astro';
+import Icon from '../../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const states = await getCollection('states', (e) => e.data.page && !e.data.draft);
@@ -24,7 +26,6 @@ const relatedStates = relatedIds
   .filter((s): s is NonNullable<typeof s> => !!s);
 
 const related = [
-  { title: `County guides in ${entry.data.name}`, links: counties.map((c) => ({ href: `/states/${c.id}/`, name: c.data.name, note: c.data.answer.headline })) },
   { title: `Other certifications in ${entry.data.name}`, links: certs.map((c) => ({ href: `/certifications/${c.id}/`, name: c.data.shortName, note: c.data.name })) },
   {
     title: 'Other states we have checked',
@@ -43,6 +44,29 @@ const related = [
   crumbs={[{ name: 'Home', href: '/' }, { name: entry.data.name }]}
   kicker="State guide"
   related={related}
+  state={entry.id}
 >
+  {entry.data.localNote && (
+    <section slot="top" class="local-note" aria-labelledby="local-h">
+      <div class="ln-text">
+        <h2 id="local-h"><Icon name="alert" size={26} />{entry.data.localNote.title}</h2>
+        <p set:html={entry.data.localNote.text} />
+        {counties.length > 0 && (
+          <ul class="ln-links">
+            {counties.map((c) => (
+              <li><a href={`/states/${c.id}/`}><span class="ln-name">{c.data.name}</span><span class="ln-facts">{c.data.answer.facts.filter((f) => /deadline|valid|cost/i.test(f.label)).map((f) => `${f.label}: ${f.value.split(/[;:]/)[0].replace(/\s*\([^)]*\)/g, '').trim()}`).join(' · ')}</span><Icon name="arrow" size={18} /></a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {entry.data.fips && counties.length > 0 && (
+        <CountyMap
+          fips={entry.data.fips}
+          label={`Map of ${entry.data.name} counties; highlighted counties run their own food handler program`}
+          highlight={Object.fromEntries(counties.map((c) => [c.data.name.replace(/ County$/, ''), `/states/${c.id}/`]))}
+        />
+      )}
+    </section>
+  )}
   <Content />
 </Guide>

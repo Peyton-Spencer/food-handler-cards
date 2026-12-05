@@ -27,7 +27,9 @@ src/content/certifications/<slug>.md       TABC, CA RBS, BASSET, food manager...
 src/pages/                     routes: index, about, privacy, disclosure, 404, dynamic state/county/cert pages,
                                og/[...slug].png.ts (generated share images), robots.txt, sitemap.xml
 src/layouts/Guide.astro        shared template for state, county and certification pages
-src/components/                AnswerBox, Breadcrumbs, CheckedBadge, Sources, Faq, StateMap, StatePicker, RelatedLinks
+src/components/                AnswerBox, Breadcrumbs, CheckedBadge, Sources, Faq, UsMap, CountyMap, LocationFinder, Icon, RelatedLinks
+src/lib/geo.ts                 build-time map shapes (us-atlas, U.S. Census boundaries)
+src/lib/guides.ts              list of all guides (related-guides boxes)
 src/lib/site.ts                site constants (name, analytics token, contact), the 50-state list + map grid
 public/                        CNAME, favicon, fonts (copied as-is)
 docs/examples/                 example files to copy (not built)
@@ -56,7 +58,10 @@ Every page is **one Markdown file**. Front matter holds the structured data (ans
    - `answer`: `question` ("Do I need a food handler card in X?"), `verdict` (`yes`/`no`/`depends`/`not-verified`), one-sentence `headline`, and `facts` with labels **Deadline**, **Cost**, **How long it takes**, **Valid for**, **Where to get one** (add `source:` URLs; write `not verified` when the source does not say).
    - `sources`: every official page you used (title + url). Rendered in the Sources section.
    - `faqs`: only questions the sources actually answer. They render on the page and as FAQPage JSON-LD.
-4. Write the body in Markdown. Link each claim inline to its source (reference-style links at the bottom are easiest). Include a `## What we could not verify` section. HTML tables are allowed for complex cells; use `<div class="tablewrap">` around them.
+   - Optional, county files: `cities: [..]` (main cities in that county; the home-page finder sends them to the county page).
+   - Optional, state files: `fips: "06"` (state FIPS code; draws the county map in the "check your county first" box) and `localNote: { title, text }` (box above the answer when county programs override the state rule; the state's county guides are listed under it automatically).
+   - Where the official source does not give a detail, do not write a bare "not verified": say what is missing and where to ask, e.g. `Fee not published; ask Riverside County Environmental Health, (888) 722-4234`.
+4. Write the body in Markdown. Link each claim inline to its source (reference-style links at the bottom are easiest). Include a `## What we could not verify` section. HTML tables are allowed for complex cells; use `<div class="tablewrap">` around them. Provider lists: link a provider's website only if the official source lists that URL (`<a href="..." rel="nofollow noopener">`); otherwise plain text. Never add prices the source does not give.
 5. `npm run build`. Fix anything the schema or the checks report. Optionally `npm run preview` and look at the page.
 6. Commit only the new/changed source files and push to `main`. Actions deploys in about a minute. The page lands in `sitemap-0.xml` automatically with `lastmod` = `checked`.
 

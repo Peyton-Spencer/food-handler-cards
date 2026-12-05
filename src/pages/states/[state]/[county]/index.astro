@@ -35,6 +35,6 @@ const crumbs = [
   { name: entry.data.name },
 ];
 ---
-<Guide path={path} data={entry.data} headings={headings} crumbs={crumbs} kicker={`County guide · ${state.data.name}`} related={related}>
+<Guide path={path} data={entry.data} headings={headings} crumbs={crumbs} kicker={`County guide · ${state.data.name}`} related={related} state={state.id}>
   <Content />
 </Guide>
