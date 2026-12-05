@@ -1,0 +1,37 @@
+---
+import { ALL_STATES } from '../lib/site';
+interface Props { targets: Record<string, string> } // state name -> URL (guide or table row)
+const { targets } = Astro.props;
+---
+<form class="picker" id="picker" role="search" data-targets={JSON.stringify(targets)} action="/#states">
+  <label for="state-q" class="picker-label">Find your state</label>
+  <div class="picker-row">
+    <input id="state-q" name="state" type="search" list="state-list" placeholder="Start typing, e.g. California" autocomplete="off" />
+    <button type="submit">Check rules</button>
+  </div>
+  <datalist id="state-list">
+    {ALL_STATES.map((s) => <option value={s.name} />)}
+  </datalist>
+  <p class="picker-msg" id="picker-msg" role="status" aria-live="polite"></p>
+</form>
+<script>
+  const form = document.getElementById('picker') as HTMLFormElement;
+  const input = document.getElementById('state-q') as HTMLInputElement;
+  const msg = document.getElementById('picker-msg')!;
+  const targets: Record<string, string> = JSON.parse(form.dataset.targets || '{}');
+  const tiles = document.querySelectorAll<HTMLElement>('.tile');
+  const find = (q: string) => Object.keys(targets).find((n) => n.toLowerCase() === q) ;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    tiles.forEach((t) => t.classList.toggle('dim', q.length > 0 && !(t.dataset.name || '').startsWith(q)));
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    if (!q) return;
+    const name = find(q) || Object.keys(targets).find((n) => n.toLowerCase().startsWith(q));
+    if (name) { location.href = targets[name]; return; }
+    msg.textContent = 'No state matches that. Try the full name, e.g. "New Mexico".';
+    document.getElementById('states')?.scrollIntoView();
+  });
+</script>

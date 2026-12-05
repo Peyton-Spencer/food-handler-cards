@@ -1,34 +1,70 @@
-# Food Handler Card Rules
+# foodhandlerguide.com
 
-Plain static site: food handler card rules by state and county, from official sources only. No framework, no build step needed to serve it.
+Food handler card rules by state and county, from official sources only. Built with [Astro](https://astro.build) 7, deployed to GitHub Pages by GitHub Actions. Live at https://foodhandlerguide.com/.
+
+## Commands
+
+```sh
+npm ci              # install (Node >= 22.23.4; CI uses Node 24)
+npm run dev         # local dev server at http://localhost:4321
+npm run build       # build to dist/ AND run tools/check-dist.mjs (fails on missing beacon, SEO tags, broken links, REPLACE text)
+npm run preview     # serve dist/ locally
+```
+
+`dist/` is build output. It is git-ignored and never committed.
+
+## Deploy
+
+Push to `main`. `.github/workflows/deploy.yml` builds with `withastro/action` and publishes to GitHub Pages (Settings > Pages > Source: GitHub Actions). The custom domain comes from `public/CNAME` and the repo's Pages settings; HTTPS is enforced there. A failed build or failed check means nothing deploys and the previous version stays live.
 
 ## Layout
-- `index.html`, `about/`, `states/<state>/index.html`, `404.html` are generated files and are committed, because GitHub Pages serves the repo as-is.
-- `style.css`, `robots.txt`, `sitemap.xml`, `.nojekyll`.
-- `tools/generate.py` is the generator. The data and page text live inside it. Edit it, run it, commit the output.
 
-## Edit and preview
 ```
-python3 tools/generate.py                      # regenerate pages, sitemap, robots
-python3 -m http.server 8000                    # preview at http://localhost:8000
-SITE_URL=https://example.com python3 tools/generate.py   # when the final URL changes
+src/content.config.ts          schemas for every content type (read this first)
+src/content/states/<state>.md  one file per checked state (home table + map; `page: true` = its own page)
+src/content/counties/<state>/<county>.md   county pages  -> /states/<state>/<county>/
+src/content/certifications/<slug>.md       TABC, CA RBS, BASSET, food manager... -> /certifications/<slug>/
+src/pages/                     routes: index, about, privacy, disclosure, 404, dynamic state/county/cert pages,
+                               og/[...slug].png.ts (generated share images), robots.txt, sitemap.xml
+src/layouts/Guide.astro        shared template for state, county and certification pages
+src/components/                AnswerBox, Breadcrumbs, CheckedBadge, Sources, Faq, StateMap, StatePicker, RelatedLinks
+src/lib/site.ts                site constants (name, analytics token, contact), the 50-state list + map grid
+public/                        CNAME, favicon, fonts (copied as-is)
+docs/examples/                 example files to copy (not built)
+tools/check-dist.mjs           post-build checks
+tools/lastmod.mjs              sitemap lastmod = each page's `checked:` date
+tools/generate.py              DEPRECATED stub; exits with an error
 ```
-All internal links are relative, so the same files work under `/<repo>/` and on a custom domain.
 
-## Deploy to GitHub Pages
-1. Push to GitHub on the `main` branch (site files at the repo root).
-2. Repo Settings > Pages > Build and deployment > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. Live URL is the custom domain if a `CNAME` file is present (currently `https://foodhandlerguide.com/`). Otherwise it is `https://<user>.github.io/<repo>/`. First deploy takes a minute or two.
-4. After any change: regenerate, commit, push. Pages redeploys on its own.
+Files or folders under `src/content/` whose name starts with `_` are ignored. `draft: true` also keeps a page out of the build.
 
-## Custom domain (not set up yet, needs owner approval to buy)
-1. Buy the domain at a registrar. Do not add a `CNAME` file until the domain is bought.
-2. Add a file named `CNAME` at the repo root containing only the domain, for example `example.com`. (Or set it in Settings > Pages > Custom domain, which creates the file.)
-3. DNS: for an apex domain add `A` records to GitHub Pages' IPs (see GitHub's docs: "Managing a custom domain for your GitHub Pages site") and a `CNAME` for `www` pointing to `<user>.github.io`. Check the current IPs in those docs, do not copy from old posts.
-4. Tick "Enforce HTTPS" once the certificate is issued.
-5. Re-run the generator with `SITE_URL=https://example.com` so canonical tags and `sitemap.xml` use the new domain, then commit and push.
+## Add a page
+
+Every page is **one Markdown file**. Front matter holds the structured data (answer box, sources, FAQ); the body is the guide text in Markdown. The URL comes from the file path.
+
+1. Read the official sources first. Rules from statutes, state or county health department pages only. Write down the date you read them.
+2. Create the file:
+   - **State with its own page:** `src/content/states/<state-slug>.md` with `page: true`. Copy `src/content/states/california.md` and replace everything.
+     If the state already has a table-only file (e.g. `texas.md`), add `page: true` plus the page fields to that same file. URL: `/states/<state-slug>/`.
+   - **State, table row only:** `src/content/states/<state-slug>.md` with just the table fields (copy `florida.md`). It appears in the home table and map, no page.
+   - **County:** `src/content/counties/<state-slug>/<county-slug>.md` with `state: <state-slug>` (the state file must exist). Copy `src/content/counties/california/riverside.md`. URL: `/states/<state-slug>/<county-slug>/`. The state page and sibling counties link to it automatically.
+   - **Adjacent certification (TABC, CA RBS, BASSET, food manager):** `src/content/certifications/<slug>.md`. Copy `docs/examples/certification.md`. URL: `/certifications/<slug>/`. Set `states: [<state-slug>]` so it cross-links with that state.
+   - Slugs: lowercase, hyphens, e.g. `new-york`, `los-angeles`, `tabc-certification`.
+3. Fill the front matter (schema in `src/content.config.ts`; the build fails if a required field is missing or too long):
+   - `title` (<=100 chars) and `description` (70-200 chars): unique on the site; say the actual answer.
+   - `h1`, `checked: YYYY-MM-DD` (the day you read the sources).
+   - `answer`: `question` ("Do I need a food handler card in X?"), `verdict` (`yes`/`no`/`depends`/`not-verified`), one-sentence `headline`, and `facts` with labels **Deadline**, **Cost**, **How long it takes**, **Valid for**, **Where to get one** (add `source:` URLs; write `not verified` when the source does not say).
+   - `sources`: every official page you used (title + url). Rendered in the Sources section.
+   - `faqs`: only questions the sources actually answer. They render on the page and as FAQPage JSON-LD.
+4. Write the body in Markdown. Link each claim inline to its source (reference-style links at the bottom are easiest). Include a `## What we could not verify` section. HTML tables are allowed for complex cells; use `<div class="tablewrap">` around them.
+5. `npm run build`. Fix anything the schema or the checks report. Optionally `npm run preview` and look at the page.
+6. Commit only the new/changed source files and push to `main`. Actions deploys in about a minute. The page lands in `sitemap-0.xml` automatically with `lastmod` = `checked`.
+
+No invented numbers, listings, prices or reviews. If it is not on an official page, it says "not verified" or the page does not ship.
 
 ## Rules for content
-- Rules come from statutes, state or county health department pages only. Each claim links its source and shows the date it was checked.
+
+- Each claim links its source and the page shows the date it was checked.
 - Anything unconfirmed says "not verified" or "not yet checked". Never guess.
-- No fake reviews, no invented listings or prices. No affiliate links yet; there is a marked placeholder in the California page and in `about/`.
+- No fake reviews, no invented listings or prices. No affiliate links yet; there is a marked placeholder comment in the California page. Update `/disclosure/` before any affiliate link goes live.
+- Every page must keep the Cloudflare Web Analytics beacon (in `src/layouts/Base.astro`) and the footer links; `npm run build` checks this.

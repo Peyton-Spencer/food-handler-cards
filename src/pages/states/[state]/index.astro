@@ -1,0 +1,48 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import { getCollection, render } from 'astro:content';
+import { STATUS_LABEL } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const states = await getCollection('states', (e) => e.data.page && !e.data.draft);
+  return states.map((entry) => ({ params: { state: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const path = `/states/${entry.id}/`;
+
+const allStates = await getCollection('states');
+const counties = (await getCollection('counties', (c) => !c.data.draft && c.data.state.id === entry.id))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+const certs = await getCollection('certifications', (c) => !c.data.draft && c.data.states.includes(entry.id));
+
+const relatedIds = entry.data.related.length
+  ? entry.data.related
+  : allStates.filter((s) => s.id !== entry.id).map((s) => s.id);
+const relatedStates = relatedIds
+  .map((id) => allStates.find((s) => s.id === id))
+  .filter((s): s is NonNullable<typeof s> => !!s);
+
+const related = [
+  { title: `County guides in ${entry.data.name}`, links: counties.map((c) => ({ href: `/states/${c.id}/`, name: c.data.name, note: c.data.answer.headline })) },
+  { title: `Other certifications in ${entry.data.name}`, links: certs.map((c) => ({ href: `/certifications/${c.id}/`, name: c.data.shortName, note: c.data.name })) },
+  {
+    title: 'Other states we have checked',
+    links: relatedStates.map((s) => ({
+      href: s.data.page ? `/states/${s.id}/` : `/#st-${s.id}`,
+      name: s.data.name,
+      note: `${STATUS_LABEL[s.data.status]} · deadline: ${s.data.deadline}`,
+    })),
+  },
+];
+---
+<Guide
+  path={path}
+  data={entry.data}
+  headings={headings}
+  crumbs={[{ name: 'Home', href: '/' }, { name: entry.data.name }]}
+  kicker="State guide"
+  related={related}
+>
+  <Content />
+</Guide>

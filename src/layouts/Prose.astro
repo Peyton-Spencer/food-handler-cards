@@ -1,0 +1,29 @@
+---
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL } from '../lib/site';
+interface Props { title: string; description: string; path: string; h1: string; meta?: string; noindex?: boolean; crumbs?: boolean }
+const { title, description, path, h1, meta, noindex = false, crumbs = true } = Astro.props;
+const jsonLd = crumbs
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: h1, item: new URL(path, SITE_URL).href },
+      ],
+    }]
+  : [];
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd} noindex={noindex}>
+  <div class="page-head">
+    <div class="wrap">
+      {crumbs && <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: h1 }]} />}
+      <h1>{h1}</h1>
+      {meta && <p class="meta">{meta}</p>}
+    </div>
+  </div>
+  <div class="wrap narrow">
+    <article class="prose"><slot /></article>
+  </div>
+</Base>

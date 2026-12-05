@@ -1,0 +1,12 @@
+---
+import { fmtDate } from '../lib/site';
+interface Props { sources: { title: string; url: string }[]; checked: Date }
+const { sources, checked } = Astro.props;
+---
+<section class="sources" id="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources</h2>
+  <p class="meta">Official pages we read. All checked {fmtDate(checked)}. If something here disagrees with the source, the source wins.</p>
+  <ol class="src">
+    {sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a> <span class="src-host">{new URL(s.url).hostname.replace(/^www\./, '')}</span></li>)}
+  </ol>
+</section>

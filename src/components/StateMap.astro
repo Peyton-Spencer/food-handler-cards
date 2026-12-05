@@ -1,0 +1,26 @@
+---
+import { ALL_STATES, STATUS_LABEL } from '../lib/site';
+interface Entry { slug: string; status: keyof typeof STATUS_LABEL; page: boolean }
+interface Props { byName: Record<string, Entry> }
+const { byName } = Astro.props;
+---
+<div class="map-wrap">
+  <ul class="tilemap" aria-label="Map of US states by food handler card status">
+    {ALL_STATES.map((s) => {
+      const e = byName[s.name];
+      const status = e ? e.status : 'unchecked';
+      const label = `${s.name}: ${STATUS_LABEL[status]}${e?.page ? ', full guide' : ''}`;
+      const href = e ? (e.page ? `/states/${e.slug}/` : `/#st-${e.slug}`) : null;
+      return (
+        <li class={`tile s-${status}${e?.page ? ' has-page' : ''}`} style={`grid-column:${s.col + 1};grid-row:${s.row + 1}`} data-name={s.name.toLowerCase()}>
+          {href ? <a href={href} title={label}>{s.abbr}<span class="sr"> {label}</span></a> : <span title={label}>{s.abbr}<span class="sr"> {label}</span></span>}
+        </li>
+      );
+    })}
+  </ul>
+  <ul class="legend" aria-label="Legend">
+    <li><i class="sw s-required"></i>Required (checked)</li>
+    <li><i class="sw s-required has-page-sw"></i>Full guide</li>
+    <li><i class="sw s-unchecked"></i>Not yet checked</li>
+  </ul>
+</div>

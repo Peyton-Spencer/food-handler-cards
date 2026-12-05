@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import StateMap from '../components/StateMap.astro';
+import StatePicker from '../components/StatePicker.astro';
+import CheckedBadge from '../components/CheckedBadge.astro';
+import { getCollection } from 'astro:content';
+import { ALL_STATES, STATUS_LABEL, SITE_NAME, SITE_URL, fmtDate, slugify } from '../lib/site';
+
+const states = await getCollection('states');
+const counties = await getCollection('counties', (e) => !e.data.draft);
+const certs = await getCollection('certifications', (e) => !e.data.draft);
+const byName = Object.fromEntries(states.map((s) => [s.data.name, s]));
+const mapData = Object.fromEntries(states.map((s) => [s.data.name, { slug: s.id, status: s.data.status, page: s.data.page }]));
+const targets = Object.fromEntries(
+  ALL_STATES.map((s) => {
+    const e = byName[s.name];
+    return [s.name, e?.data.page ? `/states/${e.id}/` : `/#st-${slugify(s.name)}`];
+  }),
+);
+const checkedNames = states.map((s) => s.data.name).sort();
+const nver = checkedNames.length;
+const unchecked = ALL_STATES.filter((s) => !byName[s.name]).sort((a, b) => a.name.localeCompare(b.name));
+const guides = [
+  ...states.filter((s) => s.data.page).map((s) => ({ href: `/states/${s.id}/`, name: s.data.h1!, date: s.data.checked, kind: 'State guide' })),
+  ...counties.map((c) => ({ href: `/states/${c.id}/`, name: c.data.h1, date: c.data.checked, kind: 'County guide' })),
+  ...certs.map((c) => ({ href: `/certifications/${c.id}/`, name: c.data.h1, date: c.data.checked, kind: 'Certification' })),
+];
+const HSC = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113948';
+const sourceCount = new Set([
+  ...states.flatMap((s) => [...s.data.tableSources, ...(s.data.sources ?? [])].map((x) => x.url)),
+  ...counties.flatMap((c) => c.data.sources.map((x) => x.url)),
+  ...certs.flatMap((c) => c.data.sources.map((x) => x.url)),
+]).size;
+const newest = new Date(Math.max(...states.map((s) => s.data.checked.getTime())));
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, publisher: { '@id': `${SITE_URL}/#org` } },
+];
+---
+<Base
+  title={`${SITE_NAME}: who needs a card, which one counts, by state`}
+  description="Official-source food handler card rules by state and county: who needs one, deadlines, validity, cost and which providers are accepted. Every row linked and dated."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker kicker-light">Official sources only &middot; every claim dated</p>
+        <h1>Do you need a food handler card, and which one counts?</h1>
+        <p class="lead">A food handler card (also called a food handler permit or certificate) is the short food safety course and test that many states and counties make restaurant and other food workers pass. Where you get it matters: some places only accept their own county card, and a cheap online card from the wrong provider can be worthless.</p>
+        <StatePicker targets={targets} />
+        <ul class="hero-stats">
+          <li><strong>{nver}</strong> of 50 states checked</li>
+          <li><strong>{guides.length}</strong> full guides</li>
+          <li><strong>{sourceCount}</strong> official sources cited</li>
+        </ul>
+      </div>
+      <div class="hero-map card">
+        <div class="card-head"><p class="card-title">Where we have checked</p><CheckedBadge date={newest} label="Updated" /></div>
+        <StateMap byName={mapData} />
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap home">
+    <section class="intro-cards">
+      <div class="card">
+        <h2>How this site works</h2>
+        <p>This site collects the rules from official sources only: state statutes, state health department pages and county health department pages. Every row below links to the source, and every claim has a check date. Anything we have not verified says <strong>not yet checked</strong>. We do not guess.</p>
+      </div>
+      <div class="card">
+        <h2>Who usually needs one</h2>
+        <p>It depends on the state, and sometimes the county. Where a rule exists it usually covers people who prepare, store or serve food. The details (who is exempt, how many days you get after hire) are written into each jurisdiction's own rule. Examples from the sources we checked:</p>
+        <ul>
+          <li>California covers food handlers at food facilities, and exempts groups such as grocery store employees, public and private school cafeterias and certified farmers' markets (<a href={HSC} rel="noopener">HSC 113948(d)-(e)</a>).</li>
+          <li>New Mexico exempts, among others, people who only handle non-TCS foods and people with a valid Certified Food Protection Manager certification (<a href="https://www.env.nm.gov/foodprogram/food-handler-and-food-manager-training/" rel="noopener">NMED</a>).</li>
+          <li>Oregon accepts a valid food manager certificate in place of a food handler card (<a href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/FOODSAFETY/Pages/cert.aspx" rel="noopener">OHA</a>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guides-sec" aria-labelledby="guides-h">
+      <h2 id="guides-h">Full guides</h2>
+      <p>County by county pages for other states will follow, only when we can source them.</p>
+      <ul class="guide-cards">
+        {guides.map((g) => (
+          <li><a class="guide-card" href={g.href}><span class="gc-kind">{g.kind}</span><span class="gc-name">{g.name}</span><span class="gc-date">Checked {fmtDate(g.date)}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="states" class="table-sec" aria-labelledby="table-h">
+      <h2 id="table-h">State status table</h2>
+      <p>{nver} of 50 states checked so far: {checkedNames.join(', ')}. The other {50 - nver} say "not yet checked". We add more over time. A cell that says "not verified" means that one detail was not on the official page we read.</p>
+      <div class="tablewrap">
+        <table class="status compare">
+          <thead><tr><th scope="col">State</th><th scope="col">What the official source says</th><th scope="col">Deadline</th><th scope="col">Card valid for</th><th scope="col">Official source</th><th scope="col">Checked</th></tr></thead>
+          <tbody>
+            {states.slice().sort((a, b) => a.data.name.localeCompare(b.data.name)).map((e) => {
+              const d = e.data;
+              return (
+                <tr id={`st-${e.id}`}>
+                  <th scope="row">
+                    {d.page ? <a href={`/states/${e.id}/`}>{d.name}</a> : d.name}
+                    <span class={`chip s-${d.status}`}>{STATUS_LABEL[d.status]}</span>
+                  </th>
+                  <td>{d.summary}</td>
+                  <td class={d.deadline === 'not verified' ? 'nv' : ''}>{d.deadline}</td>
+                  <td class={d.validFor === 'not verified' ? 'nv' : ''}>{d.validFor}</td>
+                  <td>{d.tableSources.map((t, i) => <>{i > 0 && <br />}<a href={t.url} rel="noopener">{t.title}</a></>)}</td>
+                  <td class="nowrap">{fmtDate(d.checked)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <h3 id="not-checked">Not yet checked ({unchecked.length})</h3>
+      <p class="meta">No claim either way for these yet. Check with the state or county health department.</p>
+      <ul class="nc-list">
+        {unchecked.map((s) => <li id={`st-${slugify(s.name)}`}>{s.name}</li>)}
+      </ul>
+    </section>
+
+    <section class="card trust" aria-labelledby="trust-h">
+      <h2 id="trust-h">Why trust this</h2>
+      <p>You should not, blindly. Open the source link, check the date, and call your health department if money or a job depends on it. See <a href="/about/">About &amp; method</a> for how we collect and check the data, and what we disclose.</p>
+    </section>
+  </div>
+</Base>

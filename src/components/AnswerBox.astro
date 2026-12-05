@@ -1,0 +1,35 @@
+---
+import { VERDICT_LABEL } from '../lib/site';
+import CheckedBadge from './CheckedBadge.astro';
+interface Fact { label: string; value: string; source?: string }
+interface Props {
+  answer: { question: string; verdict: keyof typeof VERDICT_LABEL; headline: string; facts: Fact[]; points: string[] };
+  checked: Date;
+}
+const { answer, checked } = Astro.props;
+---
+<section class="answer" aria-labelledby="answer-q">
+  <div class="answer-top">
+    <p class="eyebrow">Short answer</p>
+    <CheckedBadge date={checked} />
+  </div>
+  <h2 id="answer-q" class="answer-q">{answer.question}</h2>
+  <p class="answer-verdict">
+    <span class={`verdict verdict-${answer.verdict}`}>{VERDICT_LABEL[answer.verdict]}</span>
+    <span class="answer-headline">{answer.headline}</span>
+  </p>
+  <dl class="facts">
+    {answer.facts.map((f) => (
+      <div class="fact">
+        <dt>{f.label}</dt>
+        <dd><span set:html={f.value} />{f.source && <> <a class="fact-src" href={f.source} rel="noopener">source</a></>}</dd>
+      </div>
+    ))}
+  </dl>
+  {answer.points.length > 0 && (
+    <ul class="answer-points">
+      {answer.points.map((p) => <li set:html={p} />)}
+    </ul>
+  )}
+  <p class="answer-foot"><a href="#sources">Jump to sources</a></p>
+</section>

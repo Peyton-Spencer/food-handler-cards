@@ -1,0 +1,22 @@
+{
+  "name": "foodhandlerguide",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node tools/check-dist.mjs",
+    "preview": "astro preview",
+    "check": "node tools/check-dist.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/inter": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.14",
+    "satori": "^0.64.3"
+  }
+}

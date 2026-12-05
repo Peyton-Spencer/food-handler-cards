@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import { SITE_NAME, SITE_URL, CONTACT_EMAIL, BEACON_TOKEN, fmtDate, ogPath } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** URL path with leading and trailing slash, e.g. "/states/california/" */
+  path: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+}
+const { title, description, path, jsonLd = [], noindex = false, ogType = 'website' } = Astro.props;
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = new URL(ogPath(path), SITE_URL).href;
+
+// Newest check date across all content, for the footer line.
+const all = [
+  ...(await getCollection('states')),
+  ...(await getCollection('counties', (e) => !e.data.draft)),
+  ...(await getCollection('certifications', (e) => !e.data.draft)),
+];
+const newest = new Date(Math.max(...all.map((e) => e.data.checked.getTime())));
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#org`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  email: CONTACT_EMAIL,
+};
+const ld = [org, ...jsonLd];
+const beacon = JSON.stringify({ token: BEACON_TOKEN });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:site_name" content={SITE_NAME}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:type" content={ogType}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<link rel="sitemap" href="/sitemap-index.xml">
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label={`${SITE_NAME}, home`}>
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="4" fill="#f2b53a"/><rect x="6" y="11" width="9" height="2.6" rx="1.3" fill="#0b3b2e"/><rect x="6" y="16" width="6" height="2.6" rx="1.3" fill="#0b3b2e" opacity=".55"/><path d="M18.5 16.5l3 3 5.5-6.5" fill="none" stroke="#0b3b2e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>{SITE_NAME}</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#states">States</a>
+      <a href="/states/california/">California</a>
+      <a href="/about/">About &amp; method</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <slot />
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">{SITE_NAME}</p>
+        <p>Independent information site. Not a government agency and not affiliated with any health department or training provider. Rules change; confirm with your local health department before you pay for anything. Data last checked {fmtDate(newest)}. <a href="/about/">How we check</a>.</p>
+      </div>
+      <div>
+        <p class="foot-h">Site</p>
+        <ul class="foot-links">
+          <li><a href="/about/">About &amp; method</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/disclosure/">Affiliate disclosure</a></li>
+          <li>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beacon}></script>
+</body>
+</html>

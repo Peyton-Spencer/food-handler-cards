@@ -1,0 +1,40 @@
+---
+import Guide from '../../../../layouts/Guide.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const counties = await getCollection('counties', (e) => !e.data.draft);
+  return counties.map((entry) => {
+    const [state, county] = entry.id.split('/');
+    if (!county || state !== entry.data.state.id) {
+      throw new Error(`County file ${entry.id} must live at counties/${entry.data.state.id}/<county>.md`);
+    }
+    return { params: { state, county }, props: { entry } };
+  });
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const state = await getEntry(entry.data.state);
+if (!state) throw new Error(`Unknown state for ${entry.id}`);
+const path = `/states/${entry.id}/`;
+const siblings = (await getCollection('counties', (c) => !c.data.draft && c.data.state.id === state.id && c.id !== entry.id))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+const related = [
+  {
+    title: `More in ${state.data.name}`,
+    links: [
+      ...(state.data.page ? [{ href: `/states/${state.id}/`, name: `${state.data.name} statewide rules`, note: state.data.answer?.headline }] : []),
+      ...siblings.map((c) => ({ href: `/states/${c.id}/`, name: c.data.name, note: c.data.answer.headline })),
+    ],
+  },
+];
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: state.data.name, href: state.data.page ? `/states/${state.id}/` : `/#st-${state.id}` },
+  { name: entry.data.name },
+];
+---
+<Guide path={path} data={entry.data} headings={headings} crumbs={crumbs} kicker={`County guide · ${state.data.name}`} related={related}>
+  <Content />
+</Guide>

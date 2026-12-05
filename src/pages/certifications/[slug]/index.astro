@@ -1,0 +1,36 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const certs = await getCollection('certifications', (e) => !e.data.draft);
+  return certs.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const path = `/certifications/${entry.id}/`;
+const states = await getCollection('states');
+const others = await getCollection('certifications', (c) => !c.data.draft && c.id !== entry.id);
+const KIND = { 'alcohol-server': 'Alcohol server certification', 'food-manager': 'Food manager certification', other: 'Certification' } as const;
+
+const related = [
+  {
+    title: 'Food handler rules in the same state',
+    links: entry.data.states
+      .map((id) => states.find((s) => s.id === id))
+      .filter((s): s is NonNullable<typeof s> => !!s)
+      .map((s) => ({ href: s.data.page ? `/states/${s.id}/` : `/#st-${s.id}`, name: `${s.data.name} food handler card`, note: s.data.summary })),
+  },
+  { title: 'Other certifications', links: others.map((c) => ({ href: `/certifications/${c.id}/`, name: c.data.shortName, note: c.data.name })) },
+];
+---
+<Guide
+  path={path}
+  data={entry.data}
+  headings={headings}
+  crumbs={[{ name: 'Home', href: '/' }, { name: entry.data.shortName }]}
+  kicker={KIND[entry.data.kind]}
+  related={related}
+>
+  <Content />
+</Guide>
