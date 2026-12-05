@@ -7,6 +7,8 @@ import { getCollection } from 'astro:content';
 import { SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../../lib/site';
 
 const rows = (await getCollection('states', (s) => s.data.status === 'not-required')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const nStates = rows.filter((s) => s.data.abbr !== 'DC').length;
+const countLabel = `${nStates} states${rows.some((s) => s.data.abbr === 'DC') ? ' + DC' : ''}`;
 const newest = new Date(Math.max(...rows.map((s) => s.data.checked.getTime())));
 const path = '/states/no-statewide-card/';
 const names = rows.map((s) => s.data.name);
@@ -24,8 +26,8 @@ const jsonLd = [
 ];
 ---
 <Base
-  title={`States with no food handler card requirement (${rows.length} checked) | ${SITE_NAME}`}
-  description={`${rows.length} states where state law sets no food handler card for workers, each with the official rule we read and its manager certification rule. Checked ${fmtDate(newest)}.`}
+  title={`States with no food handler card requirement (${countLabel} checked) | ${SITE_NAME}`}
+  description={`${countLabel}: places where state law sets no food handler card for workers, each with the official rule we read and its manager certification rule. Checked ${fmtDate(newest)}.`}
   path={path}
   jsonLd={jsonLd}
 >
@@ -33,7 +35,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'States with no statewide card' }]} />
       <h1>States with no statewide food handler card</h1>
-      <p class="meta">{rows.length} states checked against their official rules. Last checked {fmtDate(newest)}.</p>
+      <p class="meta">{countLabel} checked against their official rules. Last checked {fmtDate(newest)}.</p>
     </div>
   </div>
   <div class="wrap prose">
