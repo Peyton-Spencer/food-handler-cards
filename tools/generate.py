@@ -47,7 +47,7 @@ def page(path, title, desc, body, depth):
 </main>
 <footer class="site"><div class="wrap">
 <p>Independent information site. Not a government agency and not affiliated with any health department or training provider. Rules change; confirm with your local health department before you pay for anything. Data last checked {CHECKED}. <a href="{up}about/index.html">How we check</a>.</p>
-<p class="foot2"><a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}disclosure/index.html">Affiliate disclosure</a> &middot; Contact: coming soon</p>
+<p class="foot2"><a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}disclosure/index.html">Affiliate disclosure</a> &middot; Contact: <a href="mailto:contact@foodhandlerguide.com">contact@foodhandlerguide.com</a></p>
 </div></footer>
 {BEACON}
 </body>
@@ -141,7 +141,7 @@ about = f"""
 <p>This site has <strong>no affiliate links today</strong>. The full policy, and how links will be marked if that changes, is on the <a href="../disclosure/index.html">affiliate disclosure page</a>.</p>
 
 <h2>Corrections</h2>
-<p>If you find a rule that is out of date or wrong, we want to know, with a link to the official source you saw. <strong>Contact: coming soon.</strong> There is no public contact address yet, and we will not list one until it is real.</p>
+<p>If you find a rule that is out of date or wrong, we want to know, with a link to the official source you saw. Email <a href="mailto:contact@foodhandlerguide.com">contact@foodhandlerguide.com</a>.</p>
 
 <h2>Not legal advice</h2>
 <p>This is general information, not legal or compliance advice. The health department that inspects your workplace has the final say.</p>
@@ -292,7 +292,7 @@ privacy = f"""
 <p>This site is not directed at children under 13 and does not knowingly collect their information.</p>
 
 <h2>Contact</h2>
-<p>Contact: coming soon. There is no public contact address yet.</p>
+<p>Questions or corrections: email <a href="mailto:contact@foodhandlerguide.com">contact@foodhandlerguide.com</a>.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes we will update this page and its date.</p>
