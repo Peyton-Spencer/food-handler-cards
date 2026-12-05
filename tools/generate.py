@@ -5,7 +5,7 @@ All links are relative so the site works under /<repo>/ and on a custom domain l
 Set SITE_URL for sitemap.xml / canonical tags."""
 import html, os, sys
 
-SITE_URL = os.environ.get("SITE_URL", "https://peyton-spencer.github.io/food-handler-cards").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://foodhandlerguide.com").rstrip("/")
 CHECKED = "Dec 5, 2026"
 SITE_NAME = "Food Handler Card Rules"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,6 +25,10 @@ def page(path, title, desc, body, depth):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canon)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(canon)}">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body>

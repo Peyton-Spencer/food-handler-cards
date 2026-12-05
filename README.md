@@ -18,7 +18,7 @@ All internal links are relative, so the same files work under `/<repo>/` and on 
 ## Deploy to GitHub Pages
 1. Push to GitHub on the `main` branch (site files at the repo root).
 2. Repo Settings > Pages > Build and deployment > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. Live URL: `https://<user>.github.io/<repo>/`. First deploy takes a minute or two.
+3. Live URL is the custom domain if a `CNAME` file is present (currently `https://foodhandlerguide.com/`). Otherwise it is `https://<user>.github.io/<repo>/`. First deploy takes a minute or two.
 4. After any change: regenerate, commit, push. Pages redeploys on its own.
 
 ## Custom domain (not set up yet, needs owner approval to buy)

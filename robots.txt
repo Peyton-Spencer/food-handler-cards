@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://peyton-spencer.github.io/food-handler-cards/sitemap.xml
+Sitemap: https://foodhandlerguide.com/sitemap.xml
