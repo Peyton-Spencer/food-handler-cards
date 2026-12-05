@@ -181,7 +181,7 @@ td.nv { color: #6e4f08; font-style: italic; }
 @keyframes flash { 0% { background: #ffd56b; } 100% { background: var(--accent-soft); } }
 .chip { display: inline-block; margin-top: .35rem; font-size: .82rem; font-weight: 750; padding: .18rem .6rem; border-radius: 999px; }
 .chip.s-required { background: var(--brand-soft); color: #08452f; }
-.chip.s-partial, .chip.s-varies { background: var(--accent-soft); color: #5f4205; }
+.chip.s-partial, .chip.s-varies, .chip.s-per-shift { background: var(--accent-soft); color: #5f4205; }
 .chip.s-not-required { background: #e3e9f3; color: #22395a; }
 .row-guide { display: inline-flex; align-items: center; gap: .3rem; margin-top: .5rem; font-weight: 750; font-size: .95rem; padding: .35rem .7rem; border-radius: 10px; background: var(--brand); color: #fff; text-decoration: none; min-height: 36px; }
 .row-guide:hover { background: var(--brand-deep); color: #fff; }

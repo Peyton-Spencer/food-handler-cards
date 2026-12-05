@@ -4,12 +4,13 @@ export const CONTACT_EMAIL = 'contact@foodhandlerguide.com';
 /** Public Cloudflare Web Analytics (RUM) site token for foodhandlerguide.com */
 export const BEACON_TOKEN = '02e2e7302e8b4b87b4a2e4eaf7ecc780';
 
-export type Status = 'required' | 'partial' | 'not-required' | 'varies';
+export type Status = 'required' | 'partial' | 'not-required' | 'varies' | 'per-shift';
 
 export const STATUS_LABEL: Record<Status | 'unchecked', string> = {
   required: 'Required',
   partial: 'Required in some areas',
   'not-required': 'No state requirement',
+  'per-shift': 'One certified person per shift',
   varies: 'Varies by county',
   unchecked: 'Not yet checked',
 };

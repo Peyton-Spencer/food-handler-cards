@@ -50,7 +50,7 @@ const states = defineCollection({
     .object({
       name: z.string(),
       abbr: z.string().length(2),
-      status: z.enum(['required', 'partial', 'not-required', 'varies']),
+      status: z.enum(['required', 'partial', 'not-required', 'varies', 'per-shift']), // per-shift: one certified person must be on duty, not every worker
       summary: z.string(), // home table: "What the official source says"
       deadline: z.string(),
       validFor: z.string(),

@@ -18,6 +18,7 @@ export const getStaticPaths = (async () => {
     ['privacy', { kicker: 'Privacy', title: 'No cookies, no accounts, no forms', footer: 'Privacy policy' }],
     ['disclosure', { kicker: 'Affiliate disclosure', title: 'No affiliate links today', footer: 'How links would be marked' }],
     ['404', { kicker: 'Not found', title: 'Page not found', footer: '' }],
+    ['states/no-statewide-card', { kicker: 'State list', title: 'States with no statewide food handler card', footer: `${all.filter((s) => s.data.status === 'not-required').length} states checked` }],
     ...states.map((s): [string, Card] => [`states/${s.id}`, { kicker: 'State guide', title: s.data.answer!.question, verdict: v(s.data.answer!), footer: `Checked ${fmtDate(s.data.checked)}` }]),
     ...counties.map((c): [string, Card] => [`states/${c.id}`, { kicker: 'County guide', title: c.data.answer.question, verdict: v(c.data.answer), footer: `Checked ${fmtDate(c.data.checked)}` }]),
     ...certs.map((c): [string, Card] => [`certifications/${c.id}`, { kicker: c.data.shortName, title: c.data.answer.question, verdict: v(c.data.answer), footer: `Checked ${fmtDate(c.data.checked)}` }]),
