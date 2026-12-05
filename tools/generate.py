@@ -47,6 +47,7 @@ def page(path, title, desc, body, depth):
 </main>
 <footer class="site"><div class="wrap">
 <p>Independent information site. Not a government agency and not affiliated with any health department or training provider. Rules change; confirm with your local health department before you pay for anything. Data last checked {CHECKED}. <a href="{up}about/index.html">How we check</a>.</p>
+<p class="foot2"><a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}disclosure/index.html">Affiliate disclosure</a> &middot; Contact: coming soon</p>
 </div></footer>
 {BEACON}
 </body>
@@ -137,16 +138,16 @@ about = f"""
 </ul>
 
 <h2>Affiliate disclosure</h2>
-<p><!-- AFFILIATE DISCLOSURE PLACEHOLDER: replace this paragraph when any affiliate or referral link goes live. Must name the program and say we may earn a commission at no cost to the reader. --> This site has <strong>no affiliate links today</strong>. If that changes, the links will be labeled, this section will name each program, and official lists will still come first. Whether we are paid will never change which providers a government source says are accepted.</p>
+<p>This site has <strong>no affiliate links today</strong>. The full policy, and how links will be marked if that changes, is on the <a href="../disclosure/index.html">affiliate disclosure page</a>.</p>
 
 <h2>Corrections</h2>
-<p>If you find a rule that is out of date or wrong, tell us where you saw the official source. Contact details will be added here once a public contact exists.</p>
+<p>If you find a rule that is out of date or wrong, we want to know, with a link to the official source you saw. <strong>Contact: coming soon.</strong> There is no public contact address yet, and we will not list one until it is real.</p>
 
 <h2>Not legal advice</h2>
 <p>This is general information, not legal or compliance advice. The health department that inspects your workplace has the final say.</p>
 
 <h2>Privacy</h2>
-<p>This site uses Cloudflare Web Analytics, which does not use cookies.</p>
+<p>See the <a href="../privacy/index.html">privacy page</a>.</p>
 """
 page("about/index.html", f"About and method | {SITE_NAME}",
      "How this food handler card directory sources its data, what 'not yet checked' means, and its affiliate disclosure.", about, 1)
@@ -269,11 +270,63 @@ ca = f"""
 page("states/california/index.html", "California food handler card: rules, cost, validity, county exceptions (checked Dec 2026)",
      "California food handler card rules from official sources: 30 days to get it, valid 3 years, employer pays, and the three counties (San Diego, San Bernardino, Riverside) that use their own cards.", ca, 2)
 
+# ---------------------------------------------------------------- privacy
+privacy = f"""
+<h1>Privacy</h1>
+<p class="meta">Last updated {CHECKED}.</p>
+<p>This is a small, static information site. It has no accounts, no logins, no comments, no forms and no newsletter. We do not ask you for personal information, and we do not sell any.</p>
+
+<h2>What we measure</h2>
+<p>We use <strong>Cloudflare Web Analytics</strong> to count visits and see which pages are read. Cloudflare says this product does not use cookies or local storage and does not track you across sites (see {a("https://blog.cloudflare.com/free-privacy-first-analytics-for-a-better-web/", "Cloudflare's description of how it works")}). We see totals such as page views and visits, broken down by page, referrer, country and browser type. We do not see who you are.</p>
+
+<h2>What our host sees</h2>
+<p>Like any website, the servers that deliver these pages receive your IP address and the page you asked for. This site is hosted on GitHub Pages and its DNS is run by Cloudflare. They may keep ordinary server logs under their own policies, which we do not control: {a("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub's privacy statement")} and {a("https://www.cloudflare.com/privacypolicy/", "Cloudflare's privacy policy")}.</p>
+
+<h2>Cookies</h2>
+<p>This site does not set cookies today.</p>
+
+<h2>Links to other sites</h2>
+<p>We link to government sources and, in some cases, to training providers. Those sites have their own privacy policies. <strong>If we add affiliate links in the future</strong>, clicking one may set a cookie from the training provider or its affiliate network so they can credit a purchase. That cookie would come from them, not from us. We would label such links and say so on the {a("../disclosure/index.html", "affiliate disclosure page")} before they go live, and update this page.</p>
+
+<h2>Children</h2>
+<p>This site is not directed at children under 13 and does not knowingly collect their information.</p>
+
+<h2>Contact</h2>
+<p>Contact: coming soon. There is no public contact address yet.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes we will update this page and its date.</p>
+"""
+page("privacy/index.html", f"Privacy | {SITE_NAME}",
+     "Privacy policy for Food Handler Card Rules: Cloudflare Web Analytics without cookies, no accounts, and what changes if affiliate links are added.", privacy, 1)
+
+# ---------------------------------------------------------------- disclosure
+disclosure = f"""
+<h1>Affiliate disclosure</h1>
+<p class="meta">Last updated {CHECKED}.</p>
+<p><strong>Right now this site has no affiliate links.</strong> We earn nothing from any page here, and no provider pays us or has paid us to be listed or ranked.</p>
+
+<h2>If that changes</h2>
+<p>We may later join affiliate or referral programs run by training providers, so that we earn a commission if you buy a course after clicking a link on this site. If we do:</p>
+<ul>
+<li>Every such link will be <strong>marked on the page</strong>, next to the link, with the words "affiliate link" or an equivalent plain statement. We will not hide it.</li>
+<li>This page will be updated <strong>before the first link goes live</strong>, and will name each program.</li>
+<li>The commission comes from the provider. It does not raise your price.</li>
+<li>Official government lists of accepted providers will always come first on a page. We will only link to a provider on a page where an official source says it is accepted there. Whether we are paid will never change which providers we report as accepted.</li>
+<li>We do not publish reviews or ratings of providers, paid or otherwise.</li>
+</ul>
+
+<h2>Why mention it now</h2>
+<p>This site is a public experiment in whether a plain, accurate reference page can earn anything. Saying the answer up front, including that today it is zero, is part of the point. See {a("../about/index.html", "About & method")} and the {a("../privacy/index.html", "privacy page")}.</p>
+"""
+page("disclosure/index.html", f"Affiliate disclosure | {SITE_NAME}",
+     "Affiliate disclosure for Food Handler Card Rules: there are currently no affiliate links, and how any future links will be marked.", disclosure, 1)
+
 # ---------------------------------------------------------------- 404, robots, sitemap, css
 not_found = '<h1>Page not found</h1><p><a href="/">Back to the home page</a> (or use the links in the header).</p>'
 page("404.html", f"Page not found | {SITE_NAME}", "Page not found.", not_found.replace('href="/"', f'href="{SITE_URL}/"'), 0)
 
-urls = ["", "about/", "states/california/"]
+urls = ["", "about/", "states/california/", "privacy/", "disclosure/"]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
