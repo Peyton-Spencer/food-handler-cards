@@ -7,7 +7,9 @@ Food handler card rules by state and county, from official sources only. Built w
 ```sh
 npm ci              # install (Node >= 22.23.4; CI uses Node 24)
 npm run dev         # local dev server at http://localhost:4321
-npm run build       # build to dist/ AND run tools/check-dist.mjs (fails on missing beacon, SEO tags, broken links, REPLACE text)
+npm run build       # copy lint (source) -> astro build -> tools/check-dist.mjs -> copy lint (built HTML). Any error stops the deploy.
+npm run lint:copy   # faircopy prose lint on src/ (.astro + Markdown bodies), errors and warnings
+npm run lint:copy:dist  # same rules on dist/**/*.html (covers front-matter text: answer boxes, FAQs, table rows)
 npm run preview     # serve dist/ locally
 ```
 
@@ -73,3 +75,26 @@ No invented numbers, listings, prices or reviews. If it is not on an official pa
 - Anything unconfirmed says "not verified" or "not yet checked". Never guess.
 - No fake reviews, no invented listings or prices. No affiliate links yet; there is a marked placeholder comment in the California page. Update `/disclosure/` before any affiliate link goes live.
 - Every page must keep the Cloudflare Web Analytics beacon (in `src/layouts/Base.astro`) and the footer links; `npm run build` checks this.
+
+## Copy lint (faircopy)
+
+Every word on the site goes through [faircopy](https://faircopy.dev), a prose linter. `npm run build` runs it twice, so a nightly page with a copy error never deploys:
+
+1. `faircopy lint --quiet` on `src/**/*.astro` (Astro adapter) and `src/content/**/*.md` bodies (Markdown adapter).
+2. After `astro build`, `faircopy lint --quiet --config faircopy.dist.config.ts` on `dist/**/*.html`. This pass catches text in Markdown front matter (answer box, FAQs, table summary), which the source adapters skip.
+
+Config: `faircopy.config.ts` (source), `faircopy.dist.config.ts` (built HTML), shared rules in `faircopy.rules.ts`.
+
+- **Errors (build fails):** the 10 default rules: no em dashes, weasel words, rhetorical scaffolding, non-inclusive terms, padded phrases, clichés, filler words, repeated sentence openers, dense sentences, passive voice.
+- **Warnings (shown by `npm run lint:copy`, build passes):** the NLP rules (hedges, vague quantifiers, stacked adjectives, sentence length...). Fix them when the fix keeps the meaning.
+- **Tuned for legal wording:**
+  - Passive voice allows phrases the law uses: "is required", "is not accepted", "be hired", "is valid", etc. (`legalPassive` in `faircopy.rules.ts`). Add a phrase there only when the official source uses it.
+  - Dense sentences: grade 16 max, sentences of 14+ words only, because agency names ("San Bernardino County Environmental Health Services") score high on their own.
+  - `no-noun-strings` is off: "food handler card" and "certified food protection manager" are legal names.
+- To skip one element in an `.astro` file, add `data-faircopy-ignore`. Use it for quoted law text only.
+
+Fix copy errors by rewriting the sentence, not by loosening the config. Quoted official text keeps its wording.
+
+## Freshness check
+
+`tools/check-dist.mjs` reads every `checked:` date in `src/content/`. It warns at 75 days and **fails the build at 90 days**, because the site promises every source is re-read at least every 90 days. Re-read the sources, then update `checked:`.

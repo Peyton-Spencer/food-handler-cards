@@ -52,6 +52,19 @@ for (const f of html) {
 for (const [t, files] of titles) if (files.length > 1) errors.push(`duplicate title "${t}": ${files.join(', ')}`);
 for (const [d, files] of descs) if (files.length > 1) errors.push(`duplicate description: ${files.join(', ')}`);
 
+// Freshness: the site promises every source is re-read at least every 90 days.
+// Warn at 75 days so the nightly run re-checks in time; fail at 90.
+const content = new URL('../src/content/', import.meta.url).pathname;
+const DAY = 86400000;
+for (const f of walk(content).filter((f) => f.endsWith('.md') && !/\/_/.test(f.slice(content.length - 1)))) {
+  const m = readFileSync(f, 'utf8').match(/^checked:\s*['"]?(\d{4}-\d{2}-\d{2})/m);
+  if (!m) continue;
+  const age = Math.floor((Date.now() - new Date(m[1]).getTime()) / DAY);
+  const rel = f.slice(content.length);
+  if (age > 90) errors.push(`${rel}: checked ${m[1]} (${age} days ago). Re-read its sources and update checked:`);
+  else if (age > 75) console.warn(`warn: ${rel}: checked ${m[1]} (${age} days ago). Re-check within ${90 - age} days.`);
+}
+
 if (errors.length) {
   console.error(`check failed (${errors.length}):\n- ` + errors.join('\n- '));
   process.exit(1);

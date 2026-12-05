@@ -37,7 +37,7 @@ faqs:
   - q: How soon do I need a San Diego County food handler card?
     a: San Diego County Code section 61.114(a) says an employer may employ a food handler who, for the first ten days of employment, has not passed the food handler test. After that you need a county-accepted card or a passing county test.
   - q: How much is the San Diego County food handler packet?
-    a: The county training packet is $2.00 at the county office. Fees at county-authorized schools are set by each school.
+    a: The county training packet is $2.00 at the county office. Each county-authorized school sets its own fee.
 sources:
   - title: "County of San Diego: Food Handler Program"
     url: https://www.sandiegocounty.gov/content/sdc/deh/fhd/food/foodhandler.html
@@ -51,7 +51,7 @@ sources:
 
 ## What counts in San Diego County
 
-Per the [County of San Diego food handler page][sd], you need either a food handler card from a county-authorized training school, or a County of San Diego food handler test given by a certified food safety manager. The county's own words: "Not all courses in California are accepted here."
+The [County of San Diego food handler page][sd] accepts two things. One is a card from a county-authorized training school. The other is the county's own food handler test, given by a certified food safety manager. The county's own words: "Not all courses in California are accepted here."
 
 Why the county is different: California's food handler card law does not apply to food handlers covered by a local program that took effect before Jan 1, 2009 ([HSC 113948(f)][hsc]). San Diego's program is one of those. See the [California page](/states/california/) for the state rules that apply everywhere else.
 

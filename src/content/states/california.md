@@ -87,7 +87,8 @@ Per [HSC 113948(e)][hsc], the state card requirement does not apply to employees
 - public and private school cafeterias;
 - pharmacy-majority retail stores and venues with snack bars where most sales are admission tickets (not sit-down restaurant areas);
 - food facilities with qualifying in-house training approved in another state, or covered by a collective bargaining agreement;
-- city, county, state or regional adult or juvenile confinement facilities, and elderly nutrition programs run under the Older Americans Act.
+- adult or juvenile confinement facilities run by a city, county, state or region;
+- elderly nutrition programs under the Older Americans Act.
 
 The statute has conditions on several of these. Read the [full text][hsc] if your job is near the line.
 
@@ -106,7 +107,7 @@ The statute has conditions on several of these. Read the [full text][hsc] if you
 
 - **State card:** providers set their own prices. The statute requires at least one course and exam, card included, that costs **$15 or less**. If none is available at that price, the card requirement does not apply ([HSC 113948(h)(2)][hsc]). We do not list provider prices here because we have not verified any from an official source.
 - **San Bernardino County:** $22 for training and test, every three years ([county page][sb]; [county SB 476 FAQ][sb476]).
-- **San Diego County:** a county training packet is $2.00 at the county office; fees for county-authorized schools are set by each school ([county page][sd]).
+- **San Diego County:** a county training packet is $2.00 at the county office; each county-authorized school sets its own fee ([county page][sd]).
 - **Riverside County:** $28.00 for the online training and exam or the in-person exam ([county page][riv]).
 - **Who pays:** since Jan 1, 2024 California employers must cover training costs ([113948(i)][hsc]). San Bernardino County confirms this applies to its $22 card ([FAQ][sb476]).
 
@@ -128,7 +129,7 @@ Working in one of these counties *and* somewhere else in California? San Bernard
 
 ### Statewide (everywhere except the three counties)
 
-California's health department says the courses must come from an ANSI-accredited provider and points to ANSI's directory of accredited food handler training ([CDPH: Retail Food Safety Training, rev. 11/2024][cdph]). The statute also requires CDPH to post that link ([113948(h)(1)][hsc]). **We could not load the ANSI/ANAB directory to copy a provider list**, so we do not list statewide providers here rather than copy an unofficial list. Use the CDPH PDF link above to reach the official directory, and check that the provider is accredited for *food handler* training.
+California's health department requires an ANSI-accredited provider. It points to ANSI's directory of accredited food handler training ([CDPH: Retail Food Safety Training, rev. 11/2024][cdph]). The statute also requires CDPH to post that link ([113948(h)(1)][hsc]). **The ANSI/ANAB directory did not load for us**, so we list no statewide providers here. We will not copy an unofficial list. Use the CDPH PDF link above to reach the official directory, and check that the provider is accredited for *food handler* training.
 
 ### San Diego County: the county's published provider list
 

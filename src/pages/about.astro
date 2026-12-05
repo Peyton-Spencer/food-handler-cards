@@ -3,27 +3,29 @@ import Prose from '../layouts/Prose.astro';
 import { SITE_NAME, CONTACT_EMAIL, fmtDate } from '../lib/site';
 const CHECKED = fmtDate(new Date('2026-12-05'));
 ---
-<Prose title={`About and method | ${SITE_NAME}`} description="How this food handler card directory sources its data, what 'not yet checked' means, and its affiliate disclosure." path="/about/" h1="About and method">
-<h2>What this is</h2>
-<p>A small directory of food handler card rules. One person and one assistant run it as a public experiment: can a plain, accurate reference site like this earn anything? We will publish how it goes, including if the answer is no.</p>
+<Prose title={`About and method | ${SITE_NAME}`} description="How Food Handler Card Rules checks each state and county rule against its official source, how often we re-read sources, and how we handle corrections." path="/about/" h1="About and method">
+<h2>What this site is</h2>
+<p>An independent guide to food handler card rules in the United States. For each state we answer four questions: do you need a card, by when, which providers count, and what it costs. Every answer comes from the official source and links to it.</p>
 
-<h2>How the data is sourced</h2>
+<h2>How we check every rule</h2>
 <ul>
-<li><strong>Primary sources only for rules.</strong> State statutes and regulations, state health department pages, county health department pages and county ordinances. Provider marketing pages and other directories are not used as proof of a rule.</li>
-<li><strong>Every claim links to the page we read</strong>, and each row shows the date we read it ("checked {CHECKED}").</li>
-<li><strong>If we could not confirm something, we say so.</strong> A cell reads "not verified" or "not yet checked" instead of a guess. We do not invent listings, prices or numbers.</li>
-<li><strong>Re-checks.</strong> Rules and fees change. Each page carries its own check date. If a date is old, treat the page as stale and use the source link.</li>
-<li><strong>No reviews, no ratings.</strong> We do not publish provider reviews or star ratings, and there are no testimonials on this site.</li>
+<li><strong>Official sources only.</strong> We read state statutes and regulations, state health department pages, county health department pages and county ordinances. Course sellers and other directories never count as proof of a rule.</li>
+<li><strong>What we check.</strong> Whether a card is required statewide, by county or not at all. The deadline after hire. How long the card lasts. The cost. Which providers the state or county accepts. Any certified food manager rule.</li>
+<li><strong>Every fact links to its source</strong>, and each page shows the date we read it (most recent check: {CHECKED}).</li>
+<li><strong>Every source gets a re-read at least every 90 days.</strong> Our site build fails when any page goes past 90 days since its last check, so a stale page cannot ship.</li>
+<li><strong>Silent sources stay silent.</strong> When an official page leaves out a detail, we name the office that has the answer. We never fill the gap with a guess, an invented price or a listing we could not confirm.</li>
+<li><strong>Unconfirmed states stay unpublished.</strong> A state appears with a rule only after its official source confirms it. Until then it reads "not yet checked".</li>
+<li><strong>No reviews or ratings.</strong> We list the providers an official source accepts. We publish no star ratings, testimonials or paid placements.</li>
 </ul>
 
 <h2>Affiliate disclosure</h2>
-<p>This site has <strong>no affiliate links today</strong>. The full policy, and how links will be marked if that changes, is on the <a href="/disclosure/">affiliate disclosure page</a>.</p>
+<p>This site has <strong>no affiliate links today</strong>. The <a href="/disclosure/">affiliate disclosure page</a> sets out how we would label one before it goes live.</p>
 
 <h2>Corrections</h2>
-<p>If you find a rule that is out of date or wrong, we want to know, with a link to the official source you saw. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+<p>Found a rule that changed? Send the official link to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We re-read the source and update the page with a new check date.</p>
 
-<h2>Not legal advice</h2>
-<p>This is general information, not legal or compliance advice. The health department that inspects your workplace has the final say.</p>
+<h2>Legal note</h2>
+<p>This guide summarizes official rules. It does not replace them, and it is not legal advice. Your local health department enforces the rule where you work.</p>
 
 <h2>Privacy</h2>
 <p>See the <a href="/privacy/">privacy page</a>.</p>

@@ -8,9 +8,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node tools/check-dist.mjs",
+    "build": "faircopy lint --quiet && astro build && node tools/check-dist.mjs && faircopy lint --quiet --config faircopy.dist.config.ts",
     "preview": "astro preview",
-    "check": "node tools/check-dist.mjs"
+    "check": "node tools/check-dist.mjs",
+    "lint:copy": "faircopy lint",
+    "lint:copy:dist": "faircopy lint --config faircopy.dist.config.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -24,7 +26,13 @@
     "us-atlas": "^3.0.1"
   },
   "devDependencies": {
+    "@faircopy/astro": "^1.27.3",
+    "@faircopy/config": "^1.27.3",
+    "@faircopy/html": "^1.27.3",
+    "@faircopy/markdown": "^1.27.3",
+    "@faircopy/rules-nlp": "^1.27.3",
     "@types/d3-geo": "^3.1.1",
-    "@types/topojson-client": "^3.1.5"
+    "@types/topojson-client": "^3.1.5",
+    "faircopy": "^1.27.3"
   }
 }

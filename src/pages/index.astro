@@ -54,7 +54,7 @@ const jsonLd = [
 ---
 <Base
   title={`${SITE_NAME}: who needs a card, which one counts, by state`}
-  description="Official-source food handler card rules by state and county: who needs one, deadlines, validity, cost and which providers are accepted. Every row linked and dated."
+  description="Food handler card rules for every state we have checked: who needs one, the deadline, cost, how long it lasts and which providers count. Each fact links to its official source."
   path="/"
   jsonLd={jsonLd}
 >
@@ -63,7 +63,7 @@ const jsonLd = [
       <div class="hero-copy">
         <p class="kicker kicker-light"><Icon name="shield" size={16} /> Official sources only &middot; every claim dated</p>
         <h1>Do you need a food handler card, and which one counts?</h1>
-        <p class="lead">A food handler card (also called a food handler permit or certificate) is the short food safety course and test that many states and counties make restaurant and other food workers pass. Where you get it matters: some places only accept their own county card, and a cheap online card from the wrong provider can be worthless.</p>
+        <p class="lead">A food handler card is a short food safety course and test. Some states and counties require it for restaurant and food workers. The card has to come from a provider your state or county accepts. Several counties accept only their own card. Find your state below to see the rule, the deadline and the official source.</p>
         <LocationFinder places={places} examples={examples} />
         <ul class="hero-stats">
           <li><strong>{nver}</strong> of 50 states checked</li>
@@ -125,15 +125,15 @@ const jsonLd = [
 
   <section class="band band-light">
     <div class="wrap">
-      <h2 class="band-h">How this site works</h2>
+      <h2 class="band-h">Built from official sources</h2>
       <ol class="steps">
-        <li><span class="step-ico"><Icon name="book" size={30} /></span><h3>Official sources only</h3><p>This site collects the rules from official sources only: state statutes, state health department pages and county health department pages.</p></li>
-        <li><span class="step-ico"><Icon name="link" size={30} /></span><h3>Every claim linked and dated</h3><p>Every row below links to the source, and every claim has a check date.</p></li>
-        <li><span class="step-ico"><Icon name="alert" size={30} /></span><h3>No guesses</h3><p>Anything we have not verified says <strong>not yet checked</strong>. We do not guess.</p></li>
+        <li><span class="step-ico"><Icon name="book" size={30} /></span><h3>We read the law itself</h3><p>Each rule comes from the statute, the state health department or the county health department. Course sellers and other directories never count as proof.</p></li>
+        <li><span class="step-ico"><Icon name="link" size={30} /></span><h3>Every fact links to its source</h3><p>Each row and each answer links to the official page we read, with the date we read it.</p></li>
+        <li><span class="step-ico"><Icon name="alert" size={30} /></span><h3>Unconfirmed means unpublished</h3><p>We publish a state only after its official source confirms the rule. Until then the state reads <strong>not yet checked</strong>.</p></li>
       </ol>
       <div class="who card">
         <h2>Who usually needs one</h2>
-        <p>It depends on the state, and sometimes the county. Where a rule exists it usually covers people who prepare, store or serve food. The details (who is exempt, how many days you get after hire) are written into each jurisdiction's own rule. Examples from the sources we checked:</p>
+        <p>The state sets the rule, and in some states the county does. Where a rule exists, it covers people who prepare, store or serve food. Each state or county rule spells out who is exempt and how many days you get after hire. Examples from the sources we checked:</p>
         <ul>
           <li>California covers food handlers at food facilities, and exempts groups such as grocery store employees, public and private school cafeterias and certified farmers' markets (<a href={HSC} rel="noopener">HSC 113948(d)-(e)</a>).</li>
           <li>New Mexico exempts, among others, people who only handle non-TCS foods and people with a valid Certified Food Protection Manager certification (<a href="https://www.env.nm.gov/foodprogram/food-handler-and-food-manager-training/" rel="noopener">NMED</a>).</li>
@@ -146,7 +146,7 @@ const jsonLd = [
   <section id="states" class="band band-white" aria-labelledby="table-h">
     <div class="wrap">
       <h2 id="table-h" class="band-h">State status table</h2>
-      <p>{nver} of 50 states checked so far: {checkedStates.map((s) => s.data.name).join(', ')}. The other {50 - nver} say "not yet checked". We add more over time. Where an official page did not give a detail, the cell says so and where to ask.</p>
+      <p>{nver} of 50 states checked against official sources: {checkedStates.map((s) => s.data.name).join(', ')}. When an official page leaves out a detail, the cell names the office that has the answer.</p>
       <div class="tablewrap tw-compare">
         <table class="status compare">
           <thead><tr><th scope="col">State</th><th scope="col">What the official source says</th><th scope="col">Deadline</th><th scope="col">Card valid for</th><th scope="col">Official source</th><th scope="col">Checked</th></tr></thead>
@@ -174,7 +174,7 @@ const jsonLd = [
         </table>
       </div>
       <h3 id="not-checked">Not yet checked ({unchecked.length})</h3>
-      <p class="meta">No claim either way for these yet. Check with the state or county health department.</p>
+      <p class="meta">We have not confirmed these against an official source yet. Your state or county health department has the current rule.</p>
       <ul class="nc-list">
         {unchecked.map((s) => <li id={`st-${slugify(s.name)}`}>{s.name}</li>)}
       </ul>
@@ -185,8 +185,14 @@ const jsonLd = [
     <div class="wrap trust">
       <span class="trust-ico"><Icon name="scale" size={40} /></span>
       <div>
-        <h2 id="trust-h">Why trust this</h2>
-        <p>You should not, blindly. Open the source link, check the date, and call your health department if money or a job depends on it. See <a href="/about/">About &amp; method</a> for how we collect and check the data, and what we disclose.</p>
+        <h2 id="trust-h">How we check every rule</h2>
+        <ul class="trust-list">
+          <li><strong>What we check:</strong> whether a card is required statewide, by county or not at all; the deadline after hire; how long the card lasts; the cost; which providers count; and any certified food manager rule.</li>
+          <li><strong>Where it comes from:</strong> the statute, the state health department or the county health department. Each fact links to that page.</li>
+          <li><strong>How often:</strong> every page shows the date we last read its sources. We re-read each source at least every 90 days, and the site build fails when a page goes longer.</li>
+          <li><strong>When a source is silent:</strong> we name the office that has the answer.</li>
+        </ul>
+        <p>Read the full method on <a href="/about/">About &amp; method</a>.</p>
       </div>
     </div>
   </section>
