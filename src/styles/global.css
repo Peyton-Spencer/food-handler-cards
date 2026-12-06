@@ -397,3 +397,8 @@ main > :last-child:not(.band) { margin-bottom: 3.5rem; }
 .jump a { display: grid; place-items: center; min-height: 44px; border-radius: 10px; background: var(--brand-soft); color: #08452f; font-weight: 800; text-decoration: none; font-size: .92rem; }
 .jump a:hover { background: var(--brand-deep); color: #fff; }
 .compare tbody tr { scroll-margin-top: .8rem; }
+
+/* DC is findable but not featured: compact footnote under the 50-state table */
+.dc-foot { margin: 1.4rem 0 0; padding: .9rem 1rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .95rem; scroll-margin-top: .8rem; }
+.dc-foot h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 800; color: var(--ink); }
+.dc-foot p { margin: 0; }

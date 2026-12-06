@@ -9,7 +9,6 @@ import { ALL_STATES, SITE_NAME, SITE_URL, slugify } from '../lib/site';
 
 const states = await getCollection('states');
 const counties = (await getCollection('counties', (e) => !e.data.draft)).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const certs = await getCollection('certifications', (e) => !e.data.draft);
 const byName = Object.fromEntries(states.map((s) => [s.data.name, s]));
 const byId = Object.fromEntries(states.map((s) => [s.id, s]));
 const mapData = Object.fromEntries(states.map((s) => [s.data.name, { slug: s.id, status: s.data.status, page: s.data.page }]));
@@ -30,18 +29,11 @@ const places: Place[] = [
     c.data.cities.map((city) => ({ label: city, kind: 'City' as const, sub: `${c.data.name}, ${byId[c.data.state.id]?.data.abbr ?? ''}: county guide`, href: `/states/${c.id}/`, guide: true })),
   ),
 ];
+const dcEntry = states.find((s) => s.data.abbr === 'DC');
+if (dcEntry) {
+  places.push({ label: dcEntry.data.name, kind: 'State', sub: 'See the states list', href: `/states/#st-${dcEntry.id}`, guide: !!dcEntry.data.page });
+}
 const examples = counties.map((c) => c.data.name).join(', ');
-const checkedStates = states.slice().sort((a, b) => a.data.name.localeCompare(b.data.name));
-const stateNames = new Set(ALL_STATES.map((s) => s.name));
-const nver = checkedStates.filter((s) => stateNames.has(s.data.name)).length;
-const dcNote = checkedStates.some((s) => s.data.abbr === 'DC') ? ' + DC' : '';
-const noCard = states.filter((s) => s.data.status === 'not-required').length;
-const stateGuides = states.filter((s) => s.data.page);
-const sourceCount = new Set([
-  ...states.flatMap((s) => [...s.data.tableSources, ...(s.data.sources ?? [])].map((x) => x.url)),
-  ...counties.flatMap((c) => c.data.sources.map((x) => x.url)),
-  ...certs.flatMap((c) => c.data.sources.map((x) => x.url)),
-]).size;
 const newest = new Date(Math.max(...states.map((s) => s.data.checked.getTime())));
 
 const jsonLd = [
@@ -50,7 +42,7 @@ const jsonLd = [
 ---
 <Base
   title={`${SITE_NAME}: who needs a card, which one counts, by state`}
-  description="Food handler card rules for all 50 states and DC: who needs one, the deadline, how long it lasts and which providers count. Each fact links to its official source."
+  description="Do you need a food handler card for a restaurant or food job? Look up your state for the rule, the deadline, the cost and which course counts. Each fact links to its official source."
   path="/"
   jsonLd={jsonLd}
 >
@@ -67,12 +59,6 @@ const jsonLd = [
         <h1>Do you need a food handler card, and which one counts?</h1>
         <p class="lead">Some states and counties require one, and some accept only their own. Find your place for the rule, the deadline and the official source.</p>
         <LocationFinder places={places} examples={examples} />
-        <ul class="hero-stats">
-          <li><strong>{nver}</strong> of 50 states{dcNote} checked</li>
-          <li><strong>{stateGuides.length}</strong> {stateGuides.length === 1 ? 'state guide' : 'state guides'}</li>
-          <li><strong>{counties.length}</strong> {counties.length === 1 ? 'county guide' : 'county guides'}</li>
-          <li><strong>{sourceCount}</strong> official sources cited</li>
-        </ul>
       </div>
       <div class="hero-map">
         <div class="card-head"><p class="card-title">Tap a state</p><CheckedBadge date={newest} label="Updated" /></div>
@@ -83,13 +69,13 @@ const jsonLd = [
 
   <section class="band band-light hubs-band" aria-labelledby="hubs-h">
     <div class="wrap">
-      <h2 id="hubs-h" class="band-h">Browse the guides</h2>
+      <h2 id="hubs-h" class="band-h">Find the rule</h2>
       <ul class="hubs">
-        <li><a class="hub hub-main" href="/states/"><span class="hub-ico"><Icon name="book" size={26} /></span><span class="hub-name">All states + DC</span><span class="hub-note">The rule, deadline and source for every state</span></a></li>
-        <li><a class="hub" href="/counties/"><span class="hub-ico"><Icon name="pin" size={26} /></span><span class="hub-name">County rules</span><span class="hub-note">{counties.length} places that run their own card</span></a></li>
-        <li><a class="hub" href="/states/no-statewide-card/"><span class="hub-ico"><Icon name="check" size={26} /></span><span class="hub-name">No-card states</span><span class="hub-note">{noCard} places with no statewide card</span></a></li>
+        <li><a class="hub hub-main" href="/states/"><span class="hub-ico"><Icon name="book" size={26} /></span><span class="hub-name">All states</span><span class="hub-note">The rule, deadline and cost in your state</span></a></li>
+        <li><a class="hub" href="/counties/"><span class="hub-ico"><Icon name="pin" size={26} /></span><span class="hub-name">County rules</span><span class="hub-note">If your county issues its own card</span></a></li>
+        <li><a class="hub" href="/states/no-statewide-card/"><span class="hub-ico"><Icon name="check" size={26} /></span><span class="hub-name">No-card states</span><span class="hub-note">States that do not require one</span></a></li>
         <li><a class="hub" href="/alcohol-server/"><span class="hub-ico"><Icon name="utensils" size={26} /></span><span class="hub-name">Alcohol server training</span><span class="hub-note">Who needs it, by state</span></a></li>
-        <li><a class="hub" href="/food-manager/"><span class="hub-ico"><Icon name="card" size={26} /></span><span class="hub-name">Food manager certification</span><span class="hub-note">CFPM rules, by state</span></a></li>
+        <li><a class="hub" href="/food-manager/"><span class="hub-ico"><Icon name="card" size={26} /></span><span class="hub-name">Food manager certification</span><span class="hub-note">The manager certificate, by state</span></a></li>
       </ul>
     </div>
   </section>

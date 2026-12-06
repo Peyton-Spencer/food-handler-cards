@@ -26,8 +26,8 @@ const jsonLd = [
 ];
 ---
 <Base
-  title={`County food handler card rules: ${counties.length} county guides | ${SITE_NAME}`}
-  description={`${counties.length} counties and cities that run their own food handler card, where the state card may not count. Deadline, validity and official source for each. Checked ${fmtDate(newest)}.`}
+  title={`County food handler card rules | ${SITE_NAME}`}
+  description={`Some counties issue their own food handler card, and the state card may not count there. Deadline, validity and official source for each county we have checked. Checked ${fmtDate(newest)}.`}
   path={path}
   jsonLd={jsonLd}
 >
@@ -35,7 +35,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'County rules' }]} />
       <h1>County rules: pick your county first</h1>
-      <p class="meta">{counties.length} county guides in {countyStates.length} states. Last checked {fmtDate(newest)}.</p>
+      <p class="meta">Some counties issue their own food handler card, and the state card may not count there. Last checked {fmtDate(newest)}.</p>
     </div>
   </div>
 

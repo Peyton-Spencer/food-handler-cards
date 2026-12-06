@@ -1,18 +1,16 @@
 ---
 // Hub for every checked state with no statewide food handler card (status: not-required).
-// Built from src/content/states/*.md, so a new not-required state file shows up here on its own.
+// DC is a footnote, not counted in the heading. Built from src/content/states/*.md.
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 import { SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../../lib/site';
 
-const rows = (await getCollection('states', (s) => s.data.status === 'not-required')).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const nStates = rows.filter((s) => s.data.abbr !== 'DC').length;
-const countLabel = `${nStates} states${rows.some((s) => s.data.abbr === 'DC') ? ' + DC' : ''}`;
-const newest = new Date(Math.max(...rows.map((s) => s.data.checked.getTime())));
+const allRows = (await getCollection('states', (s) => s.data.status === 'not-required')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const rows = allRows.filter((s) => s.data.abbr !== 'DC');
+const dc = allRows.find((s) => s.data.abbr === 'DC');
+const newest = new Date(Math.max(...allRows.map((s) => s.data.checked.getTime())));
 const path = '/states/no-statewide-card/';
-const names = rows.map((s) => s.data.name);
-const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -22,12 +20,12 @@ const jsonLd = [
       { '@type': 'ListItem', position: 2, name: 'States with no statewide card', item: `${SITE_URL}${path}` },
     ],
   },
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'States with no statewide food handler card', url: `${SITE_URL}${path}`, dateModified: isoDate(newest), author: { '@id': `${SITE_URL}/#org` }, publisher: { '@id': `${SITE_URL}/#org` }, citation: rows.flatMap((s) => s.data.tableSources.map((t) => t.url)) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'States with no statewide food handler card', url: `${SITE_URL}${path}`, dateModified: isoDate(newest), author: { '@id': `${SITE_URL}/#org` }, publisher: { '@id': `${SITE_URL}/#org` }, citation: allRows.flatMap((s) => s.data.tableSources.map((t) => t.url)) },
 ];
 ---
 <Base
-  title={`States with no food handler card requirement (${countLabel} checked) | ${SITE_NAME}`}
-  description={`${countLabel}: places where state law sets no food handler card for workers, each with the official rule we read and its manager certification rule. Checked ${fmtDate(newest)}.`}
+  title={`States with no food handler card requirement | ${SITE_NAME}`}
+  description={`States where state law sets no food handler card for restaurant workers. Your employer or county might still require training. Checked ${fmtDate(newest)}.`}
   path={path}
   jsonLd={jsonLd}
 >
@@ -35,12 +33,12 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'States with no statewide card' }]} />
       <h1>States with no statewide food handler card</h1>
-      <p class="meta">{countLabel} checked against their official rules. Last checked {fmtDate(newest)}.</p>
+      <p class="meta">State law in these states does not require a food handler card. Last checked {fmtDate(newest)}.</p>
     </div>
   </div>
   <div class="wrap prose">
-    <p>In these states, state law sets no food handler card for restaurant workers: <span data-faircopy-ignore>{list}</span>. Most of them require something else instead: at least one <strong>certified food protection manager</strong> per establishment. That is a manager exam, and a food handler course does not count for it.</p>
-    <p>Two things can still apply to you. Your employer can require training as a job rule. And in some of these states a city or county runs its own program; each row says what we found. Each row links to the official rule we read.</p>
+    <p>If your state is in the table below, state law does not require a food handler card. Two things can still apply to you. Your employer can require training as a job rule. And in some of these states a city or county runs its own program; each row says what we found.</p>
+    <p>Most of these states require something else instead: at least one <strong>certified food protection manager</strong> per establishment. That is a manager exam, and a food handler course does not count for it. Each row links to the official rule.</p>
     <div class="tablewrap tw-compare">
       <table class="status compare">
         <thead><tr><th scope="col">State</th><th scope="col">What the official rule says</th><th scope="col">Official source</th><th scope="col">Checked</th></tr></thead>
@@ -56,7 +54,13 @@ const jsonLd = [
         </tbody>
       </table>
     </div>
+    {dc && (
+      <aside class="dc-foot" id={`st-${dc.id}`}>
+        <h3>District of Columbia</h3>
+        <p>{dc.data.summary} {dc.data.tableSources.map((t, i) => <>{i > 0 && ' · '}<a href={t.url} rel="noopener">{t.title}</a></>)}. Checked {fmtDate(dc.data.checked)}.</p>
+      </aside>
+    )}
     <h2>Where a card is required</h2>
-    <p>See the <a href="/states/">state table</a> for every state we have checked, including the states that require a card for every worker.</p>
+    <p>See the <a href="/states/">state table</a> for states that require a card for every worker.</p>
   </div>
 </Base>

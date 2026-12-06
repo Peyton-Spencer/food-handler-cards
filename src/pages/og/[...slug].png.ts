@@ -11,15 +11,14 @@ export const getStaticPaths = (async () => {
   const certs = await getCollection('certifications', (e) => !e.data.draft);
   const all = await getCollection('states');
   const n = all.filter((s) => s.data.abbr !== 'DC').length;
-  const dc = all.some((s) => s.data.abbr === 'DC') ? ' + DC' : '';
   const v = (a: { verdict: keyof typeof VERDICT_LABEL; headline: string }) => VERDICT_LABEL[a.verdict];
   const cards: [string, Card][] = [
-    ['home', { kicker: 'By state, from official sources', title: 'Do you need a food handler card, and which one counts?', footer: `${n} of 50 states${dc} checked` }],
+    ['home', { kicker: 'By state, from official sources', title: 'Do you need a food handler card, and which one counts?', footer: `${n} of 50 states checked` }],
     ['about', { kicker: 'About', title: 'How we source and check every rule', footer: 'Primary sources only' }],
     ['privacy', { kicker: 'Privacy', title: 'No cookies, no accounts, no forms', footer: 'Privacy policy' }],
     ['disclosure', { kicker: 'Affiliate disclosure', title: 'No affiliate links today', footer: 'How links would be marked' }],
     ['404', { kicker: 'Not found', title: 'Page not found', footer: '' }],
-    ['states', { kicker: 'All states', title: 'Food handler card rules by state', footer: `${n} of 50 states${dc} checked` }],
+    ['states', { kicker: 'All states', title: 'Food handler card rules by state', footer: `${n} of 50 states checked` }],
     ['counties', { kicker: 'County rules', title: 'Counties that run their own food handler card', footer: `${counties.length} county guides` }],
     ['alcohol-server', { kicker: 'Alcohol server training', title: 'Who needs alcohol server training, by state', footer: 'From each state alcohol agency' }],
     ['food-manager', { kicker: 'Food manager certification', title: 'Certified food manager rules by state', footer: 'From official state sources' }],

@@ -8,8 +8,6 @@ import { STATUS_LABEL, SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../lib/s
 
 const MGR = /certified food (protection )?manager|food protection manager|food manager|CFPM|manager certification/i;
 const rows = (await getCollection('states', (s) => MGR.test(s.data.summary))).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const nSt = rows.filter((s) => s.data.abbr !== 'DC').length;
-const label = `${nSt} states${rows.some((s) => s.data.abbr === 'DC') ? ' + DC' : ''}`;
 const newest = new Date(Math.max(...rows.map((s) => s.data.checked.getTime())));
 const ANAB = 'https://anabpd.ansi.org/Accreditation/credentialing/personnel-certification/food-protection-manager/ALLdirectoryListing?menuID=8&prgID=8&statusID=4';
 const path = '/food-manager/';
@@ -26,31 +24,31 @@ const jsonLd = [
 ];
 ---
 <Base
-  title={`Food manager certification (CFPM) rules by state | ${SITE_NAME}`}
-  description={`Food manager certification (CFPM) rules from official state sources: ${label} whose rule mentions a certified food manager. Checked ${fmtDate(newest)}.`}
+  title={`Food manager certification rules by state | ${SITE_NAME}`}
+  description={`A food manager certificate is not the same as a food handler card. Many states require at least one certified manager per restaurant. Find your state's rule. Checked ${fmtDate(newest)}.`}
   path={path}
   jsonLd={jsonLd}
 >
   <div class="page-head">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Food manager certification' }]} />
-      <h1>Food manager certification by state</h1>
-      <p class="meta">{label} whose official rule mentions a certified food manager. Last checked {fmtDate(newest)}.</p>
+      <h1>Do you need a food manager certificate?</h1>
+      <p class="meta">This is not the same as a food handler card. Many states require at least one certified manager per restaurant. Last checked {fmtDate(newest)}.</p>
     </div>
   </div>
   <section class="band band-light" aria-labelledby="fm-what">
     <div class="wrap">
       <div class="who card">
         <h2 id="fm-what">Manager certificate or handler card?</h2>
-        <p>They are two different credentials. A <strong>food handler card</strong> is a short course and test for workers. A <strong>certified food protection manager</strong> (CFPM) certificate comes from passing a manager exam from an accredited program. Many of the state rules below require at least one per establishment. A food handler course does not count as the manager certificate.</p>
-        <p>To find an accredited exam, state agencies such as Mississippi's health department point to the ANAB list (<a href="https://msdh.ms.gov/page/30,3432,77,311.html" rel="noopener">MSDH</a>). ANAB is the ANSI National Accreditation Board. Its <a href={ANAB} rel="noopener">directory</a> lists the accredited manager programs.</p>
+        <p>They are two different credentials. A <strong>food handler card</strong> is a short course and test for workers. A <strong>certified food protection manager</strong> certificate comes from passing a manager exam from an accredited program. Many of the state rules below require at least one per establishment. A food handler course does not count as the manager certificate.</p>
+        <p>To find an accredited exam, use the <a href={ANAB} rel="noopener">ANAB directory</a>. ANAB is the ANSI National Accreditation Board, and it lists accredited manager programs. Mississippi's health department points to that list (<a href="https://msdh.ms.gov/page/30,3432,77,311.html" rel="noopener">MSDH</a>).</p>
       </div>
     </div>
   </section>
   <section class="band band-white" aria-labelledby="fm-h">
     <div class="wrap">
-      <h2 id="fm-h" class="band-h">What each state's rule says</h2>
-      <p>Each card gives our summary of the official rule for that state. Open it for the sources.</p>
+      <h2 id="fm-h" class="band-h">Find your state</h2>
+      <p>Open your state for the official source.</p>
       <ul class="fm-list">
         {rows.map((s) => (
           <li>

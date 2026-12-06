@@ -51,7 +51,6 @@ const rows: Row[] = [
     ],
   },
 ];
-const nReq = rows.filter((r) => r.required === 'Required').length;
 const path = '/alcohol-server/';
 const jsonLd = [
   {
@@ -67,21 +66,21 @@ const jsonLd = [
 ---
 <Base
   title={`Alcohol server training by state: who needs it and when | ${SITE_NAME}`}
-  description={`Alcohol server training rules from each state's alcohol agency: who needs it, the deadline after hire and how long it lasts. ${rows.length} states checked ${fmtDate(checked)}.`}
+  description={`Alcohol server training is separate from a food handler card. Find your state for who needs it, the deadline after hire and how long it lasts.`}
   path={path}
   jsonLd={jsonLd}
 >
   <div class="page-head">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
-      <h1>Alcohol server training by state</h1>
-      <p class="meta">{rows.length} states checked against their alcohol agency, {fmtDate(checked)}. {nReq} require training; Texas keeps it voluntary.</p>
+      <h1>Do you need alcohol server training?</h1>
+      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Oregon, Pennsylvania and Washington. In Texas it is voluntary. Last checked {fmtDate(checked)}.</p>
     </div>
   </div>
   <section class="band band-white" aria-labelledby="alc-h">
     <div class="wrap">
-      <h2 id="alc-h" class="band-h">Who needs alcohol server training</h2>
-      <p>Alcohol server training is a separate credential from a food handler card. The state alcohol agency sets the rule, and the agency page linked in each row is the source. For a state not listed here, ask that state's alcohol agency.</p>
+      <h2 id="alc-h" class="band-h">Find your state</h2>
+      <p>The state alcohol agency sets the rule. The agency page linked in each row is the source. For a state not listed here, ask that state's alcohol agency.</p>
       <div class="tablewrap tw-compare">
         <table class="status compare">
           <thead><tr><th scope="col">State</th><th scope="col">Who needs it</th><th scope="col">Deadline</th><th scope="col">Valid for</th><th scope="col">Official source</th></tr></thead>
@@ -98,7 +97,7 @@ const jsonLd = [
           </tbody>
         </table>
       </div>
-      <p class="meta">Checked {fmtDate(checked)}. Looking for the food handler card instead? See <a href="/states/">all states</a>.</p>
+      <p class="meta">Looking for the food handler card instead? See <a href="/states/">all states</a>.</p>
     </div>
   </section>
 </Base>

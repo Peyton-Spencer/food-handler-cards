@@ -1,22 +1,20 @@
 ---
-// All states + DC: the status table that used to sit on the home page.
-// Old links like /#st-texas and /#states land here via the redirect script on the home page.
+// All 50 states: the status table that used to sit on the home page.
+// DC is listed as a footnote, not in the main table. Old links /#st-texas and /#states land here.
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { ALL_STATES, STATUS_LABEL, SITE_NAME, SITE_URL, fmtDate, isoDate, slugify } from '../../lib/site';
 
-const states = (await getCollection('states')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const all = (await getCollection('states')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const states = all.filter((s) => s.data.abbr !== 'DC');
+const dc = all.find((s) => s.data.abbr === 'DC');
 const counties = (await getCollection('counties', (e) => !e.data.draft)).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const byName = Object.fromEntries(states.map((s) => [s.data.name, s]));
-const stateNames = new Set(ALL_STATES.map((s) => s.name));
-const nver = states.filter((s) => stateNames.has(s.data.name)).length;
-const hasDC = states.some((s) => s.data.abbr === 'DC');
 const unchecked = ALL_STATES.filter((s) => !byName[s.name]).sort((a, b) => a.name.localeCompare(b.name));
-const newest = new Date(Math.max(...states.map((s) => s.data.checked.getTime())));
+const newest = new Date(Math.max(...all.map((s) => s.data.checked.getTime())));
 const notStated = (v: string) => /^not (verified|stated)/i.test(v);
-const count = (st: string) => states.filter((s) => s.data.status === st).length;
 const HSC = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113948';
 const path = '/states/';
 const jsonLd = [
@@ -32,26 +30,23 @@ const jsonLd = [
 ];
 ---
 <Base
-  title={`Food handler card rules by state: all 50 states${hasDC ? ' + DC' : ''} | ${SITE_NAME}`}
-  description={`Food handler card rules for ${nver} states${hasDC ? ' and DC' : ''}: who needs a card, the deadline, how long it lasts and the official source for each. Checked ${fmtDate(newest)}.`}
+  title={`Food handler card rules by state | ${SITE_NAME}`}
+  description={`Do you need a food handler card? Look up your state for the rule, the deadline, how long the card lasts and the official source. Checked ${fmtDate(newest)}.`}
   path={path}
   jsonLd={jsonLd}
 >
   <div class="page-head">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'All states' }]} />
-      <h1>Food handler card rules by state</h1>
-      <p class="meta">{nver} of 50 states{hasDC && <> plus DC</>} checked against official sources. Last checked {fmtDate(newest)}.</p>
-      <ul class="stat-chips">
-        {(Object.keys(STATUS_LABEL) as (keyof typeof STATUS_LABEL)[]).filter((k) => count(k) > 0).map((k) => <li><span class={`chip s-${k}`}>{STATUS_LABEL[k]}</span> {count(k)}</li>)}
-      </ul>
+      <h1>Do you need a food handler card in your state?</h1>
+      <p class="meta">Look up your state for the rule, the deadline and which course counts. Last checked {fmtDate(newest)}.</p>
     </div>
   </div>
 
   <section id="states" class="band band-white" aria-labelledby="table-h">
     <div class="wrap">
-      <h2 id="table-h" class="band-h">State status table</h2>
-      <p>Each row gives what the official source says, with a link to it. When an official page leaves out a detail, the cell names the office that has the answer. Shortcuts: <a href="/counties/">county rules</a> for places that run their own card, and <a href="/states/no-statewide-card/">states with no statewide card</a>.</p>
+      <h2 id="table-h" class="band-h">Find your state</h2>
+      <p>Each row is the official rule, with a link to the source. When a detail is missing from that page, the cell names the office that has the answer. For a county that runs its own card, start with <a href="/counties/">county rules</a>. States with no card are grouped on <a href="/states/no-statewide-card/">states with no statewide card</a>.</p>
       <nav class="jump" aria-label="Jump to a state">
         <ul>{states.map((e) => <li><a href={`#st-${e.id}`} title={e.data.name}>{e.data.abbr}</a></li>)}</ul>
       </nav>
@@ -81,6 +76,12 @@ const jsonLd = [
           </tbody>
         </table>
       </div>
+      {dc && (
+        <aside class="dc-foot" id={`st-${dc.id}`}>
+          <h3>District of Columbia</h3>
+          <p>{dc.data.summary} Deadline: {dc.data.deadline}. {dc.data.tableSources.map((t, i) => <>{i > 0 && ' · '}<a href={t.url} rel="noopener">{t.title}</a></>)}. Checked {fmtDate(dc.data.checked)}.</p>
+        </aside>
+      )}
       {unchecked.length > 0 && (
         <>
           <h3 id="not-checked">Not yet checked ({unchecked.length})</h3>
