@@ -34,6 +34,13 @@ const org = {
 };
 const ld = [org, ...jsonLd];
 const beacon = JSON.stringify({ token: BEACON_TOKEN });
+const NAV = [
+  { href: '/states/', label: 'States' },
+  { href: '/alcohol-server/', label: 'Alcohol' },
+  { href: '/food-manager/', label: 'Manager' },
+  { href: '/about/', label: 'About' },
+];
+const current = (href: string) => path === href || (href === '/states/' && path.startsWith('/states/'));
 ---
 <!doctype html>
 <html lang="en">
@@ -72,10 +79,7 @@ const beacon = JSON.stringify({ token: BEACON_TOKEN });
       <span>{SITE_NAME}</span>
     </a>
     <nav aria-label="Main">
-      <a href="/#states">States</a>
-      <a href="/#county-rules">County rules</a>
-      <a href="/states/california/">California</a>
-      <a href="/about/">About &amp; method</a>
+      {NAV.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
   </div>
 </header>
@@ -88,6 +92,16 @@ const beacon = JSON.stringify({ token: BEACON_TOKEN });
       <div>
         <p class="foot-brand">{SITE_NAME}</p>
         <p>An independent guide, not a government site. Rules link to the official source. Last checked {fmtDate(newest)}. <a href="/about/">How we check</a>.</p>
+      </div>
+      <div>
+        <p class="foot-h">Guides</p>
+        <ul class="foot-links">
+          <li><a href="/states/">All states + DC</a></li>
+          <li><a href="/counties/">County rules</a></li>
+          <li><a href="/states/no-statewide-card/">States with no card</a></li>
+          <li><a href="/alcohol-server/">Alcohol server training</a></li>
+          <li><a href="/food-manager/">Food manager certification</a></li>
+        </ul>
       </div>
       <div>
         <p class="foot-h">Site</p>

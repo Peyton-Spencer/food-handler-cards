@@ -1,0 +1,107 @@
+---
+// All states + DC: the status table that used to sit on the home page.
+// Old links like /#st-texas and /#states land here via the redirect script on the home page.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { ALL_STATES, STATUS_LABEL, SITE_NAME, SITE_URL, fmtDate, isoDate, slugify } from '../../lib/site';
+
+const states = (await getCollection('states')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const counties = (await getCollection('counties', (e) => !e.data.draft)).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const byName = Object.fromEntries(states.map((s) => [s.data.name, s]));
+const stateNames = new Set(ALL_STATES.map((s) => s.name));
+const nver = states.filter((s) => stateNames.has(s.data.name)).length;
+const hasDC = states.some((s) => s.data.abbr === 'DC');
+const unchecked = ALL_STATES.filter((s) => !byName[s.name]).sort((a, b) => a.name.localeCompare(b.name));
+const newest = new Date(Math.max(...states.map((s) => s.data.checked.getTime())));
+const notStated = (v: string) => /^not (verified|stated)/i.test(v);
+const count = (st: string) => states.filter((s) => s.data.status === st).length;
+const HSC = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113948';
+const path = '/states/';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'All states', item: `${SITE_URL}${path}` },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Food handler card rules by state', url: `${SITE_URL}${path}`, dateModified: isoDate(newest), author: { '@id': `${SITE_URL}/#org` }, publisher: { '@id': `${SITE_URL}/#org` } },
+];
+---
+<Base
+  title={`Food handler card rules by state: all 50 states${hasDC ? ' + DC' : ''} | ${SITE_NAME}`}
+  description={`Food handler card rules for ${nver} states${hasDC ? ' and DC' : ''}: who needs a card, the deadline, how long it lasts and the official source for each. Checked ${fmtDate(newest)}.`}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'All states' }]} />
+      <h1>Food handler card rules by state</h1>
+      <p class="meta">{nver} of 50 states{hasDC && <> plus DC</>} checked against official sources. Last checked {fmtDate(newest)}.</p>
+      <ul class="stat-chips">
+        {(Object.keys(STATUS_LABEL) as (keyof typeof STATUS_LABEL)[]).filter((k) => count(k) > 0).map((k) => <li><span class={`chip s-${k}`}>{STATUS_LABEL[k]}</span> {count(k)}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <section id="states" class="band band-white" aria-labelledby="table-h">
+    <div class="wrap">
+      <h2 id="table-h" class="band-h">State status table</h2>
+      <p>Each row gives what the official source says, with a link to it. When an official page leaves out a detail, the cell names the office that has the answer. Shortcuts: <a href="/counties/">county rules</a> for places that run their own card, and <a href="/states/no-statewide-card/">states with no statewide card</a>.</p>
+      <nav class="jump" aria-label="Jump to a state">
+        <ul>{states.map((e) => <li><a href={`#st-${e.id}`} title={e.data.name}>{e.data.abbr}</a></li>)}</ul>
+      </nav>
+      <div class="tablewrap tw-compare">
+        <table class="status compare">
+          <thead><tr><th scope="col">State</th><th scope="col">What the official source says</th><th scope="col">Deadline</th><th scope="col">Card valid for</th><th scope="col">Official source</th><th scope="col">Checked</th></tr></thead>
+          <tbody>
+            {states.map((e) => {
+              const d = e.data;
+              const cs = counties.filter((c) => c.data.state.id === e.id);
+              return (
+                <tr id={`st-${e.id}`}>
+                  <th scope="row">
+                    <span class="st-name">{d.name}</span>
+                    <span class={`chip s-${d.status}`}>{STATUS_LABEL[d.status]}</span>
+                    {d.page && <a class="row-guide" href={`/states/${e.id}/`}>Full guide <Icon name="arrow" size={15} /></a>}
+                    {cs.length > 0 && <span class="row-counties">County guides: {cs.map((c, i) => <>{i > 0 && ', '}<a href={`/states/${c.id}/`}>{c.data.name.replace(/ County$/, '')}</a></>)}</span>}
+                  </th>
+                  <td data-label="Official source says">{d.summary}</td>
+                  <td data-label="Deadline" class={notStated(d.deadline) ? 'nv' : ''}>{d.deadline}</td>
+                  <td data-label="Valid for" class={notStated(d.validFor) ? 'nv' : ''}>{d.validFor}</td>
+                  <td data-label="Source">{d.tableSources.map((t, i) => <>{i > 0 && <br />}<a href={t.url} rel="noopener">{t.title}</a></>)}</td>
+                  <td data-label="Checked" class="nowrap">{fmtDate(d.checked)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {unchecked.length > 0 && (
+        <>
+          <h3 id="not-checked">Not yet checked ({unchecked.length})</h3>
+          <p class="meta">We have not confirmed these against an official source yet. Your state or county health department has the current rule.</p>
+          <ul class="nc-list">{unchecked.map((s) => <li id={`st-${slugify(s.name)}`}>{s.name}</li>)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="band band-light" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="who card">
+        <h2 id="who-h">Who usually needs one</h2>
+        <p>The state sets the rule, and in some states the county does. Where a rule exists, it covers people who prepare, store or serve food. Each state or county rule spells out who is exempt and how many days you get after hire. Examples from the sources we checked:</p>
+        <ul>
+          <li>California covers food handlers at food facilities, and exempts groups such as grocery store employees, public and private school cafeterias and certified farmers' markets (<a href={HSC} rel="noopener">HSC 113948(d)-(e)</a>).</li>
+          <li>New Mexico exempts, among others, people who only handle non-TCS foods and people with a valid Certified Food Protection Manager certification (<a href="https://www.env.nm.gov/foodprogram/food-handler-and-food-manager-training/" rel="noopener">NMED</a>).</li>
+          <li>Oregon accepts a valid food manager certificate in place of a food handler card (<a href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/FOODSAFETY/Pages/cert.aspx" rel="noopener">OHA</a>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

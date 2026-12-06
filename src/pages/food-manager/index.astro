@@ -1,0 +1,67 @@
+---
+// Food manager certification hub. Rows are the state rows whose official-source summary names a manager rule.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { STATUS_LABEL, SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../lib/site';
+
+const MGR = /certified food (protection )?manager|food protection manager|food manager|CFPM|manager certification/i;
+const rows = (await getCollection('states', (s) => MGR.test(s.data.summary))).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const nSt = rows.filter((s) => s.data.abbr !== 'DC').length;
+const label = `${nSt} states${rows.some((s) => s.data.abbr === 'DC') ? ' + DC' : ''}`;
+const newest = new Date(Math.max(...rows.map((s) => s.data.checked.getTime())));
+const ANAB = 'https://anabpd.ansi.org/Accreditation/credentialing/personnel-certification/food-protection-manager/ALLdirectoryListing?menuID=8&prgID=8&statusID=4';
+const path = '/food-manager/';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Food manager certification', item: `${SITE_URL}${path}` },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Food manager certification rules by state', url: `${SITE_URL}${path}`, dateModified: isoDate(newest), author: { '@id': `${SITE_URL}/#org` }, publisher: { '@id': `${SITE_URL}/#org` } },
+];
+---
+<Base
+  title={`Food manager certification (CFPM) rules by state | ${SITE_NAME}`}
+  description={`Food manager certification (CFPM) rules from official state sources: ${label} whose rule mentions a certified food manager. Checked ${fmtDate(newest)}.`}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Food manager certification' }]} />
+      <h1>Food manager certification by state</h1>
+      <p class="meta">{label} whose official rule mentions a certified food manager. Last checked {fmtDate(newest)}.</p>
+    </div>
+  </div>
+  <section class="band band-light" aria-labelledby="fm-what">
+    <div class="wrap">
+      <div class="who card">
+        <h2 id="fm-what">Manager certificate or handler card?</h2>
+        <p>They are two different credentials. A <strong>food handler card</strong> is a short course and test for workers. A <strong>certified food protection manager</strong> (CFPM) certificate comes from passing a manager exam from an accredited program. Many of the state rules below require at least one per establishment. A food handler course does not count as the manager certificate.</p>
+        <p>To find an accredited exam, state agencies such as Mississippi's health department point to the ANAB list (<a href="https://msdh.ms.gov/page/30,3432,77,311.html" rel="noopener">MSDH</a>). ANAB is the ANSI National Accreditation Board. Its <a href={ANAB} rel="noopener">directory</a> lists the accredited manager programs.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band band-white" aria-labelledby="fm-h">
+    <div class="wrap">
+      <h2 id="fm-h" class="band-h">What each state's rule says</h2>
+      <p>Each card gives our summary of the official rule for that state. Open it for the sources.</p>
+      <ul class="fm-list">
+        {rows.map((s) => (
+          <li>
+            <a class="fm-card" href={s.data.page ? `/states/${s.id}/` : `/states/#st-${s.id}`}>
+              <span class="fm-top"><span class="fm-name">{s.data.name}</span><span class={`chip s-${s.data.status}`}>{STATUS_LABEL[s.data.status]}</span></span>
+              <span class="fm-sum">{s.data.summary}</span>
+              <span class="cr-go">Sources and details <Icon name="arrow" size={16} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

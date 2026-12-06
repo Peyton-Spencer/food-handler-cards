@@ -4,7 +4,7 @@ export interface Place { label: string; kind: 'State' | 'County' | 'City'; sub: 
 interface Props { places: Place[]; examples: string }
 const { places, examples } = Astro.props;
 ---
-<form class="finder" id="finder" role="search" action="/#states" data-places={JSON.stringify(places)} data-examples={examples}>
+<form class="finder" id="finder" role="search" action="/states/" data-places={JSON.stringify(places)} data-examples={examples}>
   <label for="finder-q" class="finder-label">Where do you work?</label>
   <div class="finder-box">
     <svg class="finder-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg>

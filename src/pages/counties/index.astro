@@ -1,0 +1,83 @@
+---
+// County rules: places that run their own food handler card. Moved off the home page.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../lib/site';
+
+const states = await getCollection('states');
+const byId = Object.fromEntries(states.map((s) => [s.id, s]));
+const counties = (await getCollection('counties', (e) => !e.data.draft)).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const countyStates = [...new Set(counties.map((c) => c.data.state.id))].map((id) => byId[id]).filter(Boolean).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const fact = (c: (typeof counties)[number], re: RegExp) => c.data.answer.facts.find((f) => re.test(f.label))?.value.split(/[;:]/)[0];
+const newest = new Date(Math.max(...counties.map((c) => c.data.checked.getTime())));
+const path = '/counties/';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'County rules', item: `${SITE_URL}${path}` },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'County food handler card rules', url: `${SITE_URL}${path}`, dateModified: isoDate(newest), author: { '@id': `${SITE_URL}/#org` }, publisher: { '@id': `${SITE_URL}/#org` } },
+];
+---
+<Base
+  title={`County food handler card rules: ${counties.length} county guides | ${SITE_NAME}`}
+  description={`${counties.length} counties and cities that run their own food handler card, where the state card may not count. Deadline, validity and official source for each. Checked ${fmtDate(newest)}.`}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'County rules' }]} />
+      <h1>County rules: pick your county first</h1>
+      <p class="meta">{counties.length} county guides in {countyStates.length} states. Last checked {fmtDate(newest)}.</p>
+    </div>
+  </div>
+
+  {countyStates.map((st, si) => {
+    const cs = counties.filter((c) => c.data.state.id === st.id);
+    return (
+      <section class={`band ${si % 2 ? 'band-light' : 'band-amber'}`} id={`cr-${st.id}`} aria-labelledby={`crh-${st.id}`}>
+        <div class="wrap">
+          <div class="cr-head">
+            <span class="cr-ico"><Icon name="pin" size={34} /></span>
+            <div>
+              <h2 id={`crh-${st.id}`}>{st.data.name}</h2>
+              <p>{cs.map((c) => c.data.name.replace(/ County$/, '')).join(', ').replace(/, ([^,]*)$/, ' and $1')} {cs.length === 1 ? 'runs its' : 'run their'} own food handler program. Each guide says whether the {st.data.name} state card counts there.</p>
+            </div>
+          </div>
+          <ul class="cr-cards">
+            {cs.map((c) => (
+              <li>
+                <a class="cr-card" href={`/states/${c.id}/`}>
+                  <span class="cr-kind">County guide</span>
+                  <span class="cr-name">{c.data.name}</span>
+                  <span class="cr-facts">
+                    {fact(c, /deadline/i) && <span><Icon name="clock" size={16} />{fact(c, /deadline/i)}</span>}
+                    {fact(c, /valid/i) && <span><Icon name="calendar" size={16} />{fact(c, /valid/i)}</span>}
+                  </span>
+                  {c.data.cities.length > 0 && <span class="cr-cities">Includes {c.data.cities.slice(0, 4).join(', ')}</span>}
+                  <span class="cr-go">Read the {c.data.name.replace(/ County$/, '')} rules <Icon name="arrow" size={16} /></span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="cr-card cr-state" href={st.data.page ? `/states/${st.id}/` : `/states/#st-${st.id}`}>
+                <span class="cr-kind">{st.data.page ? 'State guide' : 'State row'}</span>
+                <span class="cr-name">Rest of {st.data.name}</span>
+                <span class="cr-facts"><span><Icon name="clock" size={16} />{st.data.deadline}</span><span><Icon name="calendar" size={16} />{st.data.validFor}</span></span>
+                <span class="cr-cities">Every other county</span>
+                <span class="cr-go">Read the state rules <Icon name="arrow" size={16} /></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+</Base>

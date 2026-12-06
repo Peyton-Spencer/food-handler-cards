@@ -5,7 +5,7 @@ import LocationFinder, { type Place } from '../components/LocationFinder.astro';
 import CheckedBadge from '../components/CheckedBadge.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
-import { ALL_STATES, STATUS_LABEL, SITE_NAME, SITE_URL, fmtDate, slugify } from '../lib/site';
+import { ALL_STATES, SITE_NAME, SITE_URL, slugify } from '../lib/site';
 
 const states = await getCollection('states');
 const counties = (await getCollection('counties', (e) => !e.data.draft)).sort((a, b) => a.data.name.localeCompare(b.data.name));
@@ -15,7 +15,7 @@ const byId = Object.fromEntries(states.map((s) => [s.id, s]));
 const mapData = Object.fromEntries(states.map((s) => [s.data.name, { slug: s.id, status: s.data.status, page: s.data.page }]));
 const stateHref = (name: string) => {
   const e = byName[name];
-  return e?.data.page ? `/states/${e.id}/` : `/#st-${slugify(name)}`;
+  return e?.data.page ? `/states/${e.id}/` : `/states/#st-${slugify(name)}`;
 };
 const places: Place[] = [
   ...ALL_STATES.map((s) => ({
@@ -34,9 +34,8 @@ const examples = counties.map((c) => c.data.name).join(', ');
 const checkedStates = states.slice().sort((a, b) => a.data.name.localeCompare(b.data.name));
 const stateNames = new Set(ALL_STATES.map((s) => s.name));
 const nver = checkedStates.filter((s) => stateNames.has(s.data.name)).length;
-const hasDC = checkedStates.some((s) => s.data.abbr === 'DC');
-const dcNote = hasDC ? ' + DC' : '';
-const unchecked = ALL_STATES.filter((s) => !byName[s.name]).sort((a, b) => a.name.localeCompare(b.name));
+const dcNote = checkedStates.some((s) => s.data.abbr === 'DC') ? ' + DC' : '';
+const noCard = states.filter((s) => s.data.status === 'not-required').length;
 const stateGuides = states.filter((s) => s.data.page);
 const sourceCount = new Set([
   ...states.flatMap((s) => [...s.data.tableSources, ...(s.data.sources ?? [])].map((x) => x.url)),
@@ -44,12 +43,6 @@ const sourceCount = new Set([
   ...certs.flatMap((c) => c.data.sources.map((x) => x.url)),
 ]).size;
 const newest = new Date(Math.max(...states.map((s) => s.data.checked.getTime())));
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
-// States with county guides get a "county rules" callout.
-const countyStates = [...new Set(counties.map((c) => c.data.state.id))].map((id) => byId[id]).filter(Boolean);
-const HSC = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113948';
-const notStated = (v: string) => /^not (verified|stated)/i.test(v);
-const fact = (c: (typeof counties)[number], re: RegExp) => c.data.answer.facts.find((f) => re.test(f.label))?.value.split(/[;:]/)[0];
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, publisher: { '@id': `${SITE_URL}/#org` } },
@@ -57,16 +50,22 @@ const jsonLd = [
 ---
 <Base
   title={`${SITE_NAME}: who needs a card, which one counts, by state`}
-  description="Food handler card rules for every state we have checked: who needs one, the deadline, cost, how long it lasts and which providers count. Each fact links to its official source."
+  description="Food handler card rules for all 50 states and DC: who needs one, the deadline, how long it lasts and which providers count. Each fact links to its official source."
   path="/"
   jsonLd={jsonLd}
 >
-  <section class="hero">
+  <script is:inline>
+    // Old one-page anchors (/#st-texas, /#states, /#county-rules) now live on their own pages.
+    (function () { var h = location.hash; if (!h) return;
+      if (h === '#county-rules') location.replace('/counties/');
+      else if (h === '#states' || h === '#not-checked' || h.indexOf('#st-') === 0) location.replace('/states/' + (h === '#states' ? '' : h)); })();
+  </script>
+  <section class="hero hero-home">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="kicker kicker-light"><Icon name="shield" size={16} /> Official sources only &middot; every claim dated</p>
         <h1>Do you need a food handler card, and which one counts?</h1>
-        <p class="lead">A food handler card is a short food safety course and test. Some states and counties require it for restaurant and food workers. The card has to come from a provider your state or county accepts. Several counties accept only their own card. Find your state below to see the rule, the deadline and the official source.</p>
+        <p class="lead">Some states and counties require one, and some accept only their own. Find your place for the rule, the deadline and the official source.</p>
         <LocationFinder places={places} examples={examples} />
         <ul class="hero-stats">
           <li><strong>{nver}</strong> of 50 states{dcNote} checked</li>
@@ -76,126 +75,31 @@ const jsonLd = [
         </ul>
       </div>
       <div class="hero-map">
-        <div class="card-head"><p class="card-title">Where we have checked</p><CheckedBadge date={newest} label="Updated" /></div>
+        <div class="card-head"><p class="card-title">Tap a state</p><CheckedBadge date={newest} label="Updated" /></div>
         <UsMap byName={mapData} />
       </div>
     </div>
   </section>
 
-  {countyStates.map((st, si) => {
-    const cs = counties.filter((c) => c.data.state.id === st.id);
-    return (
-      <section class="band band-amber" id={si === 0 ? 'county-rules' : undefined} aria-labelledby={`cr-${st.id}`}>
-        <div class="wrap">
-          <div class="cr-head">
-            <span class="cr-ico"><Icon name="pin" size={34} /></span>
-            <div>
-              <h2 id={`cr-${st.id}`}>{st.data.name} has county rules</h2>
-              <p>{cs.map((c) => c.data.name.replace(/ County$/, '')).join(', ').replace(/, ([^,]*)$/, ' and $1')} {cs.length === 1 ? 'county runs its' : 'counties run their'} own food handler programs. The {st.data.name} state card does not count there. Pick your county first.</p>
-            </div>
-          </div>
-          <ul class="cr-cards">
-            {cs.map((c) => (
-              <li>
-                <a class="cr-card" href={`/states/${c.id}/`}>
-                  <span class="cr-kind">County guide</span>
-                  <span class="cr-name">{c.data.name}</span>
-                  <span class="cr-facts">
-                    {fact(c, /deadline/i) && <span><Icon name="clock" size={16} />{fact(c, /deadline/i)}</span>}
-                    {fact(c, /valid/i) && <span><Icon name="calendar" size={16} />{fact(c, /valid/i)}</span>}
-                  </span>
-                  {c.data.cities.length > 0 && <span class="cr-cities">Includes {c.data.cities.slice(0, 4).join(', ')}</span>}
-                  <span class="cr-go">Read the {c.data.name.replace(/ County$/, '')} rules <Icon name="arrow" size={16} /></span>
-                </a>
-              </li>
-            ))}
-            {st.data.page && (
-              <li>
-                <a class="cr-card cr-state" href={`/states/${st.id}/`}>
-                  <span class="cr-kind">State guide</span>
-                  <span class="cr-name">Rest of {st.data.name}</span>
-                  <span class="cr-facts"><span><Icon name="clock" size={16} />{st.data.deadline}</span><span><Icon name="calendar" size={16} />{st.data.validFor}</span></span>
-                  <span class="cr-cities">Every other county</span>
-                  <span class="cr-go">Read the state rules <Icon name="arrow" size={16} /></span>
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
-      </section>
-    );
-  })}
-
-  <section class="band band-light">
+  <section class="band band-light hubs-band" aria-labelledby="hubs-h">
     <div class="wrap">
-      <h2 class="band-h">Built from official sources</h2>
-      <ol class="steps">
-        <li><span class="step-ico"><Icon name="book" size={30} /></span><h3>We read the law itself</h3><p>Each rule comes from the statute, the state health department or the county health department. Course sellers and other directories never count as proof.</p></li>
-        <li><span class="step-ico"><Icon name="link" size={30} /></span><h3>Every fact links to its source</h3><p>Each row and each answer links to the official page we read, with the date we read it.</p></li>
-        <li><span class="step-ico"><Icon name="alert" size={30} /></span><h3>Unconfirmed means unpublished</h3><p>We publish a state only after its official source confirms the rule. Until then the state reads <strong>not yet checked</strong>.</p></li>
-      </ol>
-      <div class="who card">
-        <h2>Who usually needs one</h2>
-        <p>The state sets the rule, and in some states the county does. Where a rule exists, it covers people who prepare, store or serve food. Each state or county rule spells out who is exempt and how many days you get after hire. Examples from the sources we checked:</p>
-        <ul>
-          <li>California covers food handlers at food facilities, and exempts groups such as grocery store employees, public and private school cafeterias and certified farmers' markets (<a href={HSC} rel="noopener">HSC 113948(d)-(e)</a>).</li>
-          <li>New Mexico exempts, among others, people who only handle non-TCS foods and people with a valid Certified Food Protection Manager certification (<a href="https://www.env.nm.gov/foodprogram/food-handler-and-food-manager-training/" rel="noopener">NMED</a>).</li>
-          <li>Oregon accepts a valid food manager certificate in place of a food handler card (<a href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/FOODSAFETY/Pages/cert.aspx" rel="noopener">OHA</a>).</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="states" class="band band-white" aria-labelledby="table-h">
-    <div class="wrap">
-      <h2 id="table-h" class="band-h">State status table</h2>
-      <p>{nver} of 50 states{hasDC && <> plus the District of Columbia</>} checked against official sources: <span data-faircopy-ignore>{checkedStates.map((s) => s.data.name).join(', ')}</span>. When an official page leaves out a detail, the cell names the office that has the answer. States with no card requirement are also grouped on one page: <a href="/states/no-statewide-card/">states with no statewide card</a>.</p>
-      <div class="tablewrap tw-compare">
-        <table class="status compare">
-          <thead><tr><th scope="col">State</th><th scope="col">What the official source says</th><th scope="col">Deadline</th><th scope="col">Card valid for</th><th scope="col">Official source</th><th scope="col">Checked</th></tr></thead>
-          <tbody>
-            {checkedStates.map((e) => {
-              const d = e.data;
-              const cs = counties.filter((c) => c.data.state.id === e.id);
-              return (
-                <tr id={`st-${e.id}`}>
-                  <th scope="row">
-                    <span class="st-name">{d.name}</span>
-                    <span class={`chip s-${d.status}`}>{STATUS_LABEL[d.status]}</span>
-                    {d.page && <a class="row-guide" href={`/states/${e.id}/`}>Full guide <Icon name="arrow" size={15} /></a>}
-                    {cs.length > 0 && <span class="row-counties">County guides: {cs.map((c, i) => <>{i > 0 && ', '}<a href={`/states/${c.id}/`}>{c.data.name.replace(/ County$/, '')}</a></>)}</span>}
-                  </th>
-                  <td data-label="Official source says">{d.summary}</td>
-                  <td data-label="Deadline" class={notStated(d.deadline) ? 'nv' : ''}>{d.deadline}</td>
-                  <td data-label="Valid for" class={notStated(d.validFor) ? 'nv' : ''}>{d.validFor}</td>
-                  <td data-label="Source">{d.tableSources.map((t, i) => <>{i > 0 && <br />}<a href={t.url} rel="noopener">{t.title}</a></>)}</td>
-                  <td data-label="Checked" class="nowrap">{fmtDate(d.checked)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      <h3 id="not-checked">Not yet checked ({unchecked.length})</h3>
-      <p class="meta">We have not confirmed these against an official source yet. Your state or county health department has the current rule.</p>
-      <ul class="nc-list">
-        {unchecked.map((s) => <li id={`st-${slugify(s.name)}`}>{s.name}</li>)}
+      <h2 id="hubs-h" class="band-h">Browse the guides</h2>
+      <ul class="hubs">
+        <li><a class="hub hub-main" href="/states/"><span class="hub-ico"><Icon name="book" size={26} /></span><span class="hub-name">All states + DC</span><span class="hub-note">The rule, deadline and source for every state</span></a></li>
+        <li><a class="hub" href="/counties/"><span class="hub-ico"><Icon name="pin" size={26} /></span><span class="hub-name">County rules</span><span class="hub-note">{counties.length} places that run their own card</span></a></li>
+        <li><a class="hub" href="/states/no-statewide-card/"><span class="hub-ico"><Icon name="check" size={26} /></span><span class="hub-name">No-card states</span><span class="hub-note">{noCard} places with no statewide card</span></a></li>
+        <li><a class="hub" href="/alcohol-server/"><span class="hub-ico"><Icon name="utensils" size={26} /></span><span class="hub-name">Alcohol server training</span><span class="hub-note">Who needs it, by state</span></a></li>
+        <li><a class="hub" href="/food-manager/"><span class="hub-ico"><Icon name="card" size={26} /></span><span class="hub-name">Food manager certification</span><span class="hub-note">CFPM rules, by state</span></a></li>
       </ul>
     </div>
   </section>
 
-  <section class="band band-dark" aria-labelledby="trust-h">
+  <section class="band band-dark trust-band" aria-labelledby="trust-h">
     <div class="wrap trust">
-      <span class="trust-ico"><Icon name="scale" size={40} /></span>
+      <span class="trust-ico"><Icon name="scale" size={36} /></span>
       <div>
         <h2 id="trust-h">How we check every rule</h2>
-        <ul class="trust-list">
-          <li><strong>What we check:</strong> whether a card is required statewide, by county or not at all; the deadline after hire; how long the card lasts; the cost; which providers count; and any certified food manager rule.</li>
-          <li><strong>Where it comes from:</strong> the statute, the state health department or the county health department. Each fact links to that page.</li>
-          <li><strong>How often:</strong> every page shows the date we last read its sources. We re-read each source at least every 90 days, and the site build fails when a page goes longer.</li>
-          <li><strong>When a source is silent:</strong> we name the office that has the answer.</li>
-        </ul>
-        <p>Read the full method on <a href="/about/">About &amp; method</a>.</p>
+        <p>Every fact comes from the statute or the health department, and links to that page. Every page shows the date we read its sources, and we re-read each one at least every 90 days. When a source is silent, we name the office that has the answer. <a href="/about/">Read the full method</a>.</p>
       </div>
     </div>
   </section>

@@ -19,7 +19,7 @@ const unchecked = shapes.filter((s) => !byName[s.name]);
         const e = byName[s.name];
         const label = `${s.name}: ${STATUS_LABEL[e.status]}${e.page ? ', full guide' : ''}`;
         return (
-          <a href={e.page ? `/states/${e.slug}/` : `/#st-${e.slug}`} aria-label={`${abbr[s.name]}, ${label}`} class={e.page ? 'um-page' : 'um-row'} data-name={s.name.toLowerCase()}>
+          <a href={e.page ? `/states/${e.slug}/` : `/states/#st-${e.slug}`} aria-label={`${abbr[s.name]}, ${label}`} class={e.page ? 'um-page' : 'um-row'} data-name={s.name.toLowerCase()}>
             <title>{label}</title>
             <path d={s.d} />
             <text x={s.cx} y={s.cy} dy="0.35em" aria-hidden="true">{abbr[s.name]}</text>

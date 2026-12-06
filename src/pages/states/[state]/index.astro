@@ -30,7 +30,7 @@ const related = [
   {
     title: 'Other states we have checked',
     links: relatedStates.map((s) => ({
-      href: s.data.page ? `/states/${s.id}/` : `/#st-${s.id}`,
+      href: s.data.page ? `/states/${s.id}/` : `/states/#st-${s.id}`,
       name: s.data.name,
       note: `${STATUS_LABEL[s.data.status]} · deadline: ${s.data.deadline}`,
     })),

@@ -19,7 +19,7 @@ const related = [
     links: entry.data.states
       .map((id) => states.find((s) => s.id === id))
       .filter((s): s is NonNullable<typeof s> => !!s)
-      .map((s) => ({ href: s.data.page ? `/states/${s.id}/` : `/#st-${s.id}`, name: `${s.data.name} food handler card`, note: s.data.summary })),
+      .map((s) => ({ href: s.data.page ? `/states/${s.id}/` : `/states/#st-${s.id}`, name: `${s.data.name} food handler card`, note: s.data.summary })),
   },
   { title: 'Other certifications', links: others.map((c) => ({ href: `/certifications/${c.id}/`, name: c.data.shortName, note: c.data.name })) },
 ];

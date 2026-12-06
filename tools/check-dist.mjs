@@ -9,7 +9,7 @@ const errors = [];
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const html = walk(dist).filter((f) => f.endsWith('.html'));
 
-const MUST_EXIST = ['index.html', 'about/index.html', 'privacy/index.html', 'disclosure/index.html', 'states/california/index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'sitemap-index.xml'];
+const MUST_EXIST = ['index.html', 'about/index.html', 'privacy/index.html', 'disclosure/index.html', 'states/california/index.html', 'states/index.html', 'counties/index.html', 'alcohol-server/index.html', 'food-manager/index.html', 'states/no-statewide-card/index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'sitemap-index.xml'];
 for (const f of MUST_EXIST) if (!existsSync(join(dist, f))) errors.push(`missing ${f}`);
 if (existsSync(join(dist, 'CNAME')) && readFileSync(join(dist, 'CNAME'), 'utf8').trim() !== 'foodhandlerguide.com') errors.push('CNAME is not foodhandlerguide.com');
 
@@ -25,7 +25,12 @@ for (const f of html) {
     'privacy link': 'href="/privacy/"',
     'disclosure link': 'href="/disclosure/"',
     contact: 'mailto:contact@foodhandlerguide.com',
+    'main nav': 'href="/alcohol-server/"',
   };
+  // The home page stays short: the state table lives on /states/.
+  if (rel === 'index.html' && s.includes('<table')) errors.push('index.html: home page has a table; it belongs on /states/');
+  // Every page except home and 404 carries breadcrumbs.
+  if (rel !== 'index.html' && rel !== '404.html' && !s.includes('class="crumbs"')) errors.push(`${rel}: missing breadcrumbs`);
   for (const [k, v] of Object.entries(need)) if (!s.includes(v)) errors.push(`${rel}: missing ${k}`);
   if (/REPLACE/.test(s)) errors.push(`${rel}: contains REPLACE placeholder text`);
   if (/ditto|omni ?aura/i.test(s)) errors.push(`${rel}: mentions a forbidden brand`);

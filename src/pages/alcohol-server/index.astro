@@ -1,0 +1,104 @@
+---
+// Alcohol server training hub. Every row comes from the state alcohol agency page linked in it.
+// Evidence: /workspace/boring-bot/research/raw/official/alc-*.txt (read 2026-12-05).
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../lib/site';
+
+type Row = { state: string; program: string; required: 'Required' | 'Voluntary'; who: string; deadline: string; valid: string; sources: { title: string; url: string }[] };
+const checked = new Date('2026-12-05T12:00:00Z');
+const rows: Row[] = [
+  {
+    state: 'California', program: 'Responsible Beverage Service (RBS) certification', required: 'Required',
+    who: 'On-premises alcohol servers and their managers (bars, restaurants, tasting rooms, clubs, stadiums, hotels, caterers and more). Register in the RBS Portal, train with an approved provider, then pass the ABC exam within 30 days of training.',
+    deadline: 'Within 60 days of your first day of work', valid: '3 years',
+    sources: [{ title: 'California ABC: RBS Training Program', url: 'https://www.abc.ca.gov/education/rbs/' }],
+  },
+  {
+    state: 'Illinois', program: 'BASSET (Beverage Alcohol Sellers and Servers Education and Training)', required: 'Required',
+    who: 'Servers, sellers, bartenders and security staff at any establishment that sells or serves alcohol. Take the class from a licensed BASSET trainer.',
+    deadline: 'The ILCC bulletin does not state one. Ask the ILCC: 312-814-2206.', valid: '3 years from the class date',
+    sources: [
+      { title: 'ILCC: BASSET program', url: 'https://ilcc.illinois.gov/divisions/education/programs/basset.html' },
+      { title: 'ILCC: BASSET Bulletin, February 2026 (PDF)', url: 'https://ilcc.illinois.gov/content/dam/soi/en/web/ilcc/divisions/basset---industry-education/basset-bulletin/BASSET%20Bulletin%20February%202026.pdf' },
+    ],
+  },
+  {
+    state: 'Oregon', program: 'OLCC Alcohol Service Permit', required: 'Required',
+    who: 'Anyone who mixes, sells or serves alcohol for drinking on the premises, and managers who supervise them. You must be 18 or older. The application fee is $23.',
+    deadline: 'Before your first shift. Since March 31, 2025, OLCC issues the temporary permit only after you apply, pay, finish the course and pass the OLCC-proctored test.', valid: '5 years',
+    sources: [{ title: 'OLCC: Alcohol Service Permits', url: 'https://www.oregon.gov/olcc/pages/alcohol-service-permits.aspx' }],
+  },
+  {
+    state: 'Pennsylvania', program: 'RAMP server/seller training', required: 'Required',
+    who: 'Alcohol service personnel: anyone who serves or sells alcohol or checks IDs, including owners and managers who do these jobs.',
+    deadline: 'Within 6 months of hire (for staff hired on or after August 8, 2016)', valid: 'The PLCB page says to retrain before your current training expires, and does not state the term. Ask the PLCB.',
+    sources: [{ title: 'PLCB: RAMP training requirements', url: 'https://www.pa.gov/agencies/lcb/alcohol-education-training/ramp/ramp-training' }],
+  },
+  {
+    state: 'Texas', program: 'TABC seller/server certification', required: 'Voluntary',
+    who: 'TABC strongly recommends it for all alcohol sellers and servers, and many retailers hire only certified staff. Separately, Texas requires sellers and servers at certain businesses, such as bars and nightclubs, to take a free TABC opioid overdose course each year.',
+    deadline: 'Voluntary, so the state sets no deadline', valid: 'Not stated on the TABC page',
+    sources: [{ title: 'TABC: TABC Certification', url: 'https://www.tabc.texas.gov/services/tabc-certification/' }],
+  },
+  {
+    state: 'Washington', program: 'Mandatory Alcohol Server Training (MAST) permit, Class 12 or 13', required: 'Required',
+    who: 'Servers, bartenders and managers at on-premises liquor-licensed businesses, plus anyone who pours tastings. Class 12 if you are 21 or older; Class 13 if you are 18 to 20.',
+    deadline: 'Within 60 days of hire. Tasting staff get no grace period.', valid: '5 years; not renewable, so take a new course before it expires',
+    sources: [
+      { title: 'WSLCB: Get an alcohol server permit', url: 'https://lcb.wa.gov/mastrvp/mandatory_alcohol_server_training' },
+      { title: 'WSLCB: MAST FAQs', url: 'https://lcb.wa.gov/mastrvp/mast_faqs' },
+    ],
+  },
+];
+const nReq = rows.filter((r) => r.required === 'Required').length;
+const path = '/alcohol-server/';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Alcohol server training', item: `${SITE_URL}${path}` },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Alcohol server training rules by state', url: `${SITE_URL}${path}`, dateModified: isoDate(checked), author: { '@id': `${SITE_URL}/#org` }, publisher: { '@id': `${SITE_URL}/#org` }, citation: rows.flatMap((r) => r.sources.map((s) => s.url)) },
+];
+---
+<Base
+  title={`Alcohol server training by state: who needs it and when | ${SITE_NAME}`}
+  description={`Alcohol server training rules from each state's alcohol agency: who needs it, the deadline after hire and how long it lasts. ${rows.length} states checked ${fmtDate(checked)}.`}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
+      <h1>Alcohol server training by state</h1>
+      <p class="meta">{rows.length} states checked against their alcohol agency, {fmtDate(checked)}. {nReq} require training; Texas keeps it voluntary.</p>
+    </div>
+  </div>
+  <section class="band band-white" aria-labelledby="alc-h">
+    <div class="wrap">
+      <h2 id="alc-h" class="band-h">Who needs alcohol server training</h2>
+      <p>Alcohol server training is a separate credential from a food handler card. The state alcohol agency sets the rule, and the agency page linked in each row is the source. For a state not listed here, ask that state's alcohol agency.</p>
+      <div class="tablewrap tw-compare">
+        <table class="status compare">
+          <thead><tr><th scope="col">State</th><th scope="col">Who needs it</th><th scope="col">Deadline</th><th scope="col">Valid for</th><th scope="col">Official source</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr id={`alc-${r.state.toLowerCase()}`}>
+                <th scope="row"><span class="st-name">{r.state}</span><span class={`chip ${r.required === 'Required' ? 's-required' : 's-not-required'}`}>{r.required}</span><span class="row-counties">{r.program}</span></th>
+                <td data-label="Who needs it">{r.who}</td>
+                <td data-label="Deadline">{r.deadline}</td>
+                <td data-label="Valid for">{r.valid}</td>
+                <td data-label="Source">{r.sources.map((s, i) => <>{i > 0 && <br />}<a href={s.url} rel="noopener">{s.title}</a></>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="meta">Checked {fmtDate(checked)}. Looking for the food handler card instead? See <a href="/states/">all states</a>.</p>
+    </div>
+  </section>
+</Base>
