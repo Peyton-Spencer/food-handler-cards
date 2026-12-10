@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../lib/site';
 
-type Row = { state: string; program: string; required: 'Required' | 'Voluntary'; who: string; deadline: string; valid: string; sources: { title: string; url: string }[] };
+type Row = { state: string; program: string; required: 'Required' | 'Voluntary'; who: string; deadline: string; valid: string; sources: { title: string; url: string }[]; guide?: string; rowChecked?: string };
 const checked = new Date('2026-12-05T12:00:00Z');
 const rows: Row[] = [
   {
@@ -13,15 +13,17 @@ const rows: Row[] = [
     who: 'On-premises alcohol servers and their managers (bars, restaurants, tasting rooms, clubs, stadiums, hotels, caterers and more). Register in the RBS Portal, train with an approved provider, then pass the ABC exam within 30 days of training.',
     deadline: 'Within 60 days of your first day of work', valid: '3 years',
     sources: [{ title: 'California ABC: RBS Training Program', url: 'https://www.abc.ca.gov/education/rbs/' }],
+    guide: '/certifications/california-rbs-certification/',
   },
   {
     state: 'Illinois', program: 'BASSET (Beverage Alcohol Sellers and Servers Education and Training)', required: 'Required',
     who: 'Servers, sellers, bartenders and security staff at any establishment that sells or serves alcohol. Take the class from a licensed BASSET trainer.',
-    deadline: 'The ILCC bulletin does not state one. Ask the ILCC: 312-814-2206.', valid: '3 years from the class date',
+    deadline: 'Within 120 days after you start work as an alcohol server', valid: '3 years; renew by taking the class again',
     sources: [
       { title: 'ILCC: BASSET program', url: 'https://ilcc.illinois.gov/divisions/education/programs/basset.html' },
-      { title: 'ILCC: BASSET Bulletin, February 2026 (PDF)', url: 'https://ilcc.illinois.gov/content/dam/soi/en/web/ilcc/divisions/basset---industry-education/basset-bulletin/BASSET%20Bulletin%20February%202026.pdf' },
+      { title: '235 ILCS 5/6-27.1 (120 days, valid 3 years)', url: 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=023500050K6-27.1' },
     ],
+    guide: '/certifications/illinois-basset/', rowChecked: 'Dec 9, 2026',
   },
   {
     state: 'Oregon', program: 'OLCC Alcohol Service Permit', required: 'Required',
@@ -32,14 +34,19 @@ const rows: Row[] = [
   {
     state: 'Pennsylvania', program: 'RAMP server/seller training', required: 'Required',
     who: 'Alcohol service personnel: anyone who serves or sells alcohol or checks IDs, including owners and managers who do these jobs.',
-    deadline: 'Within 6 months of hire (for staff hired on or after August 8, 2016)', valid: 'The PLCB page says to retrain before your current training expires, and does not state the term. Ask the PLCB.',
-    sources: [{ title: 'PLCB: RAMP training requirements', url: 'https://www.pa.gov/agencies/lcb/alcohol-education-training/ramp/ramp-training' }],
+    deadline: 'Within 6 months of hire (for staff hired on or after August 8, 2016)', valid: '2 years; retrain before it expires',
+    sources: [
+      { title: 'PLCB: RAMP training requirements', url: 'https://www.pa.gov/agencies/lcb/alcohol-education-training/ramp/ramp-training' },
+      { title: '40 Pa. Code 5.204 (expires after 2 years)', url: 'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/040/chapter5/chap5toc.html&d=reduce' },
+    ],
+    guide: '/certifications/pennsylvania-ramp/', rowChecked: 'Dec 9, 2026',
   },
   {
     state: 'Texas', program: 'TABC seller/server certification', required: 'Voluntary',
     who: 'TABC strongly recommends it for all alcohol sellers and servers, and many retailers hire only certified staff. Separately, Texas requires sellers and servers at certain businesses, such as bars and nightclubs, to take a free TABC opioid overdose course each year.',
     deadline: 'Voluntary, so the state sets no deadline', valid: '2 years from issue',
     sources: [{ title: 'TABC: TABC Certification', url: 'https://www.tabc.texas.gov/services/tabc-certification/' }, { title: 'TABC: Certification FAQs', url: 'https://www.tabc.texas.gov/faqs/tabc-certification-faqs/' }],
+    guide: '/certifications/tabc-certification/',
   },
   {
     state: 'Washington', program: 'Mandatory Alcohol Server Training (MAST) permit, Class 12 or 13', required: 'Required',
@@ -87,11 +94,11 @@ const jsonLd = [
           <tbody>
             {rows.map((r) => (
               <tr id={`alc-${r.state.toLowerCase()}`}>
-                <th scope="row"><span class="st-name">{r.state}</span><span class={`chip ${r.required === 'Required' ? 's-required' : 's-not-required'}`}>{r.required}</span><span class="row-counties">{r.program}</span></th>
+                <th scope="row"><span class="st-name">{r.state}</span><span class={`chip ${r.required === 'Required' ? 's-required' : 's-not-required'}`}>{r.required}</span><span class="row-counties">{r.program}</span>{r.guide && <span class="row-counties"><a href={r.guide}>Full guide</a></span>}</th>
                 <td data-label="Who needs it">{r.who}</td>
                 <td data-label="Deadline">{r.deadline}</td>
                 <td data-label="Valid for">{r.valid}</td>
-                <td data-label="Source">{r.sources.map((s, i) => <>{i > 0 && <br />}<a href={s.url} rel="noopener">{s.title}</a></>)}</td>
+                <td data-label="Source">{r.sources.map((s, i) => <>{i > 0 && <br />}<a href={s.url} rel="noopener">{s.title}</a></>)}{r.rowChecked && <><br /><span class="meta">Row checked {r.rowChecked}</span></>}</td>
               </tr>
             ))}
           </tbody>
