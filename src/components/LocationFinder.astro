@@ -88,7 +88,8 @@ const { places, examples } = Astro.props;
       return { q: norm(raw) };
     }
     const q = norm(raw);
-    if (byAbbr.has(q) && q.length === 2 && /^\s*[a-z]{2}\.?\s*$/i.test(raw)) return { q: norm(byAbbr.get(q)!.label) };
+    // Exact 2-letter abbreviation ("TX", "ri", "LA"): handled in rank(), which puts the state first
+    // and keeps other prefix and alias matches (Riverside, Los Angeles) below it.
     // "Riverside CA" / "Phoenix Arizona": trailing state, only if the whole text is not itself a place.
     const words = q.split(' ');
     if (words.length > 1 && !places.some((p) => names(p).includes(q))) {
@@ -103,7 +104,15 @@ const { places, examples } = Astro.props;
   function rank(raw: string): Place[] {
     const { q, st } = splitState(raw);
     if (!q) return [];
-    if (!st) return search(q, places);
+    if (!st) {
+      const abbr = q.length === 2 && /^\s*[a-z]\.?[a-z]\.?\s*$/i.test(raw) ? (byAbbr.get(q) ?? places.find((p) => p.st === q.toUpperCase() && p.kind === 'State')) : undefined;
+      if (abbr) {
+        const key = (p: Place) => `${p.label}|${p.href}`;
+        const rest = search(q, places).filter((p) => key(p) !== key(abbr));
+        return [abbr, ...rest].slice(0, 8);
+      }
+      return search(q, places);
+    }
     const pool = places.filter((p) => p.st === st.st);
     const found = search(q, pool);
     if (found.length) return found;

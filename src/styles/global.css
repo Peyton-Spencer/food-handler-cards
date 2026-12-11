@@ -408,3 +408,9 @@ main > :last-child:not(.band) { margin-bottom: 3.5rem; }
 .foot-links li { margin: 0; }
 .trust-band a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .1rem; }
 .row-counties a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .15rem; }
+
+/* tap targets, second pass (QA recheck, Dec 11): 44px minimum on every control */
+.row-guide { min-height: 44px; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; }
+.prose table a, .answer-foot a, .compare td a, .compare th a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+.skip { min-height: 44px; display: inline-flex; align-items: center; }

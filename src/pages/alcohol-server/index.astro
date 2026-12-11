@@ -75,6 +75,10 @@ const rows: Row[] = [
 // Page date = the newest check among its rows, so the intro can never lag behind a row.
 const rowDate = (r: Row) => (r.rowChecked ? new Date(`${r.rowChecked.replace(/(\d+), (\d{4})/, '$1 $2')} 12:00:00 UTC`) : baseChecked);
 const checked = new Date(Math.max(baseChecked.getTime(), ...rows.map((r) => rowDate(r).getTime())));
+const oldest = new Date(Math.min(baseChecked.getTime(), ...rows.map((r) => rowDate(r).getTime())));
+// "Dec 5 to Dec 10, 2026": says plainly that rows were checked on different days.
+const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const checkedRange = oldest.getTime() === checked.getTime() ? fmtDate(checked) : `${shortDate(oldest)} to ${fmtDate(checked)}`;
 const path = '/alcohol-server/';
 const jsonLd = [
   {
@@ -98,7 +102,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
       <h1>Do you need alcohol server training?</h1>
-      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oregon, Pennsylvania and Washington. In Texas it is voluntary. Last checked {fmtDate(checked)}.</p>
+      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oregon, Pennsylvania and Washington. In Texas it is voluntary. Rows checked {checkedRange}.</p>
     </div>
   </div>
   <section class="band band-white" aria-labelledby="alc-h">
@@ -115,7 +119,7 @@ const jsonLd = [
                 <td data-label="Who needs it">{r.who}</td>
                 <td data-label="Deadline">{r.deadline}</td>
                 <td data-label="Valid for">{r.valid}</td>
-                <td data-label="Source">{r.sources.map((s, i) => <>{i > 0 && <br />}<a href={s.url} rel="noopener">{s.title}</a></>)}{r.rowChecked && <><br /><span class="meta">Row checked {r.rowChecked}</span></>}</td>
+                <td data-label="Source">{r.sources.map((s, i) => <>{i > 0 && <br />}<a href={s.url} rel="noopener">{s.title}</a></>)}<br /><span class="meta">Row checked {fmtDate(rowDate(r))}</span></td>
               </tr>
             ))}
           </tbody>
