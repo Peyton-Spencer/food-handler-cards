@@ -26,10 +26,24 @@ const rows: Row[] = [
     guide: '/certifications/illinois-basset/', rowChecked: 'Dec 9, 2026',
   },
   {
+    state: 'Louisiana', program: 'Responsible Vendor server permit (bar card)', required: 'Required',
+    who: 'Servers and security staff at licensed alcohol and tobacco retailers (Class A General, Class A Restaurant, Class B and tobacco retail permits). Take an ATC-approved course and pass the exam (70%).',
+    deadline: 'Within 45 days after you start work', valid: '4 years; renew with an approved renewal course and exam',
+    sources: [
+      { title: 'La. R.S. 26:934 (45 days, valid 4 years)', url: 'https://www.legis.la.gov/legis/Law.aspx?d=84869' },
+      { title: 'ATC: FAQs', url: 'https://atc.louisiana.gov/about-us/faqs/' },
+    ],
+    guide: '/certifications/louisiana-responsible-vendor/', rowChecked: 'Dec 10, 2026',
+  },
+  {
     state: 'Oregon', program: 'OLCC Alcohol Service Permit', required: 'Required',
     who: 'Anyone who mixes, sells or serves alcohol for drinking on the premises, and managers who supervise them. You must be 18 or older. The application fee is $23.',
     deadline: 'Before your first shift. Since March 31, 2025, OLCC issues the temporary permit only after you apply, pay, finish the course and pass the OLCC-proctored test.', valid: '5 years',
-    sources: [{ title: 'OLCC: Alcohol Service Permits', url: 'https://www.oregon.gov/olcc/pages/alcohol-service-permits.aspx' }],
+    sources: [
+      { title: 'OLCC: Alcohol Service Permits', url: 'https://www.oregon.gov/olcc/pages/alcohol-service-permits.aspx' },
+      { title: 'ORS 471.360 and 471.542', url: 'https://www.oregonlegislature.gov/bills_laws/ors/ors471.html' },
+    ],
+    guide: '/certifications/oregon-olcc-service-permit/', rowChecked: 'Dec 10, 2026',
   },
   {
     state: 'Pennsylvania', program: 'RAMP server/seller training', required: 'Required',
@@ -81,7 +95,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
       <h1>Do you need alcohol server training?</h1>
-      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Oregon, Pennsylvania and Washington. In Texas it is voluntary. Last checked {fmtDate(checked)}.</p>
+      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oregon, Pennsylvania and Washington. In Texas it is voluntary. Last checked {fmtDate(checked)}.</p>
     </div>
   </div>
   <section class="band band-white" aria-labelledby="alc-h">
