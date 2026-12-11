@@ -3,8 +3,8 @@ name: Philadelphia County
 state: pennsylvania
 cities: [Philadelphia]
 checked: 2026-12-05
-title: "Philadelphia food safety certificate: $30, one certified person on site at all hours"
-description: "Philadelphia food businesses need one person with a city Food Safety Certificate on site at all hours. Pass an approved manager course, then pay $30. Not a card for every worker."
+title: "Philadelphia Food Safety Certificate: $30, One per Site"
+description: "Philadelphia food businesses need one person with a city Food Safety Certificate on site at all hours. Pass an approved course, then pay $30."
 h1: "Philadelphia food safety certificate"
 answer:
   question: Do I need a food handler card in Philadelphia?

@@ -13,8 +13,8 @@ tableSources:
 checked: 2026-12-07
 page: true
 related: [georgia, alabama, texas]
-title: "Florida food handler training: 60 days, valid 3 years, approved programs, no exam"
-description: "Florida food handler rules from Fla. Stat. 509.049 and rule 61C-4.023: approved food safety training within 60 days of hire, valid 3 years, no exam, no state card."
+title: "Florida Food Handler Training: 60 Days, Valid 3 Years"
+description: "Florida food handler rules: approved food safety training within 60 days of hire, valid 3 years, no exam, no state card. From Fla. Stat. 509.049."
 h1: "Florida food handler training: deadline, validity and approved programs"
 answer:
   question: Do I need a food handler card in Florida?

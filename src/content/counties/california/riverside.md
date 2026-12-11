@@ -3,8 +3,8 @@ name: Riverside County
 state: california
 cities: [Riverside, Moreno Valley, Corona, Jurupa Valley, Murrieta, Temecula, Menifee, Hemet, Palm Springs, Palm Desert, Indio, Cathedral City]
 checked: 2026-12-05
-title: "Riverside County food handler certificate: $28, 7 days, 2 years, county exam only"
-description: "Riverside County accepts only its own food handler certificate: $28, get it within 7 days, valid 2 years, 50-question exam online or in person. From official county sources."
+title: "Riverside County Food Handler Certificate: $28, 7 Days"
+description: "Riverside County accepts only its own food handler certificate: $28, get it within 7 days, valid 2 years, 50-question exam online or in person."
 h1: "Riverside County food handler certificate"
 answer:
   question: Do I need a food handler card in Riverside County?

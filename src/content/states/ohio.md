@@ -13,8 +13,8 @@ tableSources:
 checked: 2026-12-05
 page: true
 related: [west-virginia, pennsylvania, missouri]
-title: "Ohio food handler card: not required; manager certification for risk III and IV"
-description: "Ohio has no food handler card. Risk level III and IV food operations need one employee with Ohio manager certification in food protection. From OAC 3717-1-02.4 and 3701-21-25."
+title: "Ohio Food Handler Card: Not Required; Manager Rule"
+description: "Ohio has no food handler card. Risk level III and IV food operations need one employee with Ohio manager certification in food protection."
 h1: "Ohio food handler card: what the state requires instead"
 answer:
   question: Do I need a food handler card in Ohio?

@@ -55,7 +55,7 @@ Every page is **one Markdown file**. Front matter holds the structured data (ans
    - **Adjacent certification (TABC, CA RBS, BASSET, food manager):** `src/content/certifications/<slug>.md`. Copy `docs/examples/certification.md`. URL: `/certifications/<slug>/`. Set `states: [<state-slug>]` so it cross-links with that state.
    - Slugs: lowercase, hyphens, e.g. `new-york`, `los-angeles`, `tabc-certification`.
 3. Fill the front matter (schema in `src/content.config.ts`; the build fails if a required field is missing or too long):
-   - `title` (<=100 chars) and `description` (70-200 chars): unique on the site; say the actual answer.
+   - `title` (<=60 chars) and `description` (70-155 chars; `tools/check-dist.mjs` fails the build outside these limits, and on a "| Food Handler Card Rules" suffix): unique on the site; say the actual answer.
    - `h1`, `checked: YYYY-MM-DD` (the day you read the sources).
    - `answer`: `question` ("Do I need a food handler card in X?"), `verdict` (`yes`/`no`/`depends`/`not-verified`), one-sentence `headline`, and `facts` with labels **Deadline**, **Cost**, **How long it takes**, **Valid for**, **Where to get one** (add `source:` URLs; write `not verified` when the source does not say).
    - `sources`: every official page you used (title + url). Rendered in the Sources section.

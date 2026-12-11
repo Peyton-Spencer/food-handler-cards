@@ -16,8 +16,8 @@ related: ["indiana", "illinois", "tennessee"]
 localNote:
   title: "Lexington (Fayette County) runs its own card"
   text: "All food service workers in Fayette County need a food handler card issued by the Lexington-Fayette County Health Department. Cards from other providers are not valid there (<a href=\"https://www.lfchd.org/food-handler-certification/\" rel=\"noopener\">LFCHD</a>). Kentucky has no statewide card."
-title: "Kentucky food handler card: Lexington-Fayette County rules (checked Dec 2026)"
-description: "Kentucky has no statewide food handler card. Lexington-Fayette County requires its own health department card, $23 online test; certified food managers are exempt. Sources linked."
+title: "Kentucky Food Handler Card: Lexington-Fayette County Rules"
+description: "Kentucky has no statewide food handler card. Lexington-Fayette County requires its own health department card, $23 online test. Managers are exempt."
 h1: "Kentucky food handler card: Lexington and the rest of the state"
 answer:
   question: "Do I need a food handler card in Kentucky?"

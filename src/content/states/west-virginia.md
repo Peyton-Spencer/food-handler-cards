@@ -17,8 +17,8 @@ related: [ohio, pennsylvania, virginia]
 localNote:
   title: Your county decides
   text: 'West Virginia''s food rule does not require food worker cards. Your <strong>county health department</strong> can, by local ordinance. If yours does, you have 30 days from hire, and you can pay up to $10 more for a card that works in every county.'
-title: "West Virginia food handler card: county rules, 30 days, $10 statewide option"
-description: "West Virginia food worker cards depend on your county. Where required, get one within 30 days of hire. Cards last 1 to 3 years; up to $10 more makes one valid statewide. From WV law."
+title: "West Virginia Food Handler Card: County Rules, 30 Days"
+description: "West Virginia food worker cards depend on your county. Where required, get one within 30 days of hire. Cards last 1 to 3 years. From WV law."
 h1: "West Virginia food handler card: county by county"
 answer:
   question: Do I need a food handler card in West Virginia?

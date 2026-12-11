@@ -15,8 +15,8 @@ tableSources:
 checked: 2026-12-05
 page: true
 related: [new-mexico, oklahoma, louisiana]
-title: "Texas food handler card: 30-day deadline, valid 2 years, no local card allowed (checked Dec 2026)"
-description: "Texas food handler rules from DSHS and state law: finish an accredited course within 30 days, the certificate lasts 2 years, and cities cannot charge for or require a separate local card."
+title: "Texas Food Handler Card: Rules, Cost, 30-Day Deadline"
+description: "Texas food handler card: finish an accredited course within 30 days, valid 2 years. Cities cannot charge for or require a separate local card."
 h1: "Texas food handler card: who needs it, how long it lasts, what counts"
 answer:
   question: Do I need a food handler card in Texas?

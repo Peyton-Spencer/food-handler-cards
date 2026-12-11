@@ -402,3 +402,9 @@ main > :last-child:not(.band) { margin-bottom: 3.5rem; }
 .dc-foot { margin: 1.4rem 0 0; padding: .9rem 1rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .95rem; scroll-margin-top: .8rem; }
 .dc-foot h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 800; color: var(--ink); }
 .dc-foot p { margin: 0; }
+
+/* tap targets (QA sweep, Dec 10): footer links, inline method links, county links in state rows. 44px where practical, 24px minimum. */
+.foot-links a, .site-footer p a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot-links li { margin: 0; }
+.trust-band a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .1rem; }
+.row-counties a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .15rem; }

@@ -15,8 +15,8 @@ tableSources:
 checked: 2026-12-05
 page: true
 related: ["indiana", "michigan", "iowa"]
-title: "Illinois food handler training: 30 days, ANSI course, valid 3 years (checked Dec 2026)"
-description: "Illinois food handler training rules from the statute and IDPH: train within 30 days of hire, ANSI course for restaurants, renew every 3 years, at least one course at $15 or less."
+title: "Illinois Food Handler Training: 30 Days, Valid 3 Years"
+description: "Illinois food handler training: train within 30 days of hire, ANSI course for restaurants, renew every 3 years. At least one course costs $15 or less."
 h1: "Illinois food handler training: who needs it, cost and deadline"
 answer:
   question: "Do I need a food handler card in Illinois?"

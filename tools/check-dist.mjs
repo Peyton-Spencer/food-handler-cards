@@ -9,7 +9,7 @@ const errors = [];
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const html = walk(dist).filter((f) => f.endsWith('.html'));
 
-const MUST_EXIST = ['index.html', 'about/index.html', 'privacy/index.html', 'disclosure/index.html', 'states/california/index.html', 'states/index.html', 'counties/index.html', 'alcohol-server/index.html', 'food-manager/index.html', 'states/no-statewide-card/index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'sitemap-index.xml'];
+const MUST_EXIST = ['favicon.ico', 'index.html', 'about/index.html', 'privacy/index.html', 'disclosure/index.html', 'states/california/index.html', 'states/index.html', 'counties/index.html', 'alcohol-server/index.html', 'food-manager/index.html', 'states/no-statewide-card/index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'sitemap-index.xml'];
 for (const f of MUST_EXIST) if (!existsSync(join(dist, f))) errors.push(`missing ${f}`);
 if (existsSync(join(dist, 'CNAME')) && readFileSync(join(dist, 'CNAME'), 'utf8').trim() !== 'foodhandlerguide.com') errors.push('CNAME is not foodhandlerguide.com');
 
@@ -38,6 +38,11 @@ for (const f of html) {
   const d = s.match(/<meta name="description" content="([^"]*)"/)?.[1];
   if (!t) errors.push(`${rel}: no <title>`);
   if (!d) errors.push(`${rel}: no meta description`);
+  // Search snippets: titles up to 60 chars, descriptions 70-155. No "| site name" suffix, on hubs or detail pages.
+  if (t && t.length > 60) errors.push(`${rel}: title is ${t.length} chars (max 60): "${t}"`);
+  if (t && /\|\s*Food Handler Card Rules\s*$/.test(t)) errors.push(`${rel}: title has the "| Food Handler Card Rules" suffix: "${t}"`);
+  if (d && d.length > 155) errors.push(`${rel}: meta description is ${d.length} chars (max 155)`);
+  if (d && d.length < 70) errors.push(`${rel}: meta description is ${d.length} chars (min 70)`);
   if (t) titles.set(t, [...(titles.get(t) ?? []), rel]);
   if (d) descs.set(d, [...(descs.get(d) ?? []), rel]);
   for (const m of s.matchAll(/property="og:image" content="https:\/\/foodhandlerguide\.com(\/og\/[^"]+)"/g)) {

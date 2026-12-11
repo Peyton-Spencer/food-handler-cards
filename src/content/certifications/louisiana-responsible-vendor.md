@@ -4,8 +4,8 @@ shortName: LA responsible vendor
 kind: alcohol-server
 states: [louisiana]
 checked: 2026-12-10
-title: "Louisiana bar card (responsible vendor permit): 45 days to get it, valid 4 years"
-description: "Louisiana responsible vendor (bar card) rules from state law and the ATC: servers and security staff must finish an approved course within 45 days of starting work. The permit lasts 4 years."
+title: "Louisiana Bar Card: 45 Days to Get It, Valid 4 Years"
+description: "Louisiana bar card (responsible vendor permit): servers and security staff must finish an approved course within 45 days of starting work. Valid 4 years."
 h1: "Louisiana responsible vendor server permit: who needs it, deadline, how long it lasts"
 answer:
   question: Do I need a responsible vendor permit to serve alcohol in Louisiana?

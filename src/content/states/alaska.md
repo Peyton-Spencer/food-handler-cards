@@ -18,8 +18,8 @@ related: ["washington", "oregon", "hawaii"]
 localNote:
   title: "Anchorage has its own card"
   text: "The Municipality of Anchorage does not accept State-issued food worker cards (<a href=\"https://dec.alaska.gov/eh/fss/food-worker-card\" rel=\"noopener\">Alaska DEC</a>). Food workers in Anchorage need an Anchorage Food Worker Card within 21 days of hire. The online course and card cost $10, and the card is valid for 3 years (<a href=\"https://www.muni.org/departments/health_department/administration/environment/food_safety/food_worker_testing.php\" rel=\"noopener\">Anchorage Health Department</a>)."
-title: "Alaska food worker card: 30 days, $10, valid 3 years (checked Dec 2026)"
-description: "Alaska food worker card rules: get the state card within 30 days of hire, $10, valid 3 years. Anchorage requires its own card within 21 days. Sources linked."
+title: "Alaska Food Worker Card: 30 Days, $10, Valid 3 Years"
+description: "Alaska food worker card rules: get the state card within 30 days of hire, $10, valid 3 years. Anchorage requires its own card within 21 days."
 h1: "Alaska food worker card: who needs it, cost and deadline"
 answer:
   question: "Do I need a food worker card in Alaska?"

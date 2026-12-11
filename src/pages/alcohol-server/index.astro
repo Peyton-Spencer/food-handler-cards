@@ -6,7 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../lib/site';
 
 type Row = { state: string; program: string; required: 'Required' | 'Voluntary'; who: string; deadline: string; valid: string; sources: { title: string; url: string }[]; guide?: string; rowChecked?: string };
-const checked = new Date('2026-12-05T12:00:00Z');
+const baseChecked = new Date('2026-12-05T12:00:00Z'); // rows without their own rowChecked date were read on this day
 const rows: Row[] = [
   {
     state: 'California', program: 'Responsible Beverage Service (RBS) certification', required: 'Required',
@@ -72,6 +72,9 @@ const rows: Row[] = [
     ],
   },
 ];
+// Page date = the newest check among its rows, so the intro can never lag behind a row.
+const rowDate = (r: Row) => (r.rowChecked ? new Date(`${r.rowChecked.replace(/(\d+), (\d{4})/, '$1 $2')} 12:00:00 UTC`) : baseChecked);
+const checked = new Date(Math.max(baseChecked.getTime(), ...rows.map((r) => rowDate(r).getTime())));
 const path = '/alcohol-server/';
 const jsonLd = [
   {
@@ -86,7 +89,7 @@ const jsonLd = [
 ];
 ---
 <Base
-  title={`Alcohol server training by state: who needs it and when | ${SITE_NAME}`}
+  title="Alcohol Server Training by State: Who Needs It"
   description={`Alcohol server training is separate from a food handler card. Find your state for who needs it, the deadline after hire and how long it lasts.`}
   path={path}
   jsonLd={jsonLd}

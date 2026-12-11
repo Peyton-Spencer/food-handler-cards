@@ -17,8 +17,8 @@ related: [missouri, oklahoma, utah]
 localNote:
   title: Lincoln and Omaha have their own permits
   text: 'Work in Lincoln or its three-mile limit, or in the City of Omaha, and you need that health department''s food handler permit. A card from another provider does not replace it.'
-title: "Nebraska food handler permit: Lincoln and Omaha rules, $20, valid 2 years"
-description: "Nebraska has no statewide food handler card. Lincoln-Lancaster County and Omaha require local permits: $20, within 30 days of hire, valid 2 years. From the county health departments."
+title: "Nebraska Food Handler Permit: Lincoln and Omaha Rules, $20"
+description: "Nebraska has no statewide food handler card. Lincoln-Lancaster County and Omaha require local permits: $20, within 30 days of hire, valid 2 years."
 h1: "Nebraska food handler permit: Lincoln, Omaha and the rest of the state"
 answer:
   question: Do I need a food handler card in Nebraska?

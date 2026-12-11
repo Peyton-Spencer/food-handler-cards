@@ -4,8 +4,8 @@ shortName: TABC
 kind: alcohol-server
 states: [texas]
 checked: 2026-12-05
-title: "Texas TABC certification: not required by law, valid 2 years, why employers ask (checked Dec 2026)"
-description: "TABC seller-server certification from official TABC pages: state law does not require it, it lasts 2 years, and employers ask for it to get safe harbor if a worker sells to a minor."
+title: "Texas TABC Certification: Voluntary, Valid 2 Years"
+description: "TABC seller-server certification: Texas law does not require it, and it lasts 2 years. Employers ask for it to get safe harbor on sales to minors."
 h1: "Texas TABC seller-server certification: do you need it?"
 answer:
   question: Do I need TABC certification to serve alcohol in Texas?

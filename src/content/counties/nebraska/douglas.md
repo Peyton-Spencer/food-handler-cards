@@ -3,8 +3,8 @@ name: Douglas County
 state: nebraska
 cities: [Omaha]
 checked: 2026-12-05
-title: "Omaha food handler certification (Douglas County): $20, 30 days, valid 2 years"
-description: "Omaha food handlers need a Douglas County Health Department certification within 30 days of employment: $20 online, three levels, valid 2 years, under-18 fee waiver. From DCHD."
+title: "Omaha Food Handler Certification: $20, 30 Days, 2 Years"
+description: "Omaha food handlers need a Douglas County Health Department certification within 30 days of hire: $20 online, three levels, valid 2 years."
 h1: "Omaha food handler certification (Douglas County Health Department)"
 answer:
   question: Do I need a food handler card in Omaha?

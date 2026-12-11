@@ -3,8 +3,8 @@ name: Kansas City
 state: missouri
 cities: [Kansas City]
 checked: 2026-12-05
-title: "Kansas City, MO food handler card: $20 class or $25 online, valid 3 years"
-description: "Kansas City, Missouri food handler card rules from the city health department: $20 class or $25 online course, 80% score to pass, valid 3 years, accepted across the KC metro."
+title: "Kansas City, MO Food Handler Card: $20 Class, Valid 3 Years"
+description: "Kansas City, Missouri food handler card: $20 class or $25 online course, 80% to pass, valid 3 years, accepted across the KC metro."
 h1: "Kansas City, Missouri food handler card"
 answer:
   question: Do I need a food handler card in Kansas City, Missouri?

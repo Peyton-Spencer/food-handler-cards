@@ -4,8 +4,8 @@ shortName: PA RAMP
 kind: alcohol-server
 states: [pennsylvania]
 checked: 2026-12-09
-title: "Pennsylvania RAMP server/seller training: within 6 months, valid 2 years (checked Dec 2026)"
-description: "PA RAMP rules from the PLCB and the Liquor Code: alcohol servers must finish server/seller training within 6 months of hire, pass with 80%, and retrain every 2 years."
+title: "Pennsylvania RAMP Training: 6 Months, Valid 2 Years"
+description: "PA RAMP training: alcohol servers must finish server/seller training within 6 months of hire, pass with 80%, and retrain every 2 years."
 h1: "Pennsylvania RAMP server/seller training: who needs it, deadline, how long it lasts"
 answer:
   question: Do I need RAMP training to serve alcohol in Pennsylvania?

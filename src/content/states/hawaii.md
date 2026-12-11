@@ -13,8 +13,8 @@ tableSources:
 checked: 2026-12-05
 page: true
 related: ["alaska", "california", "oregon"]
-title: "Hawaii food handler certification: one certified person per shift (checked Dec 2026)"
-description: "Hawaii food handler rules from the Department of Health: one employee with food handler certification on duty at all hours. Free state class, valid 3 years; ANSI courses accepted."
+title: "Hawaii Food Handler Certification: One Certified per Shift"
+description: "Hawaii food handler rules: one employee with food handler certification on duty at all hours. Free state class, valid 3 years; ANSI courses accepted."
 h1: "Hawaii food handler certification: who needs it"
 answer:
   question: "Do I need a food handler card in Hawaii?"

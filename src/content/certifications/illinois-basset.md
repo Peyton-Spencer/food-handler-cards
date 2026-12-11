@@ -4,8 +4,8 @@ shortName: IL BASSET
 kind: alcohol-server
 states: [illinois]
 checked: 2026-12-09
-title: "Illinois BASSET certification: required within 120 days, valid 3 years (checked Dec 2026)"
-description: "Illinois BASSET rules from state law and the ILCC: alcohol servers must complete BASSET training within 120 days of starting work, and the certificate lasts 3 years."
+title: "Illinois BASSET Certification: 120 Days, Valid 3 Years"
+description: "Illinois BASSET certification: alcohol servers must complete BASSET training within 120 days of starting work. The certificate lasts 3 years."
 h1: "Illinois BASSET certification: who needs it, deadline, how long it lasts"
 answer:
   question: Do I need BASSET certification to serve alcohol in Illinois?

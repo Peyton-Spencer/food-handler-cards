@@ -16,8 +16,8 @@ related: ["new-mexico", "california", "utah"]
 localNote:
   title: "Your county sets the rule"
   text: "Arizona has no statewide card. State law lets each county decide, and sets the course standard for counties that require one (<a href=\"https://www.azleg.gov/ars/11/00269-12.htm\" rel=\"noopener\">A.R.S. 11-269.12</a>). This page covers Maricopa County in detail. For any other county, ask that county's environmental health office."
-title: "Arizona food handler card: county rules, Maricopa 30 days (checked Dec 2026)"
-description: "Arizona food handler card rules: no state card, each county decides. Maricopa County requires training within 30 days, valid 3 years, from an ANSI course. Sources linked."
+title: "Arizona Food Handler Card: County Rules, Maricopa 30 Days"
+description: "Arizona has no state food handler card; each county decides. Maricopa County requires training within 30 days, valid 3 years, from an ANSI course."
 h1: "Arizona food handler card: county rules and Maricopa County"
 answer:
   question: "Do I need a food handler card in Arizona?"

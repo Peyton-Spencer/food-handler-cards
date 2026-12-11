@@ -3,8 +3,8 @@ name: Tulsa County
 state: oklahoma
 cities: [Tulsa, Broken Arrow, Owasso, Bixby, Jenks, Sand Springs, Glenpool, Collinsville, Skiatook, Sperry]
 checked: 2026-12-05
-title: "Tulsa food handler permit (THD): $20 online class, valid 3 years"
-description: "Tulsa County food workers need a Tulsa Health Department food handler permit at work: $20 online class of about an hour, valid 3 years, third-party courses not accepted. From THD."
+title: "Tulsa Food Handler Permit: $20 Online Class, 3 Years"
+description: "Tulsa County food workers need a Tulsa Health Department food handler permit at work: $20 online class of about an hour, valid 3 years."
 h1: "Tulsa food handler permit (Tulsa Health Department)"
 answer:
   question: Do I need a food handler permit in Tulsa?

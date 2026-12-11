@@ -3,8 +3,8 @@ name: San Diego County
 state: california
 cities: [San Diego, Chula Vista, Oceanside, Escondido, Carlsbad, El Cajon, Vista, San Marcos, Encinitas, National City, La Mesa, Santee]
 checked: 2026-12-05
-title: "San Diego County food handler card: what counts, renewal, cost (checked Dec 2026)"
-description: "San Diego County runs its own food handler program: which cards count, the county's provider list with ANSI IDs, renewal and the $2 county packet. From official sources."
+title: "San Diego County Food Handler Card: What Counts, Cost"
+description: "San Diego County runs its own food handler program: which cards count, the county's provider list with ANSI IDs, renewal and the $2 county packet."
 h1: "San Diego County food handler card"
 answer:
   question: Do I need a food handler card in San Diego County?
@@ -68,19 +68,19 @@ The County of San Diego lists these providers with their ANSI IDs and websites o
 
 | Provider | ANSI ID (as listed) | Website (as listed by the county) |
 | --- | --- | --- |
-| 1 AAA Food Handler | 8952 | <a href="http://www.aaafoodhandler.com" rel="nofollow noopener">aaafoodhandler.com</a> |
-| AboveTraining / StateFoodSafety.com | 1020 | <a href="http://www.statefoodsafety.com" rel="nofollow noopener">statefoodsafety.com</a> |
-| EduClasses | 1135 | <a href="http://www.educlasses.org" rel="nofollow noopener">educlasses.org</a> |
+| 1 AAA Food Handler | 8952 | <a href="https://www.aaafoodhandler.com" rel="nofollow noopener">aaafoodhandler.com</a> |
+| AboveTraining / StateFoodSafety.com | 1020 | <a href="https://www.statefoodsafety.com" rel="nofollow noopener">statefoodsafety.com</a> |
+| EduClasses | 1135 | <a href="https://www.educlasses.org" rel="nofollow noopener">educlasses.org</a> |
 | FoodSafePal | 9176 | <a href="https://foodsafepal.com" rel="nofollow noopener">foodsafepal.com</a> |
 | My FoodServiceLicense | 9154 | <a href="https://myfoodservicelicense.com" rel="nofollow noopener">myfoodservicelicense.com</a> |
-| National Registry of Food Safety Professionals | 0656 | <a href="http://www.nrfsp.com" rel="nofollow noopener">nrfsp.com</a> |
-| Responsible Training / Safeway Certifications, LLC | 1042 | <a href="http://www.responsibletraining.com" rel="nofollow noopener">responsibletraining.com</a> |
-| ServSafe / National Restaurant Association | 0655 | <a href="http://www.servsafe.com" rel="nofollow noopener">servsafe.com</a> |
+| National Registry of Food Safety Professionals | 0656 | <a href="https://www.nrfsp.com" rel="nofollow noopener">nrfsp.com</a> |
+| Responsible Training / Safeway Certifications, LLC | 1042 | <a href="https://www.responsibletraining.com" rel="nofollow noopener">responsibletraining.com</a> |
+| ServSafe / National Restaurant Association | 0655 | <a href="https://www.servsafe.com" rel="nofollow noopener">servsafe.com</a> |
 | The Always Food Safety Company, LLC | 1203 | <a href="https://www.alwaysfoodsafe.com" rel="nofollow noopener">alwaysfoodsafe.com</a> |
 | Trust20 | 9065 | <a href="https://trust20.co" rel="nofollow noopener">trust20.co</a> |
 | Userve | 9064 | <a href="https://www.userve.com/us" rel="nofollow noopener">userve.com</a> |
 | World Food Safety Organization | 9129 | <a href="https://academy.worldfoodsafety.org/#/fpm" rel="nofollow noopener">academy.worldfoodsafety.org</a> |
-| 360training.com, Inc. (Learn2Serve) | 0975 | <a href="http://www.learn2serve.com" rel="nofollow noopener">learn2serve.com</a> |
+| 360training.com, Inc. (Learn2Serve) | 0975 | <a href="https://www.learn2serve.com" rel="nofollow noopener">learn2serve.com</a> |
 
 ### How to choose
 

@@ -13,8 +13,8 @@ tableSources:
 checked: 2026-12-06
 page: true
 related: [washington, idaho, california]
-title: "Oregon food handler card: 30 days, $10, valid 3 years, approved providers only"
-description: "Oregon food handler card rules from ORS 624.570 and the Oregon Health Authority: get it within 30 days of hire, $10, valid 3 years statewide, approved providers only."
+title: "Oregon Food Handler Card: 30 Days, $10, Valid 3 Years"
+description: "Oregon food handler card rules: get it within 30 days of hire, $10, valid 3 years statewide, approved providers only. From ORS 624.570 and OHA."
 h1: "Oregon food handler card: deadline, cost and approved providers"
 answer:
   question: Do I need a food handler card in Oregon?

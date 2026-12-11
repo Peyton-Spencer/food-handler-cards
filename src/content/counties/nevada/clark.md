@@ -3,8 +3,8 @@ name: Clark County
 state: nevada
 cities: [Las Vegas, Henderson, North Las Vegas, Paradise, Enterprise, Spring Valley, Sunrise Manor, Summerlin, Boulder City, Mesquite, Laughlin]
 checked: 2026-12-05
-title: "Las Vegas food handler card (SNHD): $25, in-person test, valid 3 years"
-description: "Clark County food workers need a Southern Nevada Health District food handler card before starting work: $25, 20-question test, 70% to pass, valid 3 years. From SNHD sources."
+title: "Las Vegas Food Handler Card (SNHD): $25, Valid 3 Years"
+description: "Clark County food workers need a Southern Nevada Health District food handler card before starting work: $25, 20-question test, valid 3 years."
 h1: "Las Vegas and Clark County food handler card (SNHD)"
 answer:
   question: Do I need a food handler card in Las Vegas?

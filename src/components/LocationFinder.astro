@@ -1,6 +1,6 @@
 ---
 // Accessible autocomplete (ARIA 1.2 combobox + listbox). Options: states, county guides, and cities in county guides.
-export interface Place { label: string; kind: 'State' | 'County' | 'City'; sub: string; href: string; guide: boolean }
+export interface Place { label: string; kind: 'State' | 'County' | 'City'; sub: string; href: string; guide: boolean; st?: string; stName?: string; alt?: string[] }
 interface Props { places: Place[]; examples: string }
 const { places, examples } = Astro.props;
 ---
@@ -16,28 +16,100 @@ const { places, examples } = Astro.props;
   <p class="finder-msg" id="finder-msg" role="status" aria-live="polite"></p>
 </form>
 <script>
-  type Place = { label: string; kind: string; sub: string; href: string; guide: boolean };
+  // Matching, in order: exact label or alias, label prefix, word prefix, substring.
+  // Input forms: "TX", "Riverside, CA", "Riverside California", "Washington DC", "DC", "Philly".
+  // If nothing matches, one typo is forgiven (edit distance 1, or 2 for 8+ letters) against labels and aliases.
+  type Place = { label: string; kind: string; sub: string; href: string; guide: boolean; st?: string; stName?: string; alt?: string[] };
   const form = document.getElementById('finder') as HTMLFormElement;
   const input = document.getElementById('finder-q') as HTMLInputElement;
   const list = document.getElementById('finder-list') as HTMLUListElement;
   const msg = document.getElementById('finder-msg') as HTMLElement;
   const places: Place[] = JSON.parse(form.dataset.places || '[]');
-  const norm = (s: string) => s.toLowerCase().replace(/\bcounty\b/g, '').replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
+  const norm = (s: string) => s.toLowerCase().replace(/\./g, '').replace(/\bcounty\b/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const states = places.filter((p) => p.kind === 'State' && p.st);
+  const byAbbr = new Map(states.map((p) => [p.st!.toLowerCase(), p]));
+  const byName = new Map(states.map((p) => [norm(p.label), p]));
+  const names = (p: Place) => [norm(p.label), ...(p.alt ?? []).map(norm)];
   let matches: Place[] = [];
   let active = -1;
 
-  function rank(q: string): Place[] {
-    if (!q) return [];
-    const scored: [number, Place][] = [];
-    for (const p of places) {
-      const l = norm(p.label);
+  // Optimal string alignment distance (edits, plus swaps of adjacent letters like "texsa").
+  function dist(a: string, b: string): number {
+    const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++)
+      for (let j = 1; j <= b.length; j++) {
+        const c = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    return d[a.length][b.length];
+  }
+  const kindRank = (p: Place) => (p.kind === 'County' ? 0 : p.kind === 'State' ? 1 : 2);
+  function score(q: string, p: Place): number {
+    let best = -1;
+    for (const l of names(p)) {
       let s = -1;
       if (l === q) s = 0;
       else if (l.startsWith(q)) s = 1;
       else if (l.split(' ').some((w) => w.startsWith(q))) s = 2;
-      if (s >= 0) scored.push([s * 10 + (p.kind === 'County' ? 0 : p.kind === 'State' ? 1 : 2), p]);
+      else if (q.length >= 3 && l.includes(q)) s = 3;
+      if (s >= 0 && (best < 0 || s < best)) best = s;
     }
-    return scored.sort((a, b) => a[0] - b[0]).slice(0, 8).map((x) => x[1]);
+    return best;
+  }
+  function search(q: string, pool: Place[]): Place[] {
+    const scored: [number, Place][] = [];
+    for (const p of pool) { const s = score(q, p); if (s >= 0) scored.push([s * 10 + kindRank(p), p]); }
+    if (!scored.length && q.length >= 4) {
+      const max = q.length >= 8 ? 2 : 1;
+      for (const p of pool) {
+        let best = 99;
+        for (const l of names(p)) {
+          best = Math.min(best, dist(q, l));
+          // tolerate a typo while the user is still typing the rest
+          if (l.length > q.length) best = Math.min(best, dist(q, l.slice(0, q.length)));
+        }
+        if (best <= max) scored.push([40 + best * 10 + kindRank(p), p]);
+      }
+    }
+    const seen = new Set<string>();
+    return scored.sort((a, b) => a[0] - b[0]).map((x) => x[1]).filter((p) => { const k = `${p.label}|${p.href}`; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+  }
+  // Returns the place part and, if given, the state the user named after it.
+  function splitState(raw: string): { q: string; st?: Place } {
+    const parts = raw.split(',');
+    if (parts.length > 1) {
+      const tail = norm(parts.slice(1).join(' '));
+      const st = byAbbr.get(tail) ?? byName.get(tail);
+      const head = norm(parts[0]);
+      if (st && head) return { q: head, st };
+      if (st && !head) return { q: norm(st.label), st };
+      return { q: norm(raw) };
+    }
+    const q = norm(raw);
+    if (byAbbr.has(q) && q.length === 2 && /^\s*[a-z]{2}\.?\s*$/i.test(raw)) return { q: norm(byAbbr.get(q)!.label) };
+    // "Riverside CA" / "Phoenix Arizona": trailing state, only if the whole text is not itself a place.
+    const words = q.split(' ');
+    if (words.length > 1 && !places.some((p) => names(p).includes(q))) {
+      for (let n = Math.min(3, words.length - 1); n >= 1; n--) {
+        const tail = words.slice(-n).join(' ');
+        const st = (n === 1 && tail.length === 2 ? byAbbr.get(tail) : undefined) ?? byName.get(tail);
+        if (st) return { q: words.slice(0, -n).join(' '), st };
+      }
+    }
+    return { q };
+  }
+  function rank(raw: string): Place[] {
+    const { q, st } = splitState(raw);
+    if (!q) return [];
+    if (!st) return search(q, places);
+    const pool = places.filter((p) => p.st === st.st);
+    const found = search(q, pool);
+    if (found.length) return found;
+    // "Texas, TX" or a state named with its own abbreviation: the state itself.
+    if (norm(st.label) === q || (st.alt ?? []).some((a) => norm(a) === q)) return [st];
+    return [];
   }
   function setActive(i: number) {
     active = i;
@@ -53,8 +125,7 @@ const { places, examples } = Astro.props;
     if (!show) setActive(-1);
   }
   function render() {
-    const q = norm(input.value);
-    matches = rank(q);
+    matches = rank(input.value);
     list.innerHTML = '';
     matches.forEach((p, i) => {
       const li = document.createElement('li');
@@ -70,8 +141,9 @@ const { places, examples } = Astro.props;
     });
     msg.textContent = '';
     open(matches.length > 0);
+    const sq = norm(input.value);
     document.querySelectorAll<SVGElement>('.usmap [data-name]').forEach((el) => {
-      el.classList.toggle('dim', q.length > 0 && !(el.dataset.name || '').startsWith(q));
+      el.classList.toggle('dim', sq.length > 0 && !(el.dataset.name || '').startsWith(sq));
     });
   }
   function go(p: Place) { open(false); input.value = p.label; location.href = p.href; }
@@ -86,9 +158,8 @@ const { places, examples } = Astro.props;
   input.addEventListener('blur', () => setTimeout(() => open(false), 120));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const q = norm(input.value);
-    if (!q) { input.focus(); return; }
-    const m = active >= 0 ? matches[active] : rank(q)[0];
+    if (!norm(input.value)) { input.focus(); return; }
+    const m = active >= 0 ? matches[active] : rank(input.value)[0];
     if (m) { go(m); return; }
     msg.textContent = `No match for "${input.value.trim()}". Try a state name, or a county we cover: ${form.dataset.examples}. For any other county, start with its state's page or table row.`;
   });

@@ -17,8 +17,8 @@ related: [ohio, west-virginia, new-jersey]
 localNote:
   title: Philadelphia has its own certificate
   text: 'Philadelphia requires at least one person with a <strong>City of Philadelphia Food Safety Certificate</strong> on site at all hours. Other workers need no card.'
-title: "Pennsylvania food handler card: not required; certified employee rule and Philadelphia"
-description: "Pennsylvania has no food handler card. Each retail food facility needs one employee with an accredited food protection manager certificate. Philadelphia adds a $30 city certificate."
+title: "Pennsylvania Food Handler Card: Not Required; Manager Rule"
+description: "Pennsylvania has no food handler card. Each retail food facility needs one employee with an accredited food protection manager certificate."
 h1: "Pennsylvania food handler card: what the law requires instead"
 answer:
   question: Do I need a food handler card in Pennsylvania?

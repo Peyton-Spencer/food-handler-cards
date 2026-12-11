@@ -16,8 +16,8 @@ related: [utah, oregon, california]
 localNote:
   title: Clark County has its own card
   text: 'Work in Las Vegas, Henderson, North Las Vegas or anywhere else in Clark County and you need the <strong>Southern Nevada Health District card</strong> before your first day. Online course certificates from other providers do not replace the SNHD test.'
-title: "Nevada food handler card: Clark County (SNHD) rules, $25 card, 3 years"
-description: "Nevada has no statewide food handler card. Clark County requires the Southern Nevada Health District card before you start work: $25, in-person test, valid 3 years."
+title: "Nevada Food Handler Card: Clark County (SNHD) Rules, $25"
+description: "Nevada has no statewide food handler card. Clark County requires the Southern Nevada Health District card before you start work: $25, valid 3 years."
 h1: "Nevada food handler card: Las Vegas and the rest of the state"
 answer:
   question: Do I need a food handler card in Nevada?

@@ -4,8 +4,8 @@ shortName: OLCC service permit
 kind: alcohol-server
 states: [oregon]
 checked: 2026-12-10
-title: "Oregon OLCC alcohol service permit: $23, valid 5 years, needed before you serve (checked Dec 2026)"
-description: "Oregon OLCC alcohol service permit rules from the OLCC and state law: apply in CAMP, pay $23, take an approved class and the OLCC test before your first shift. Good for 5 years."
+title: "Oregon OLCC Service Permit: $23, Valid 5 Years"
+description: "Oregon OLCC alcohol service permit: apply in CAMP, pay $23, take an approved class and the OLCC test before your first shift. Good for 5 years."
 h1: "Oregon OLCC alcohol service permit: who needs it, cost, how long it lasts"
 answer:
   question: Do I need an OLCC service permit to serve alcohol in Oregon?

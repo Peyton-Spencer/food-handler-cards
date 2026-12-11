@@ -11,8 +11,8 @@ tableSources:
 checked: 2026-12-05
 page: true
 related: [north-carolina, virginia, tennessee]
-title: "South Carolina food handler card: who needs one under Regulation 61-25"
-description: "South Carolina has no card for every worker. The person in charge must hold a food handler or manager certificate at all times, and one supervisor must be a certified manager."
+title: "South Carolina Food Handler Card: Who Needs One"
+description: "South Carolina has no card for every worker. The person in charge must hold a food handler or manager certificate, and one supervisor must be certified."
 h1: "South Carolina food handler card: the person-in-charge rule"
 answer:
   question: Do I need a food handler card in South Carolina?

@@ -3,8 +3,8 @@ name: Maricopa County
 state: arizona
 cities: [Phoenix, Mesa, Chandler, Scottsdale, Gilbert, Glendale, Tempe, Surprise, Goodyear, Buckeye, Avondale]
 checked: 2026-12-07
-title: "Maricopa County food handler card: 30 days, valid 3 years, ANSI providers"
-description: "Maricopa County (Phoenix) food handler rules from the county Environmental Health Code: training within 30 days, certificate valid 3 years, ANSI-accredited course."
+title: "Maricopa County Food Handler Card: 30 Days, Valid 3 Years"
+description: "Maricopa County (Phoenix) food handler rules: training within 30 days, certificate valid 3 years, from an ANSI-accredited course. From the county code."
 h1: "Maricopa County food handler certificate"
 answer:
   question: Do I need a food handler card in Maricopa County?

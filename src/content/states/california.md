@@ -15,8 +15,8 @@ localNote:
   title: Check your county first
   text: 'Riverside, San Diego and San Bernardino counties run their own food handler programs, and the state card below does <strong>not</strong> count there. Work in one of them and you need that county''s card, with its own deadline, price and validity. Everywhere else in California, including Los Angeles County, the state rules on this page apply.'
 related: [oregon, washington, new-mexico]
-title: "California food handler card: rules, cost, validity, county exceptions (checked Dec 2026)"
-description: "California food handler card rules from official sources: 30 days to get it, valid 3 years, employer pays, and the three counties (San Diego, San Bernardino, Riverside) that use their own cards."
+title: "California Food Handler Card: Rules, Cost, County Exceptions"
+description: "California food handler card: 30 days to get it, valid 3 years, employer pays. San Diego, San Bernardino and Riverside counties use their own cards."
 h1: "California food handler card: who needs it, what counts, what it costs"
 answer:
   question: Do I need a food handler card in California?
@@ -137,19 +137,19 @@ The County of San Diego lists these providers with their ANSI IDs on its [food h
 
 | Provider | ANSI ID (as listed) | Website (as listed by the county) |
 | --- | --- | --- |
-| 1 AAA Food Handler | 8952 | <a href="http://www.aaafoodhandler.com" rel="nofollow noopener">aaafoodhandler.com</a> |
-| AboveTraining / StateFoodSafety.com | 1020 | <a href="http://www.statefoodsafety.com" rel="nofollow noopener">statefoodsafety.com</a> |
-| EduClasses | 1135 | <a href="http://www.educlasses.org" rel="nofollow noopener">educlasses.org</a> |
+| 1 AAA Food Handler | 8952 | <a href="https://www.aaafoodhandler.com" rel="nofollow noopener">aaafoodhandler.com</a> |
+| AboveTraining / StateFoodSafety.com | 1020 | <a href="https://www.statefoodsafety.com" rel="nofollow noopener">statefoodsafety.com</a> |
+| EduClasses | 1135 | <a href="https://www.educlasses.org" rel="nofollow noopener">educlasses.org</a> |
 | FoodSafePal | 9176 | <a href="https://foodsafepal.com" rel="nofollow noopener">foodsafepal.com</a> |
 | My FoodServiceLicense | 9154 | <a href="https://myfoodservicelicense.com" rel="nofollow noopener">myfoodservicelicense.com</a> |
-| National Registry of Food Safety Professionals | 0656 | <a href="http://www.nrfsp.com" rel="nofollow noopener">nrfsp.com</a> |
-| Responsible Training / Safeway Certifications, LLC | 1042 | <a href="http://www.responsibletraining.com" rel="nofollow noopener">responsibletraining.com</a> |
-| ServSafe / National Restaurant Association | 0655 | <a href="http://www.servsafe.com" rel="nofollow noopener">servsafe.com</a> |
+| National Registry of Food Safety Professionals | 0656 | <a href="https://www.nrfsp.com" rel="nofollow noopener">nrfsp.com</a> |
+| Responsible Training / Safeway Certifications, LLC | 1042 | <a href="https://www.responsibletraining.com" rel="nofollow noopener">responsibletraining.com</a> |
+| ServSafe / National Restaurant Association | 0655 | <a href="https://www.servsafe.com" rel="nofollow noopener">servsafe.com</a> |
 | The Always Food Safety Company, LLC | 1203 | <a href="https://www.alwaysfoodsafe.com" rel="nofollow noopener">alwaysfoodsafe.com</a> |
 | Trust20 | 9065 | <a href="https://trust20.co" rel="nofollow noopener">trust20.co</a> |
 | Userve | 9064 | <a href="https://www.userve.com/us" rel="nofollow noopener">userve.com</a> |
 | World Food Safety Organization | 9129 | <a href="https://academy.worldfoodsafety.org/#/fpm" rel="nofollow noopener">academy.worldfoodsafety.org</a> |
-| 360training.com, Inc. (Learn2Serve) | 0975 | <a href="http://www.learn2serve.com" rel="nofollow noopener">learn2serve.com</a> |
+| 360training.com, Inc. (Learn2Serve) | 0975 | <a href="https://www.learn2serve.com" rel="nofollow noopener">learn2serve.com</a> |
 
 ### San Bernardino and Riverside
 

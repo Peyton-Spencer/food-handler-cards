@@ -52,6 +52,7 @@ const current = (href: string) => path === href || (href === '/states/' && path.
 <link rel="canonical" href={canonical}>
 {noindex && <meta name="robots" content="noindex">}
 <meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -91,7 +92,7 @@ const current = (href: string) => path === href || (href === '/states/' && path.
     <div class="foot-grid">
       <div>
         <p class="foot-brand">{SITE_NAME}</p>
-        <p>An independent guide, not a government site. Rules link to the official source. Last checked {fmtDate(newest)}. <a href="/about/">How we check</a>.</p>
+        <p>An independent guide, not a government site. Rules link to the official source. Site last checked {fmtDate(newest)}. <a href="/about/">How we check</a>.</p>
       </div>
       <div>
         <p class="foot-h">Guides</p>

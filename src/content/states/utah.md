@@ -13,8 +13,8 @@ tableSources:
 checked: 2026-12-05
 page: true
 related: [nevada, oregon, washington]
-title: "Utah food handler permit: 14-day course, 30-day permit, $15 fee cap, valid 3 years"
-description: "Utah food handler permit rules from the statute and Utah DHHS: pass an approved course within 14 days, get your local permit within 30 days, permit fee capped at $15, valid 3 years statewide."
+title: "Utah Food Handler Permit: 14-Day Course, 30-Day Permit"
+description: "Utah food handler permit: pass an approved course within 14 days, get your local permit within 30 days, fee capped at $15, valid 3 years statewide."
 h1: "Utah food handler permit: deadlines, cost and approved courses"
 answer:
   question: Do I need a food handler permit in Utah?

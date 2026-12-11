@@ -30,8 +30,8 @@ const answer = z.object({
 const faq = z.object({ q: z.string(), a: z.string() });
 
 const pageFields = {
-  title: z.string().max(100), // <title>, unique per page
-  description: z.string().min(70).max(200), // meta description, unique per page
+  title: z.string().max(60), // <title>, unique per page, 60 chars max
+  description: z.string().min(70).max(155), // meta description, unique per page, 155 chars max
   h1: z.string(),
   answer,
   sources: z.array(source).min(1),

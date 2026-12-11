@@ -13,8 +13,8 @@ tableSources:
 checked: 2026-12-06
 page: true
 related: [oregon, idaho, utah]
-title: "Washington food worker card: 14 days, $10, first card valid 2 years"
-description: "Washington food worker card rules from WA DOH and WAC 246-217: get it within 14 days, $10 fee, 80% to pass, first card valid 2 years, renewals 3 or 5 years."
+title: "Washington Food Worker Card: 14 Days, $10, Valid 2 Years"
+description: "Washington food worker card rules: get it within 14 days, $10 fee, 80% to pass, first card valid 2 years, renewals 3 or 5 years."
 h1: "Washington food worker card: deadline, cost and how long it lasts"
 answer:
   question: Do I need a food worker card in Washington?

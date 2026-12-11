@@ -16,8 +16,8 @@ related: [nebraska, oklahoma, nevada]
 localNote:
   title: Your city or county sets the rule
   text: 'Missouri has no state card. Kansas City, Clay County and other local health departments run their own programs. The Kansas City metro departments accept each other''s cards.'
-title: "Missouri food handler card: no state rule, Kansas City and county programs"
-description: "Missouri has no statewide food handler card. Kansas City and Clay County require local cards, $20 to $25, valid 3 years. From Missouri DHSS and local health department pages."
+title: "Missouri Food Handler Card: Kansas City and County Rules"
+description: "Missouri has no statewide food handler card. Kansas City and Clay County require local cards, $20 to $25, valid 3 years. From official sources."
 h1: "Missouri food handler card: where you need one"
 answer:
   question: Do I need a food handler card in Missouri?

@@ -3,8 +3,8 @@ name: San Bernardino County
 state: california
 cities: [San Bernardino, Fontana, Rancho Cucamonga, Ontario, Victorville, Rialto, Hesperia, Chino, Chino Hills, Upland, Redlands, Apple Valley]
 checked: 2026-12-05
-title: "San Bernardino County food handler card: $22, 14 days, county card only"
-description: "San Bernardino County accepts only its own food handler card: $22 every three years, 14 calendar days to get it, 40-question online test. From official county sources."
+title: "San Bernardino County Food Handler Card: $22, 14 Days"
+description: "San Bernardino County accepts only its own food handler card: $22 every three years, 14 calendar days to get it, 40-question online test."
 h1: "San Bernardino County food handler card"
 answer:
   question: Do I need a food handler card in San Bernardino County?

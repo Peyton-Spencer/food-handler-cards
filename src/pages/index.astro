@@ -16,6 +16,8 @@ const stateHref = (name: string) => {
   const e = byName[name];
   return e?.data.page ? `/states/${e.id}/` : `/states/#st-${slugify(name)}`;
 };
+const abbrOf = (id: string) => byId[id]?.data.abbr ?? '';
+const nameOf = (id: string) => byId[id]?.data.name ?? '';
 const places: Place[] = [
   ...ALL_STATES.map((s) => ({
     label: s.name,
@@ -23,26 +25,64 @@ const places: Place[] = [
     sub: byName[s.name] ? (byName[s.name].data.page ? 'Full state guide' : 'Checked: see table row') : 'Not yet checked',
     href: stateHref(s.name),
     guide: !!byName[s.name]?.data.page,
+    st: s.abbr,
+    stName: s.name,
   })),
-  ...counties.map((c) => ({ label: c.data.name, kind: 'County' as const, sub: `${byId[c.data.state.id]?.data.name ?? ''}: county guide`, href: `/states/${c.id}/`, guide: true })),
+  ...counties.map((c) => ({ label: c.data.name, kind: 'County' as const, sub: `${nameOf(c.data.state.id)}: county guide`, href: `/states/${c.id}/`, guide: true, st: abbrOf(c.data.state.id), stName: nameOf(c.data.state.id) })),
   ...counties.flatMap((c) =>
-    c.data.cities.map((city) => ({ label: city, kind: 'City' as const, sub: `${c.data.name}, ${byId[c.data.state.id]?.data.abbr ?? ''}: county guide`, href: `/states/${c.id}/`, guide: true })),
+    c.data.cities.map((city) => ({ label: city, kind: 'City' as const, sub: `${c.data.name}, ${abbrOf(c.data.state.id)}: county guide`, href: `/states/${c.id}/`, guide: true, st: abbrOf(c.data.state.id), stName: nameOf(c.data.state.id) })),
   ),
 ];
+// Cities and counties the site covers on a state page section (no page of their own). Each anchor is a heading on that state page.
+const section = (label: string, kind: Place['kind'], stateId: string, anchor: string, note: string, alt?: string[]): Place => ({
+  label, kind, sub: `${nameOf(stateId)}: ${note}`, href: `/states/${stateId}/#${anchor}`, guide: true, st: abbrOf(stateId), stName: nameOf(stateId), ...(alt ? { alt } : {}),
+});
+const covered: [string, Place['kind'], string, string, string, string[]?][] = [
+  ['Birmingham', 'City', 'alabama', 'jefferson-county-birmingham', 'Jefferson County rules'],
+  ['Jefferson County', 'County', 'alabama', 'jefferson-county-birmingham', 'county rules'],
+  ['Mobile', 'City', 'alabama', 'mobile-county', 'Mobile County rules'],
+  ['Mobile County', 'County', 'alabama', 'mobile-county', 'county rules'],
+  ['Anchorage', 'City', 'alaska', 'anchorage-a-separate-card', 'Anchorage card rules'],
+  ['Los Angeles', 'City', 'california', 'county-exceptions', 'state card applies'],
+  ['Los Angeles County', 'County', 'california', 'county-exceptions', 'state card applies'],
+  ['Chicago', 'City', 'illinois', 'local-rules', 'no separate city card'],
+  ['Lexington', 'City', 'kentucky', 'lexington-fayette-county', 'Lexington-Fayette County rules', ['Lexington-Fayette', 'Lexington Fayette County']],
+  ['Fayette County', 'County', 'kentucky', 'lexington-fayette-county', 'Lexington-Fayette County rules'],
+  ['Clay County', 'County', 'missouri', 'clay-county', 'county rules'],
+  ['Washoe County', 'County', 'nevada', 'rest-of-nevada', 'rest of Nevada'],
+  ['Reno', 'City', 'nevada', 'rest-of-nevada', 'Washoe County, rest of Nevada'],
+  ['Carson City', 'City', 'nevada', 'rest-of-nevada', 'rest of Nevada'],
+  ['Albuquerque', 'City', 'new-mexico', 'albuquerque-and-bernalillo-county', 'Albuquerque and Bernalillo County rules'],
+  ['Bernalillo County', 'County', 'new-mexico', 'albuquerque-and-bernalillo-county', 'Albuquerque and Bernalillo County rules'],
+  ['Salt Lake County', 'County', 'utah', 'salt-lake-county', 'county notes'],
+  ['Salt Lake City', 'City', 'utah', 'salt-lake-county', 'Salt Lake County notes'],
+];
+for (const [label, kind, stateId, anchor, note, alt] of covered) {
+  if (byId[stateId]?.data.page) places.push(section(label, kind, stateId, anchor, note, alt));
+}
+// Kansas City is a city, not a county: keep the City entry only.
+for (let i = places.length - 1; i >= 0; i--) {
+  const p = places[i];
+  if (p.kind === 'County' && places.some((o) => o !== p && o.kind === 'City' && o.label === p.label && o.href === p.href)) places.splice(i, 1);
+}
 const dcEntry = states.find((s) => s.data.abbr === 'DC');
 if (dcEntry) {
-  places.push({ label: dcEntry.data.name, kind: 'State', sub: 'See the states list', href: `/states/#st-${dcEntry.id}`, guide: !!dcEntry.data.page });
+  places.push({ label: dcEntry.data.name, kind: 'State', sub: 'See the states list', href: `/states/#st-${dcEntry.id}`, guide: !!dcEntry.data.page, st: 'DC', stName: dcEntry.data.name, alt: ['DC', 'Washington DC', 'Washington D C'] });
 }
+// Common nicknames. Only for places already in the list.
+const ALIASES: Record<string, string[]> = { Philadelphia: ['Philly'], 'Los Angeles': ['LA'], 'New York': ['NYC', 'New York City'], 'Las Vegas': ['Vegas'], 'San Francisco': ['SF'] };
+for (const p of places) if (ALIASES[p.label]) p.alt = [...(p.alt ?? []), ...ALIASES[p.label]];
 const examples = counties.map((c) => c.data.name).join(', ');
-const newest = new Date(Math.max(...states.map((s) => s.data.checked.getTime())));
+// Same date as the footer: the newest check across states, county guides and certifications.
+const newest = new Date(Math.max(...states.map((s) => s.data.checked.getTime()), ...counties.map((c) => c.data.checked.getTime()), ...(await getCollection('certifications', (e) => !e.data.draft)).map((c) => c.data.checked.getTime())));
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, publisher: { '@id': `${SITE_URL}/#org` } },
 ];
 ---
 <Base
-  title={`${SITE_NAME}: who needs a card, which one counts, by state`}
-  description="Do you need a food handler card for a restaurant or food job? Look up your state for the rule, the deadline, the cost and which course counts. Each fact links to its official source."
+  title="Food Handler Card: Do You Need One, and Which Counts?"
+  description="Do you need a food handler card for a restaurant or food job? Look up your state for the rule, the deadline, the cost and which course counts."
   path="/"
   jsonLd={jsonLd}
 >

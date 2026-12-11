@@ -17,8 +17,8 @@ related: [missouri, nebraska, texas]
 localNote:
   title: Tulsa County has its own permit
   text: 'In Tulsa County, food workers must carry an original, valid <strong>Tulsa Health Department</strong> food handler permit at work. A third-party online course does not count.'
-title: "Oklahoma food handler card: Tulsa permit rules, $20, 3 years"
-description: "Oklahoma has no statewide food handler card. Tulsa County requires a Tulsa Health Department food handler permit: $20 online class, about an hour, valid 3 years. From official sources."
+title: "Oklahoma Food Handler Card: Tulsa Permit Rules, $20"
+description: "Oklahoma has no statewide food handler card. Tulsa County requires a Tulsa Health Department food handler permit: $20 online class, valid 3 years."
 h1: "Oklahoma food handler card: Tulsa and the rest of the state"
 answer:
   question: Do I need a food handler card in Oklahoma?

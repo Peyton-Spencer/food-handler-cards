@@ -4,8 +4,8 @@ shortName: CA RBS
 kind: alcohol-server
 states: [california]
 checked: 2026-12-08
-title: "California RBS certification: required within 60 days, $3 exam, valid 3 years (checked Dec 2026)"
-description: "California RBS rules from ABC and state law: on-premises servers and managers must certify within 60 days of hire, the ABC exam costs $3, and the certificate lasts 3 years."
+title: "California RBS Certification: 60 Days, $3 Exam, 3 Years"
+description: "California RBS certification: on-premises alcohol servers and managers must certify within 60 days of hire. The ABC exam costs $3; valid 3 years."
 h1: "California RBS certification: who needs it, cost, the 2027 training change"
 answer:
   question: Do I need RBS certification to serve alcohol in California?

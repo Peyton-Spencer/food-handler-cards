@@ -3,8 +3,8 @@ name: Lancaster County
 state: nebraska
 cities: [Lincoln, Waverly, Hickman, Bennet, Firth, Malcolm, Raymond, Roca, Sprague]
 checked: 2026-12-05
-title: "Lincoln, NE food handler permit (LLCHD): $20, three levels, valid 2 years"
-description: "Lincoln-Lancaster County food handler permits: every food establishment employee needs one, $20 online, valid 2 years, three levels from Serve/Clean to Shift Manager. From LLCHD sources."
+title: "Lincoln, NE Food Handler Permit: $20, Valid 2 Years"
+description: "Lincoln-Lancaster County food handler permit: every food establishment employee needs one, $20 online, valid 2 years, three levels. From LLCHD."
 h1: "Lincoln and Lancaster County food handler permit"
 answer:
   question: Do I need a food handler permit in Lincoln, Nebraska?

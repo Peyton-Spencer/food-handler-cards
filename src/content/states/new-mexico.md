@@ -16,8 +16,8 @@ related: [texas, arizona, colorado]
 localNote:
   title: "Albuquerque has its own program"
   text: 'The state food program does not cover Bernalillo County or the City of Albuquerque (<a href="https://www.env.nm.gov/foodprogram/food-handler-and-food-manager-training/" rel="noopener">NMED</a>). Albuquerque''s own rules also require a food handler card within 30 days of employment (<a href="https://www.cabq.gov/environmentalhealth/documents/rules-of-the-fso-amendments_final_10-23-2026_unmarked.pdf" rel="noopener">City of Albuquerque FSO Rules, Part 16</a>). See the Albuquerque section below.'
-title: "New Mexico food handler card: 30 days, valid 3 years, Albuquerque rules (checked Dec 2026)"
-description: "New Mexico food handler rules from NMED and 7.6.2.8 NMAC: get an accredited card within 30 days of starting work; it lasts 3 years. Albuquerque sets its own 30-day rule."
+title: "New Mexico Food Handler Card: 30 Days, Albuquerque Rules"
+description: "New Mexico food handler card: get an accredited card within 30 days of starting work; it lasts 3 years. Albuquerque sets its own 30-day rule."
 h1: "New Mexico food handler card: who needs it, deadline, Albuquerque"
 answer:
   question: Do I need a food handler card in New Mexico?
