@@ -63,13 +63,25 @@ const rows: Row[] = [
     guide: '/certifications/tabc-certification/',
   },
   {
+    state: 'Utah', program: 'Alcohol training and education seminar (on-premise server training)', required: 'Required',
+    who: 'Everyone who serves alcohol at a business with a Utah retail license for drinking on site, such as restaurants, bars and banquets. It also covers those who manage or supervise that service. Managers also take a DABS manager class within 30 days of hire.',
+    deadline: 'Before your first day of work', valid: '3 years; take an approved seminar again',
+    sources: [
+      { title: 'Utah DABS: Training', url: 'https://abs.utah.gov/licenses-permits/training/' },
+      { title: 'Utah Code 26B-5-205 (before work, valid 3 years)', url: 'https://le.utah.gov/xcode/Title26B/Chapter5/26B-5-S205.html' },
+    ],
+    guide: '/certifications/utah-alcohol-server-training/', rowChecked: 'Dec 11, 2026',
+  },
+  {
     state: 'Washington', program: 'Mandatory Alcohol Server Training (MAST) permit, Class 12 or 13', required: 'Required',
     who: 'Servers, bartenders and managers at on-premises liquor-licensed businesses, plus anyone who pours tastings. Class 12 if you are 21 or older; Class 13 if you are 18 to 20.',
     deadline: 'Within 60 days of hire. Tasting staff get no grace period.', valid: '5 years; not renewable, so take a new course before it expires',
     sources: [
       { title: 'WSLCB: Get an alcohol server permit', url: 'https://lcb.wa.gov/mastrvp/mandatory_alcohol_server_training' },
       { title: 'WSLCB: MAST FAQs', url: 'https://lcb.wa.gov/mastrvp/mast_faqs' },
+      { title: 'RCW 66.20.310 (60 days); WAC 314-17-020 (valid 5 years)', url: 'https://app.leg.wa.gov/RCW/default.aspx?cite=66.20.310' },
     ],
+    guide: '/certifications/washington-mast-permit/', rowChecked: 'Dec 11, 2026',
   },
 ];
 // Page date = the newest check among its rows, so the intro can never lag behind a row.
@@ -102,7 +114,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
       <h1>Do you need alcohol server training?</h1>
-      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oregon, Pennsylvania and Washington. In Texas it is voluntary. Rows checked {checkedRange}.</p>
+      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oregon, Pennsylvania, Utah and Washington. In Texas it is voluntary. Rows checked {checkedRange}.</p>
     </div>
   </div>
   <section class="band band-white" aria-labelledby="alc-h">
