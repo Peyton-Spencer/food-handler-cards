@@ -73,7 +73,28 @@ No invented numbers, listings, prices or reviews. If it is not on an official pa
 
 - Each claim links its source and the page shows the date it was checked.
 - Anything unconfirmed says "not verified" or "not yet checked". Never guess.
-- No fake reviews, no invented listings or prices. No affiliate links yet; there is a marked placeholder comment in the California page. Update `/disclosure/` before any affiliate link goes live.
+- No fake reviews, no invented listings or prices. No affiliate links yet. Some pages carry an HTML comment marking an old affiliate slot; leave those comments alone. Affiliate links go only through the `affiliateProviders` field (below). Update `/disclosure/` before any affiliate link goes live.
+
+## Affiliate provider links (`affiliateProviders`)
+
+State, county and certification pages accept an optional front-matter list, `affiliateProviders`. `src/components/AffiliateProviders.astro`, rendered by `src/layouts/Guide.astro` after the guide text and before the FAQ, turns it into a small box of provider links.
+
+- **Missing or empty (every page today):** nothing renders. No box, no heading, no links.
+- **Filled:** each link gets `rel="sponsored nofollow noopener"` and `target="_blank"`. A plain disclosure sits right above the links ("Affiliate links: if you buy a course through one of these links, we may earn a commission...") and links to `/disclosure/`. Each link is followed by "(affiliate link)", as `/disclosure/` promises.
+
+```yaml
+affiliateProviders:
+  - name: Example Provider
+    url: https://example.com/course
+    note: Listed on the state approved-provider page   # optional
+```
+
+Rules:
+
+- Add a provider only for a program marked **accepted** in `/workspace/boring-bot/log/affiliates.md`. Applied, drafted or pending is not enough.
+- Before the first link goes live, update `/disclosure/` to name each program, and check `/privacy/`.
+- Link a provider only where an official source says the state or county accepts it. URLs must be `https://`.
+- Never add prices, ratings or reviews to these entries.
 - Every page must keep the Cloudflare Web Analytics beacon (in `src/layouts/Base.astro`) and the footer links; `npm run build` checks this.
 
 ## Copy lint (faircopy)

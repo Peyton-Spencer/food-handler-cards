@@ -414,3 +414,13 @@ main > :last-child:not(.band) { margin-bottom: 3.5rem; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; }
 .prose table a, .answer-foot a, .compare td a, .compare th a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
 .skip { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* affiliate provider links (only rendered when affiliateProviders is set) */
+.affiliate-providers { margin-top: 2.4rem; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.affiliate-providers h2 { margin-top: 0; }
+.aff-disclosure { font-size: .95rem; }
+.affiliate-providers ul { padding-left: 1.2rem; margin: 0; }
+.affiliate-providers li { margin: .35rem 0; }
+.affiliate-providers a { display: inline-flex; align-items: center; min-height: 44px; }
+.aff-tag { font-size: .9rem; color: var(--muted); }
+.aff-note { display: block; font-size: .9rem; color: var(--muted); }

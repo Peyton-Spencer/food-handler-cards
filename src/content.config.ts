@@ -37,6 +37,19 @@ const pageFields = {
   sources: z.array(source).min(1),
   faqs: z.array(faq).default([]),
   draft: z.boolean().default(false),
+  /**
+   * Optional affiliate provider links (AffiliateProviders.astro). Omit it, or leave it empty, and the page shows nothing.
+   * Add entries only for programs marked accepted in /workspace/boring-bot/log/affiliates.md.
+   */
+  affiliateProviders: z
+    .array(
+      z.object({
+        name: z.string().min(1), // provider name shown as the link text
+        url: z.url().startsWith('https://', 'affiliate links must use https://'),
+        note: z.string().optional(), // short plain note, e.g. which official list accepts this provider
+      }),
+    )
+    .optional(),
 };
 
 /**

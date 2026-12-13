@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AnswerBox from '../components/AnswerBox.astro';
 import Faq from '../components/Faq.astro';
 import Sources from '../components/Sources.astro';
+import AffiliateProviders from '../components/AffiliateProviders.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import Icon from '../components/Icon.astro';
 import { allGuides } from '../lib/guides';
@@ -90,6 +91,7 @@ if (data.faqs?.length) {
       <article class="prose">
         <slot />
       </article>
+      <AffiliateProviders providers={data.affiliateProviders} />
       <Faq faqs={data.faqs ?? []} />
       <Sources sources={data.sources} checked={data.checked} />
       {related.map((r) => <RelatedLinks title={r.title} links={r.links} />)}

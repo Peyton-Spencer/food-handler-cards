@@ -1,0 +1,25 @@
+---
+/**
+ * Optional affiliate provider links, driven by the `affiliateProviders` front-matter field.
+ * Renders nothing when the field is missing or empty (the normal case until a program accepts the site).
+ * Only list programs marked accepted in /workspace/boring-bot/log/affiliates.md, and update /disclosure/
+ * to name each program before the first link goes live.
+ */
+interface Provider { name: string; url: string; note?: string }
+interface Props { providers?: Provider[] }
+const providers = (Astro.props.providers ?? []).filter((p) => p && p.name && p.url);
+---
+{providers.length > 0 && (
+  <section class="affiliate-providers" id="affiliate-providers" aria-labelledby="affiliate-h">
+    <h2 id="affiliate-h">Training provider links</h2>
+    <p class="aff-disclosure">Affiliate links: if you buy a course through one of these links, we may earn a commission. Your price stays the same. <a href="/disclosure/">How we label affiliate links</a>.</p>
+    <ul>
+      {providers.map((p) => (
+        <li>
+          <a href={p.url} rel="sponsored nofollow noopener" target="_blank">{p.name}</a> <span class="aff-tag">(affiliate link)</span>
+          {p.note && <span class="aff-note">{p.note}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

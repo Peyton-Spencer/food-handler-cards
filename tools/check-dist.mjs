@@ -24,7 +24,7 @@ for (const f of html) {
     'og:image': 'property="og:image"',
     'privacy link': 'href="/privacy/"',
     'disclosure link': 'href="/disclosure/"',
-    contact: 'mailto:contact@foodhandlerguide.com',
+    contact: 'mailto:hello@foodhandlerguide.com',
     'main nav': 'href="/alcohol-server/"',
   };
   // The home page stays short: the state table lives on /states/.

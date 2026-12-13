@@ -1,6 +1,6 @@
 export const SITE_NAME = 'Food Handler Card Rules';
 export const SITE_URL = 'https://foodhandlerguide.com';
-export const CONTACT_EMAIL = 'contact@foodhandlerguide.com';
+export const CONTACT_EMAIL = 'hello@foodhandlerguide.com'; // Cloudflare Email Routing alias, forwards to the owner (receive-only)
 /** Public Cloudflare Web Analytics (RUM) site token for foodhandlerguide.com */
 export const BEACON_TOKEN = '02e2e7302e8b4b87b4a2e4eaf7ecc780';
 
