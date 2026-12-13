@@ -16,6 +16,27 @@ const rows: Row[] = [
     guide: '/certifications/california-rbs-certification/',
   },
   {
+    state: 'Colorado', program: 'Responsible alcohol beverage vendor (seller-server) training', required: 'Voluntary',
+    who: 'A licensee that wants to be a responsible alcohol beverage vendor trains staff who sell or serve alcohol, plus owners and managers who supervise them. We found no general state rule requiring each server to hold it, but liquor-licensed drugstores and liquor-store tastings do require it. Classes must be live (classroom or live-streamed), not online self-paced.',
+    deadline: 'New employees within 90 days of hire, once the licensee is designated a responsible vendor', valid: '2 years (30-day grace period); recertify by test, refresher course or new class',
+    sources: [
+      { title: 'Colorado LED: Approved Responsible Vendors Training', url: 'https://sbg.colorado.gov/approved-responsible-vendors-training' },
+      { title: 'LED Regulation 47-605 (2 hours, 70% test, 90 days, 2 years)', url: 'https://sbg.colorado.gov/sites/sbg/files/documents/Regulation%2047-605.pdf' },
+      { title: 'C.R.S. 44-3-1002 (Colorado Legislature, Title 44)', url: 'https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-44.pdf' },
+    ],
+    guide: '/certifications/colorado-responsible-vendor/', rowChecked: 'Dec 12, 2026',
+  },
+  {
+    state: 'Florida', program: 'Responsible Vendor Act (employee and manager training for vendors that qualify)', required: 'Voluntary',
+    who: 'A licensed alcohol vendor that wants responsible vendor status trains its servers and managers. We found no statute requiring every server to hold a card. A qualified vendor gets license protection if a trained employee sells to an underage person.',
+    deadline: 'Servers within 30 days of starting (supervised until trained); managers within 15 days', valid: 'not set by the statute; staff meeting every 4 months',
+    sources: [
+      { title: 'Fla. Stat. 561.705 (Responsible vendor qualification)', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0561/Sections/0561.705.html' },
+      { title: 'Fla. Stat. 561.706 (license protection)', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0561/Sections/0561.706.html' },
+    ],
+    guide: '/certifications/florida-responsible-vendor/', rowChecked: 'Dec 12, 2026',
+  },
+  {
     state: 'Illinois', program: 'BASSET (Beverage Alcohol Sellers and Servers Education and Training)', required: 'Required',
     who: 'Servers, sellers, bartenders and security staff at any establishment that sells or serves alcohol. Take the class from a licensed BASSET trainer.',
     deadline: 'Within 120 days after you start work as an alcohol server', valid: '3 years; renew by taking the class again',
@@ -114,7 +135,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
       <h1>Do you need alcohol server training?</h1>
-      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oregon, Pennsylvania, Utah and Washington. In Texas it is voluntary. Rows checked {checkedRange}.</p>
+      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oregon, Pennsylvania, Utah and Washington. In Colorado, Florida and Texas it is voluntary. Rows checked {checkedRange}.</p>
     </div>
   </div>
   <section class="band band-white" aria-labelledby="alc-h">
