@@ -57,6 +57,26 @@ const rows: Row[] = [
     guide: '/certifications/louisiana-responsible-vendor/', rowChecked: 'Dec 10, 2026',
   },
   {
+    state: 'Maryland', program: 'Alcohol awareness program certification (ATCC-approved)', required: 'Required',
+    who: 'The holder of a retail alcohol license, or an employee the holder designates, must complete an approved alcohol awareness program (at least 3 hours, with a test). State law does not say every server must; counties can add rules, and Montgomery County says a certified person must be on the premises during all hours the business sells alcohol.',
+    deadline: 'not set in the state law or rule we read; ask your local liquor board', valid: '4 years from issue; retrain for each new 4-year period',
+    sources: [
+      { title: 'Md. Code, Alcoholic Beverages and Cannabis 4-505', url: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gab&section=4-505&enactments=false' },
+      { title: 'COMAR 14.23.01.15 (3 hours, test, certificate)', url: 'https://regs.maryland.gov/us/md/exec/comar/14.23.01.15' },
+    ],
+    guide: '/certifications/maryland-alcohol-awareness/', rowChecked: 'Dec 14, 2026',
+  },
+  {
+    state: 'Michigan', program: 'MLCC-approved server training program', required: 'Required',
+    who: 'New on-premises licensees (and anyone taking over more than 50% of one) must have server-trained supervisors on every shift and during all hours they serve alcohol. We found no state rule that every server must train.',
+    deadline: 'Licensee shows proof within 180 days after the MLCC issues the license', valid: 'Up to 3 years from issue',
+    sources: [
+      { title: 'MLCC: Server Training Requirements (approved programs)', url: 'https://www.michigan.gov/lara/bureau-list/lcc/faq/server-training-requirements' },
+      { title: 'MCL 436.1906 (Michigan Legislature)', url: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-436-1906' },
+    ],
+    guide: '/certifications/michigan-server-training/', rowChecked: 'Dec 14, 2026',
+  },
+  {
     state: 'Oklahoma', program: 'ABLE alcohol beverage employee license plus approved server training', required: 'Required',
     who: 'Employees who sell, serve or mix alcohol at ABLE-licensed businesses. That includes bars, restaurants, liquor stores, and grocery and convenience stores. Managers at mixed-drink bars, public events and bottle clubs need one too. Minimum age 18 (16 at grocery and convenience stores; 21 to sell spirits). The license costs $30 + $3.50.',
     deadline: 'Upload the training certificate within 14 days after the license is issued', valid: '2 years (employee license)',
@@ -156,7 +176,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
       <h1>Do you need alcohol server training?</h1>
-      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oklahoma, Oregon, Pennsylvania, Tennessee, Utah and Washington. In Colorado, Florida and Texas it is voluntary. Rows checked {checkedRange}.</p>
+      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oklahoma, Oregon, Pennsylvania, Tennessee, Utah and Washington. Maryland (the license holder or a designated employee) and Michigan (on-duty supervisors) require it, but not for every server. In Colorado, Florida and Texas it is voluntary. Rows checked {checkedRange}.</p>
     </div>
   </div>
   <section class="band band-white" aria-labelledby="alc-h">
