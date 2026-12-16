@@ -9,6 +9,16 @@ type Row = { state: string; program: string; required: 'Required' | 'Voluntary';
 const baseChecked = new Date('2026-12-05T12:00:00Z'); // rows without their own rowChecked date were read on this day
 const rows: Row[] = [
   {
+    state: 'Arizona', program: 'Title 4 liquor law training (Basic and Management certificates)', required: 'Required',
+    who: 'Liquor license owners, agents and managers active in day-to-day operations need a Basic and a Management certificate. Arizona law does not require every employee to hold Basic training, though the director may require it.',
+    deadline: 'Management (after Basic) before the license is issued or a management agreement is approved', valid: '3 years from the completion date',
+    sources: [
+      { title: 'Arizona DLLC: Title 4 Training', url: 'https://liquor.az.gov/title-4-training' },
+      { title: 'A.R.S. 4-112(G)(2) (Arizona Legislature)', url: 'https://www.azleg.gov/ars/4/00112.htm' },
+    ],
+    guide: '/certifications/arizona-title-4-training/', rowChecked: 'Dec 15, 2026',
+  },
+  {
     state: 'California', program: 'Responsible Beverage Service (RBS) certification', required: 'Required',
     who: 'On-premises alcohol servers and their managers (bars, restaurants, tasting rooms, clubs, stadiums, hotels, caterers and more). Register in the RBS Portal, train with an approved provider, then pass the ABC exam within 30 days of training.',
     deadline: 'Within 60 days of your first day of work', valid: '3 years',
@@ -75,6 +85,16 @@ const rows: Row[] = [
       { title: 'MCL 436.1906 (Michigan Legislature)', url: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-436-1906' },
     ],
     guide: '/certifications/michigan-server-training/', rowChecked: 'Dec 14, 2026',
+  },
+  {
+    state: 'Nevada', program: 'Alcohol awareness card (alcohol education card) from a CPE-certified program', required: 'Required',
+    who: 'Anyone hired to sell or serve alcohol, or to work security, at a covered business in a county of 100,000+ people or in a smaller place that opted in. Course price capped at $40; online courses allowed, test proctored in person.',
+    deadline: 'Within 30 days after hire', valid: '4 years from issue; cards are non-renewable, so retake a certified course',
+    sources: [
+      { title: 'NRS 369.600 to 369.635 (Nevada Legislature)', url: 'https://www.leg.state.nv.us/NRS/NRS-369.html' },
+      { title: 'Nevada CPE: Approved Alcohol Beverage Training Providers', url: 'https://www.cpe.nv.gov/siteassets/content/home/alcohol-awareness-approved-providers-02-2026.pdf' },
+    ],
+    guide: '/certifications/nevada-alcohol-awareness-card/', rowChecked: 'Dec 15, 2026',
   },
   {
     state: 'Oklahoma', program: 'ABLE alcohol beverage employee license plus approved server training', required: 'Required',
@@ -176,7 +196,7 @@ const jsonLd = [
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Alcohol server training' }]} />
       <h1>Do you need alcohol server training?</h1>
-      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oklahoma, Oregon, Pennsylvania, Tennessee, Utah and Washington. Maryland (the license holder or a designated employee) and Michigan (on-duty supervisors) require it, but not for every server. In Colorado, Florida and Texas it is voluntary. Rows checked {checkedRange}.</p>
+      <p class="meta">This is a separate credential from a food handler card. Required in California, Illinois, Louisiana, Oklahoma, Oregon, Pennsylvania, Tennessee, Utah and Washington. Nevada requires it in counties of 100,000+ and places that opt in. Arizona, Maryland and Michigan require it for owners, managers or supervisors, but not for every server. In Colorado, Florida and Texas it is voluntary. Rows checked {checkedRange}.</p>
     </div>
   </div>
   <section class="band band-white" aria-labelledby="alc-h">
