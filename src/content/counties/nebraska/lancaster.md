@@ -2,14 +2,14 @@
 name: Lancaster County
 state: nebraska
 cities: [Lincoln, Waverly, Hickman, Bennet, Firth, Malcolm, Raymond, Roca, Sprague]
-checked: 2026-12-05
-title: "Lincoln, NE Food Handler Permit: $20, Valid 2 Years"
-description: "Lincoln-Lancaster County food handler permit: every food establishment employee needs one, $20 online, valid 2 years, three levels. From LLCHD."
-h1: "Lincoln and Lancaster County food handler permit"
+checked: 2026-12-16
+title: "Lincoln NE Food Handlers Permit (Lancaster County): $20"
+description: "Lancaster County food handlers permit for Lincoln, NE: every food establishment employee needs one, $20 online through FBST Nebraska, valid 2 years."
+h1: "Lincoln and Lancaster County food handlers permit: cost, levels and how to get one"
 answer:
-  question: Do I need a food handler permit in Lincoln, Nebraska?
+  question: Do I need a food handlers permit in Lincoln or Lancaster County, Nebraska?
   verdict: "yes"
-  headline: Yes. Every employee of an LLCHD-permitted food establishment needs an LLCHD food handler or manager permit.
+  headline: "Yes. Every employee of an LLCHD-permitted food establishment needs an LLCHD food handler or manager permit: $20 online through FBST Nebraska, valid 2 years."
   facts:
     - label: Deadline
       value: Within 30 days of employment (LLCHD enforcement sheet)
@@ -36,6 +36,10 @@ faqs:
     a: Serve/Clean if you do not prepare or cook potentially hazardous food. Prep/Cook if you do. Restricted/Shift Manager if you act as person in charge where no Food Protection Manager is present.
   - q: How long is a Lincoln food handler permit valid?
     a: All LLCHD food handler permits are valid for 2 years.
+  - q: How do I get a food handlers permit in Lincoln online?
+    a: "Register on FBST Nebraska with your own email address, log in, click Food Handler, then Dashboard, finish the units for your permit level and pay $20 by Visa, MasterCard or Discover. You can print or reprint the permit from the dashboard."
+  - q: Do bartenders and servers in Lincoln also need an alcohol permit?
+    a: "Yes, if you sell or serve alcohol in the City of Lincoln or within its three-mile limit. You need the free State Alcohol (RBST) training and certificate from the Nebraska Liquor Control Commission, valid 3 years, and a City of Lincoln Alcohol (LNK) permit. Both are on FBST Nebraska."
 sources:
   - title: "Lincoln-Lancaster County Health Department: Food Safety"
     url: https://www.lincoln.ne.gov/City/Departments/Health-Department/Environmental/Food-Safety
@@ -63,9 +67,17 @@ Sources: [LLCHD flyer][flyer], [enforcement sheet][enf]. Each food handler permi
 
 Register at FBST Nebraska through the [LLCHD food safety page][llchd], pick "Food Handler," then "Dashboard." You need your own email address. Pay $20 by Visa, MasterCard or Discover. Print or reprint your permit free from the dashboard ([flyer][flyer]).
 
+## Alcohol servers in Lincoln
+
+If you sell or serve alcohol in the City of Lincoln or within its three-mile limit, you need two more things, both on FBST Nebraska ([LLCHD flyer][flyer]):
+
+- **State Alcohol training (RBST)** and its certificate, from the Nebraska Liquor Control Commission. Free, valid 3 years. Outside Lincoln it is "encouraged and strongly recommended."
+- **City Alcohol training** and a City of Lincoln Alcohol (LNK) permit.
+
 ## What we could not verify
 
 - Whether the 30-day deadline from the 2009 enforcement sheet is still current. Ask LLCHD Food Safety at 402-441-6280.
+- The cost of the City of Lincoln Alcohol (LNK) permit. The flyer does not list it.
 
 [llchd]: https://www.lincoln.ne.gov/City/Departments/Health-Department/Environmental/Food-Safety
 [flyer]: https://www.lincoln.ne.gov/files/sharedassets/public/v/4/health-dept/environmental/food-safety/rbst_flyer.pdf
