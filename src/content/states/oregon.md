@@ -97,7 +97,7 @@ Tested in person? Contact the local environmental health office where you took t
 
 ## What we could not verify
 
-- How long the course and exam take, and the passing score. The program rules (OAR 333-175) set them, and the Oregon Secretary of State rules site blocked our request tonight.
+- How long the course and exam take, and the passing score. The program rules (OAR 333-175) set them, and the Oregon Secretary of State rules site was not reachable during our review.
 - Whether every provider on the list charges exactly $10. The law caps the fee at $10; we did not check each provider's checkout.
 
 [oha]: https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/FOODSAFETY/Pages/cert.aspx

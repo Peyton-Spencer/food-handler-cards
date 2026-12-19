@@ -103,7 +103,7 @@ The alcohol license does not cover food safety. If you also handle food, see the
 
 - How long the approved training courses take, and whether they have a test. ABLE's pages do not say; each program sets its own.
 - Training prices. Ask the program.
-- The ABLE administrative rules (OAC Title 45) on training content. We did not read the rule text tonight.
+- The ABLE administrative rules (OAC Title 45) on training content. We did not read the rule text during our review.
 - How long ABLE takes to issue a license after you apply.
 
 [able]: https://oklahoma.gov/able-commission/licensing/employee-license-and-server-training.html

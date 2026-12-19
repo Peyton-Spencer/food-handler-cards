@@ -87,7 +87,7 @@ Employees who do not handle food or clean dishes and utensils do not need a card
 
 ## What we could not verify
 
-- **Statewide reciprocity for Anchorage cards:** The Alaska DEC food worker card page (`dec.alaska.gov`) blocked automated access during our Dec 17, 2026 check. [18 AAC 31.330(a)][aac] calls for a card "issued by the department." We could not confirm from a live DEC page tonight whether DEC accepts an Anchorage card outside Anchorage.
+- **Statewide reciprocity for Anchorage cards:** The Alaska DEC food worker card page (`dec.alaska.gov`) was not reachable during our Dec 17, 2026 check. [18 AAC 31.330(a)][aac] calls for a card "issued by the department." We could not confirm from a live DEC page whether DEC accepts an Anchorage card outside Anchorage.
 - **Other approved programs in Anchorage:** [AMC § 16.60.280(B)(2)][amc] allows other programs approved by the department. Neither the code nor the Health Department pages we read name any specific third-party or outside programs.
 - **Test details and in-person fee:** The official pages we read do not state the course length, question count, passing score, or languages. They also do not say if the in-person test costs more than the $10 exam fee in the code.
 

@@ -90,7 +90,7 @@ A server permit does not cover food safety. See the Tennessee row on our [states
 
 ## What we could not verify
 
-- The statute text (T.C.A. Title 57, Chapter 3, Part 7). We did not read the official code text tonight, so this page relies on TABC's own pages.
+- The statute text (T.C.A. Title 57, Chapter 3, Part 7). We did not read the official code text during our review, so this page relies on TABC's own pages.
 - Whether the course has a test, and its passing score.
 - How long TABC takes to issue a permit after you apply.
 - Course prices. Ask the program.

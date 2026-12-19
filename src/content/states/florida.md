@@ -103,7 +103,7 @@ Every DBPR-licensed establishment needs at least one certified food protection m
 
 ## What we could not verify
 
-- The division's current list of approved training programs. The DBPR food service employee training page (myfloridalicense.com) refused our requests tonight, so we name no providers. Ask the Division of Hotels and Restaurants, 850.487.1395, or check that page in a browser.
+- The division's current list of approved training programs. The DBPR food service employee training page (myfloridalicense.com) was not reachable during our review, so we name no providers. Ask the Division of Hotels and Restaurants, 850.487.1395, or check that page in a browser.
 - Prices. The statute lets the division set a per employee fee by rule for its contracted provider; we did not find the amount in the rule we read, and we did not check any provider price.
 - How long a course takes. Neither the statute nor the rule sets a length.
 - Whether a card from another state's program counts in Florida. The sources we read do not say; only programs the division approved count.

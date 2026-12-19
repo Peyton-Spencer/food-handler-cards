@@ -62,14 +62,23 @@ const covered: [string, Place['kind'], string, string, string, string[]?][] = [
   ['Bernalillo County', 'County', 'new-mexico', 'albuquerque-and-bernalillo-county', 'Albuquerque and Bernalillo County rules'],
   ['Salt Lake County', 'County', 'utah', 'salt-lake-county', 'county notes'],
   ['Salt Lake City', 'City', 'utah', 'salt-lake-county', 'Salt Lake County notes'],
+  ['Boston', 'City', 'massachusetts', 'the-rule', 'no state card'],
+  ['Columbus', 'City', 'ohio', 'no-card-for-every-worker', 'no state card'],
+  ['Cleveland', 'City', 'ohio', 'no-card-for-every-worker', 'no state card'],
+  ['Cincinnati', 'City', 'ohio', 'no-card-for-every-worker', 'no state card'],
 ];
 for (const [label, kind, stateId, anchor, note, alt] of covered) {
   if (byId[stateId]?.data.page) places.push(section(label, kind, stateId, anchor, note, alt));
 }
-// Kansas City is a city, not a county: keep the City entry only.
+// Cities that are also unified jurisdictions (Kansas City, Municipality of Anchorage): keep the City entry only.
 for (let i = places.length - 1; i >= 0; i--) {
   const p = places[i];
-  if (p.kind === 'County' && places.some((o) => o !== p && o.kind === 'City' && o.label === p.label && o.href === p.href)) places.splice(i, 1);
+  if (p.kind !== 'County') continue;
+  const city = places.find((o) => o !== p && o.kind === 'City' && o.href === p.href && (o.label === p.label || p.label === `Municipality of ${o.label}`));
+  if (city) {
+    if (p.label !== city.label) city.alt = [...(city.alt ?? []), p.label];
+    places.splice(i, 1);
+  }
 }
 const dcEntry = states.find((s) => s.data.abbr === 'DC');
 if (dcEntry) {
