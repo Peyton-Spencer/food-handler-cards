@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE_NAME, SITE_URL, fmtDate, isoDate } from '../../lib/site';
 
-type Row = { state: string; program: string; required: 'Required' | 'Voluntary'; who: string; deadline: string; valid: string; sources: { title: string; url: string }[]; guide?: string; rowChecked?: string };
+type Row = { state: string; program: string; required: 'Required' | 'Voluntary' | 'Local'; who: string; deadline: string; valid: string; sources: { title: string; url: string }[]; guide?: string; rowChecked?: string };
 const baseChecked = new Date('2026-12-05T12:00:00Z'); // rows without their own rowChecked date were read on this day
 const rows: Row[] = [
   {
@@ -45,6 +45,15 @@ const rows: Row[] = [
       { title: 'Fla. Stat. 561.706 (license protection)', url: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0561/Sections/0561.706.html' },
     ],
     guide: '/certifications/florida-responsible-vendor/', rowChecked: 'Dec 12, 2026',
+  },
+  {
+    state: 'Georgia', program: "Local server permits (city and county), such as Savannah Server Training Permit and Macon-Bibb Alcohol Handler's License", required: 'Local',
+    who: 'Depends on the city or county. The Georgia Department of Revenue tells people to contact their local municipality for server permits. Savannah, Macon-Bibb County, Douglas County, Gainesville, Sandy Springs and Milton each run their own server permit.',
+    deadline: 'Set locally: Savannah 7 days of hire, Macon-Bibb 10 days, Milton 30 days of employment', valid: 'Set locally: Savannah 5 years, Milton 2 years, Sandy Springs 1 year, Douglas County 12 months, Macon-Bibb until December 31',
+    sources: [
+      { title: 'Georgia DOR: Alcoholic Beverage Delivery Training Curriculum', url: 'https://dor.georgia.gov/alcoholic-beverage-delivery-training-curriculum' },
+    ],
+    guide: '/certifications/georgia-alcohol-server-permit/', rowChecked: 'Dec 19, 2026',
   },
   {
     state: 'Illinois', program: 'BASSET (Beverage Alcohol Sellers and Servers Education and Training)', required: 'Required',
@@ -209,7 +218,7 @@ const jsonLd = [
           <tbody>
             {rows.map((r) => (
               <tr id={`alc-${r.state.toLowerCase()}`}>
-                <th scope="row"><span class="st-name">{r.state}</span><span class={`chip ${r.required === 'Required' ? 's-required' : 's-not-required'}`}>{r.required}</span><span class="row-counties">{r.program}</span>{r.guide && <span class="row-counties"><a href={r.guide}>Full guide</a></span>}</th>
+                <th scope="row"><span class="st-name">{r.state}</span><span class={`chip ${r.required === 'Required' ? 's-required' : r.required === 'Local' ? 's-varies' : 's-not-required'}`}>{r.required}</span><span class="row-counties">{r.program}</span>{r.guide && <span class="row-counties"><a href={r.guide}>Full guide</a></span>}</th>
                 <td data-label="Who needs it">{r.who}</td>
                 <td data-label="Deadline">{r.deadline}</td>
                 <td data-label="Valid for">{r.valid}</td>

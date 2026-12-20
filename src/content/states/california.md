@@ -8,16 +8,16 @@ validFor: 3 years
 tableSources:
   - title: Health & Safety Code 113948
     url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113948
-checked: 2026-12-05
+checked: 2026-12-19
 page: true
 fips: "06"
 localNote:
   title: Check your county first
   text: 'Riverside, San Diego and San Bernardino counties run their own food handler programs, and the state card below does <strong>not</strong> count there. Work in one of them and you need that county''s card, with its own deadline, price and validity. Everywhere else in California, including Los Angeles County, the state rules on this page apply.'
 related: [oregon, washington, new-mexico]
-title: "California Food Handler Card: Rules, Cost, County Exceptions"
-description: "California food handler card: 30 days to get it, valid 3 years, employer pays. San Diego, San Bernardino and Riverside counties use their own cards."
-h1: "California food handler card: who needs it, what counts, what it costs"
+title: "California Food Handlers Card: 30 Days, Cost, County Rules"
+description: "California food handlers card: 30 days to get it, valid 3 years, employer pays. San Diego, San Bernardino and Riverside counties use their own cards."
+h1: "California food handlers card: who needs it, what counts, what it costs"
 answer:
   question: Do I need a food handler card in California?
   verdict: "yes"
