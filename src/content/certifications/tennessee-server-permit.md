@@ -3,14 +3,14 @@ name: Tennessee TABC server permit (on-premise permit)
 shortName: Tennessee server permit
 kind: alcohol-server
 states: [tennessee]
-checked: 2026-12-13
-title: "Tennessee Server Permit (TABC): 61 Days, $20, 2 Years"
-description: "Tennessee server permit: needed to serve alcohol where liquor-by-the-drink is sold. 61-day grace period for new servers, $20 fee, valid 2 years."
-h1: "Tennessee server permit (TABC): who needs one, deadline, cost"
+checked: 2026-12-20
+title: "Tennessee Server Permit (ABC Card): 61 Days, $20, 2 Years"
+description: "Tennessee ABC server permit: needed to serve alcohol where liquor-by-the-drink is sold. 61-day grace period for new servers, $20 fee, valid 2 years."
+h1: "Tennessee ABC server permit: who needs one, deadline, cost"
 answer:
   question: Do I need a server permit to serve alcohol in Tennessee?
   verdict: "yes"
-  headline: Yes, if you serve liquor, wine or high gravity beer at a business with an on-premise consumption license (liquor by the drink). New servers get a one-time 61-day grace period from their original hire date.
+  headline: Yes, if you serve liquor, wine or high gravity beer at a business with an on-premise consumption license (liquor by the drink). The Tennessee Alcoholic Beverage Commission (TABC) issues this server permit, which its own FAQ also calls an "ABC server permit." New servers get a one-time 61-day grace period from their original hire date.
   facts:
     - label: Deadline
       value: Within 61 days of your original hire date (one time only; does not restart when you change employers)
@@ -42,6 +42,8 @@ faqs:
     a: No. It is a one-time grace period from your original hire date. TABC also says someone who let an earlier permit expire does not get the grace period again.
   - q: How old can my training be when I apply?
     a: You must have completed the TABC-certified course within 1 year before the date you apply for the permit.
+  - q: Will TABC mail my server permit?
+    a: No. TABC says applicants print their own server permits from their RLPS account once the permit is approved.
 sources:
   - title: "Tennessee Alcoholic Beverage Commission: Server Permit (On-Premise Permit)"
     url: https://www.tn.gov/abc/permitting/server.html
@@ -70,7 +72,9 @@ TABC's FAQ lists some exceptions. People serving at a licensed special occasion 
 
 TABC says that finishing the course is not the same as holding a server permit ([TABC: Server Permit][server]).
 
-You must be at least 18, or at least 21 if the place allows smoking ([TABC: Server Permit][server]; [TABC FAQ][faq]). TABC lists criminal-history restrictions on its server permit page ([TABC: Server Permit][server]).
+You must be at least 18, or at least 21 if the place allows smoking ([TABC: Server Permit][server]; [TABC FAQ][faq]).
+
+TABC does not mail the permit. TABC says applicants print their own server permits from their RLPS account after approval ([TABC FAQ][faq]). Servers must have a copy of the permit on them while working, and an electronic copy counts if it is easy to get to ([TABC FAQ][faq]). TABC lists criminal-history restrictions on its server permit page ([TABC: Server Permit][server]).
 
 ## What it costs
 
