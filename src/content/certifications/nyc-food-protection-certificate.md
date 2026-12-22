@@ -30,7 +30,7 @@ answer:
   points:
     - 'NYC Health Code 81.15(a): anyone who manages or supervises a food service establishment needs a certificate from the Department. The same applies to non-retail food processing establishments. They get it after a food protection course and a Department exam (<a href="https://www.nyc.gov/assets/doh/downloads/pdf/about/healthcode/health-code-article81.pdf" rel="noopener">NYC Health Code Article 81</a>).'
     - 'The online course is free, but the final exam is in person and costs $24 (<a href="https://www.nyc.gov/site/doh/business/health-academy/food-protection-online-free.page" rel="noopener">NYC Health</a>).'
-    - 'New York State has no food handler card for every worker. See the <a href="/states/#st-new-york">New York row</a> in the states table.'
+    - 'New York State has no food handler card for every worker. See the <a href="/states/new-york/">New York food handler guide</a> for statewide and Long Island rules.'
 faqs:
   - q: "Does every food worker in NYC need a Food Protection Certificate?"
     a: "No. The Health Code requires it of people charged with managing or supervising a food service establishment or non-retail food processing establishment. A certificate holder must be on the premises supervising food preparation during all hours of operation."
