@@ -69,6 +69,8 @@ const covered: [string, Place['kind'], string, string, string, string[]?][] = [
   ['New York City', 'City', 'new-york', 'new-york-city', 'NYC supervisor certificate', ['NYC', 'Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island']],
   ['Suffolk County', 'County', 'new-york', 'suffolk-county', 'county manager rule'],
   ['Nassau County', 'County', 'new-york', 'nassau-county', 'county manager rule'],
+  ['Norfolk', 'City', 'virginia', 'local-rules-norfolk-and-fairfax-county', 'local Food Handler Class ($15)'],
+  ['Fairfax County', 'County', 'virginia', 'local-rules-norfolk-and-fairfax-county', 'county manager rule'],
 ];
 for (const [label, kind, stateId, anchor, note, alt] of covered) {
   if (byId[stateId]?.data.page) places.push(section(label, kind, stateId, anchor, note, alt));
