@@ -2,14 +2,14 @@
 name: San Diego County
 state: california
 cities: [San Diego, Chula Vista, Oceanside, Escondido, Carlsbad, El Cajon, Vista, San Marcos, Encinitas, National City, La Mesa, Santee]
-checked: 2026-12-05
-title: "San Diego County Food Handler Card: What Counts, Cost"
-description: "San Diego County runs its own food handler program: which cards count, the county's provider list with ANSI IDs, renewal and the $2 county packet."
-h1: "San Diego County food handler card"
+checked: 2026-12-24
+title: "San Diego Food Handlers Card: County Rules, Cost, Renewal"
+description: "San Diego food handlers card: the county accepts a card from an authorized school or its own test. Cards last 3 years. Renewal is a 3-hour course and test."
+h1: "San Diego food handlers card: county rules, cost and renewal"
 answer:
-  question: Do I need a food handler card in San Diego County?
+  question: Do I need a San Diego food handlers card?
   verdict: "yes"
-  headline: Yes, but it has to be one San Diego County accepts. Not every California-approved course counts here.
+  headline: "Yes. A San Diego food handlers card must be one the county accepts: a card from a county-authorized school, or the county food handler test. The card lasts 3 years. Not every California course counts here."
   facts:
     - label: What counts
       value: A card from a county-authorized school, or the county food handler test given by a certified food safety manager
@@ -38,6 +38,10 @@ faqs:
     a: San Diego County Code section 61.114(a) says an employer may employ a food handler who, for the first ten days of employment, has not passed the food handler test. After that you need a county-accepted card or a passing county test.
   - q: How much is the San Diego County food handler packet?
     a: The county training packet is $2.00 at the county office. Each county-authorized school sets its own fee.
+  - q: How do I renew a San Diego food handlers card?
+    a: "A San Diego food handler card lasts 3 years. To renew it, complete a 3-hour training course and pass a test from an approved food handler training school. The county no longer processes renewals at its offices."
+  - q: Can I take a San Diego food handlers card course online?
+    a: "Yes, if the online school is on the county's authorized list. The county schools list marks schools approved to provide online training and testing. It also says food handler cards issued outside San Diego County are not accepted."
 sources:
   - title: "County of San Diego: Food Handler Program"
     url: https://www.sandiegocounty.gov/content/sdc/deh/fhd/food/foodhandler.html
@@ -88,6 +92,8 @@ The County of San Diego lists these providers with their ANSI IDs and websites o
 2. **Pick the format you need.** The county's [schools list PDF][list] marks which schools teach online and which offer Spanish or other languages.
 3. **Expect a 3-hour course and an 80% pass mark** at any approved school ([sec. 61.114(b)][code]).
 4. **Compare prices yourself.** Each school sets its own fee; we have not verified any school's price.
+
+The county revised its [authorized schools list][list] in September 2026. It says food handlers must have valid County of San Diego food handler cards. It also says the county does not accept food handler cards issued outside San Diego County. The list marks schools approved to provide online training and testing. The county no longer processes renewals at its offices.
 
 ## Cost and renewal
 
