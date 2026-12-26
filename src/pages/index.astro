@@ -71,6 +71,14 @@ const covered: [string, Place['kind'], string, string, string, string[]?][] = [
   ['Nassau County', 'County', 'new-york', 'nassau-county', 'county manager rule'],
   ['Norfolk', 'City', 'virginia', 'local-rules-norfolk-and-fairfax-county', 'local Food Handler Class ($15)'],
   ['Fairfax County', 'County', 'virginia', 'local-rules-norfolk-and-fairfax-county', 'county manager rule'],
+  ['Minneapolis', 'City', 'minnesota', 'local-check-minneapolis', 'no local card; MDH CFPM only'],
+  ['Indianapolis', 'City', 'indiana', 'no-worker-food-handler-card', 'no restaurant card; home vendors need one'],
+  ['Marion County', 'County', 'indiana', 'no-worker-food-handler-card', 'no local card; state CFPM rule'],
+  ['Charlotte', 'City', 'north-carolina', 'local-county-check', 'Mecklenburg County checked; no local card'],
+  ['Mecklenburg County', 'County', 'north-carolina', 'local-county-check', 'no local card'],
+  ['Raleigh', 'City', 'north-carolina', 'local-county-check', 'Wake County checked; no local card'],
+  ['Wake County', 'County', 'north-carolina', 'local-county-check', 'no local card'],
+  ['Detroit', 'City', 'michigan', 'local-programs', 'no state or city card'],
 ];
 for (const [label, kind, stateId, anchor, note, alt] of covered) {
   if (byId[stateId]?.data.page) places.push(section(label, kind, stateId, anchor, note, alt));
