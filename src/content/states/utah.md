@@ -10,16 +10,16 @@ tableSources:
     url: https://le.utah.gov/xcode/Title26B/Chapter7/C26B-7-S413_2023050320230503.pdf
   - title: "Utah DHHS: Food Handler Training"
     url: https://epi.utah.gov/food-handler-training-providers/
-checked: 2026-12-05
+checked: 2026-12-26
 page: true
 related: [nevada, oregon, washington]
-title: "Utah Food Handler Permit: 14-Day Course, 30-Day Permit"
-description: "Utah food handler permit: pass an approved course within 14 days, get your local permit within 30 days, fee capped at $15, valid 3 years statewide."
-h1: "Utah food handler permit: deadlines, cost and approved courses"
+title: "Utah Food Handler Permit Online: How to Get It, $15 Cap"
+description: "How to get a Utah food handler permit: pass an approved course, online or in class, in 14 days; get the permit in 30. Fee capped at $15, valid 3 years."
+h1: "Utah food handler permit: how to get one online, deadlines and cost"
 answer:
   question: Do I need a food handler permit in Utah?
   verdict: "yes"
-  headline: Yes. Every food handler needs a state-approved course and a permit from a local health department.
+  headline: "Yes. To get a Utah food handler permit, pass a state-approved course, online or in a class, within 14 days of starting work, then get the permit from your local health department within 30 days."
   facts:
     - label: Deadline
       value: Pass an approved course within 14 days of starting work. Get the permit within 30 days.
@@ -41,6 +41,12 @@ answer:
     - 'Only courses on the state list count. Local health departments reject certificates from other providers (<a href="https://epi.utah.gov/wp-content/uploads/foodHandler_list.pdf" rel="noopener">Utah DHHS list</a>).'
     - 'The permit is valid in every Utah county for 3 years (<a href="https://le.utah.gov/xcode/Title26B/Chapter7/C26B-7-S413_2023050320230503.pdf" rel="noopener">26B-7-413(6)</a>).'
 faqs:
+  - q: How do I get my food handlers permit in Utah?
+    a: "Take a course from a provider on the Utah DHHS approved list, pass the exam, and get the provider's certificate. The local health department where you live issues the permit only after it receives that certificate, and the permit fee is capped at $15."
+  - q: Can I get a Utah food handler permit online?
+    a: "The course and exam can be online. Utah Code 26B-7-413(9) lets approved providers teach in a trainer-led class, on the Internet, or both. Utah DHHS lists approved online providers, and providers send your certificate to the local health department where you live."
+  - q: Is EasyFoodHandlers.com approved in Utah?
+    a: "Yes. EasyFoodHandlers.com is on the Utah DHHS approved food handler training provider list updated March 26, 2026. Check the current list before you pay, because local health departments accept training only from listed providers."
   - q: How long do I have to get a Utah food handler permit?
     a: You must finish an approved course within 14 days after you start food handler work, and get the permit within 30 days. Renew within 7 days after your old permit expires.
   - q: How much is a Utah food handler permit?
@@ -76,6 +82,10 @@ Utah law covers anyone who works with unpackaged food, food equipment or utensil
 2. **Permit, within 30 days.** Bring the course certificate to the local health department where you live and pay the permit fee. The state rule caps the fee at $15 and makes it uniform statewide ([R392-103][rule]). The course certificate works with any local health department for 30 days after it is issued ([26B-7-413(3)(c)][stat]).
 
 The permit is valid statewide for 3 years from the date of issue. Renew within 7 days after it expires ([26B-7-413(5)-(6)][stat]).
+
+## How to get your permit online
+
+Utah law lets approved providers teach the course in a trainer-led class, on the Internet, or both ([26B-7-413(9)][stat]). Take a course from an approved provider, pass the exam, and get the provider's certificate ([Utah DHHS][epi]). The local health department issues the permit only after it gets that certificate ([Utah DHHS][epi]). Approved providers send a copy of your certificate to the local health department where you live and follow its agreement on collecting the $15.00 permit fee ([Utah DHHS][epi]).
 
 ## Approved course providers
 
