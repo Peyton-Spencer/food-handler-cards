@@ -19,7 +19,7 @@ h1: "Tennessee food handler card: no state card, and the person in charge rule"
 answer:
   question: Do I need a food handlers card in Tennessee?
   verdict: "no"
-  headline: "No. Tennessee state rules have no food handler card for workers and no rule that every restaurant employ a certified manager. A person in charge must be on site and show food safety knowledge at inspection."
+  headline: "No. Tennessee state rules have no food handler card for workers and no rule that every food establishment employ a certified manager. A person in charge must be on site and show food safety knowledge at inspection."
   facts:
     - label: Deadline
       value: "No worker-card deadline. A person in charge must be present during all hours of operation."
