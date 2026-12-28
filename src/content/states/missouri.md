@@ -10,19 +10,19 @@ tableSources:
     url: https://health.mo.gov/business-professionals/food-safety/retail-food-safety/food-safety-training
   - title: "Kansas City Health Department: food handler card"
     url: https://kcmo.gov/city-hall/departments/health/need-a-food-handler-permit-card
-checked: 2026-12-05
+checked: 2026-12-27
 page: true
 related: [nebraska, oklahoma, nevada]
 localNote:
   title: Your city or county sets the rule
   text: 'Missouri has no state card. Kansas City, Clay County and other local health departments run their own programs. The Kansas City metro departments accept each other''s cards.'
-title: "Missouri Food Handler Card: Kansas City and County Rules"
-description: "Missouri has no statewide food handler card. Kansas City and Clay County require local cards, $20 to $25, valid 3 years. From official sources."
-h1: "Missouri food handler card: where you need one"
+title: "Missouri Food Handler Card: Clay County, Kansas City Rules"
+description: "Missouri has no statewide food handler card. Clay County and Kansas City health departments require local food handler cards, $20 to $25, valid 3 years."
+h1: "Missouri food handler card: Clay County, Kansas City and state rules"
 answer:
   question: Do I need a food handler card in Missouri?
   verdict: depends
-  headline: Not under state rules. Your city or county health department can require one, and Kansas City and Clay County do.
+  headline: "Not under state rules. Your city or county health department can require one. Clay County requires a card within 30 days of hire, and Kansas City requires one too."
   facts:
     - label: Deadline
       value: "Set locally. Clay County: within 30 days of hire"
@@ -47,6 +47,8 @@ faqs:
     a: Not statewide. Local health departments set their own rules. Kansas City and Clay County require cards.
   - q: Does Missouri require a certified food manager?
     a: Missouri DHSS says the current state Food Code does not require food managers to be certified. Local codes can. Kansas City accepts a certified manager on duty as one of two compliance options.
+  - q: How do I get a Clay County food handlers card?
+    a: "Take the $20 in-person class at Clay County Public Health Center (call to reserve) or the online course at StateFoodSafety.com. If you train online, bring your certificate to 800 Haines Drive, Liberty within 30 days and pass an eight-question post-test to get your photo ID card."
   - q: Is a Kansas City food handler card good in Clay County?
     a: Yes. Clay County accepts cards from Cass County, Independence, Jackson County, Kansas City and Platte County.
 sources:
@@ -70,7 +72,13 @@ Kansas City requires food handler training and a food handler card for anyone wh
 
 ## Clay County
 
-The Clay County Missouri Food Code requires a food handler card or food manager certificate for anyone who prepares, handles or serves food. Get it within 30 days of hire. Cards last 3 years. Take the $20 class (about 2 hours) or the online course, then pass an 8-question test at the health center in Liberty ([Clay County][clay]).
+The Clay County Missouri Food Code requires a food handler card or food manager certificate for anyone who works in food preparation, handling, dispensing or service. Get it within 30 days of hire. Cards last 3 years ([Clay County][clay]).
+
+To get the card ([Clay County][clay]):
+
+1. Take the $20 in-person class (cash only, about 2 hours; call 816-595-4350 to reserve) or the online course at StateFoodSafety.com.
+2. If you trained online, bring your certificate to 800 Haines Drive, Liberty, MO within 30 days. The online certificate is only valid for 30 days.
+3. Pass a short eight-question post-test there to get your photo ID card.
 
 ## Other areas
 
