@@ -8,7 +8,7 @@ const off = shapes.filter((s) => !highlight[s.name]);
 ---
 <figure class="countymap">
   <svg viewBox="0 0 400 460" role="group" aria-label={label}>
-    <g class="cm-off">{off.map((s) => <path d={s.d}><title>{s.name} County: state card</title></path>)}</g>
+    <g class="cm-off">{off.map((s) => <path d={s.d}><title>{s.name} County: state rules apply</title></path>)}</g>
     <g class="cm-on">
       {on.map((s) => (
         <a href={highlight[s.name]} aria-label={`${s.name} County: own county program`}>
