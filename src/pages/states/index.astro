@@ -78,7 +78,7 @@ const jsonLd = [
       </div>
       {dc && (
         <aside class="dc-foot" id={`st-${dc.id}`}>
-          <h3>District of Columbia</h3>
+          <h3>{dc.data.page ? <a href={`/states/${dc.id}/`}>District of Columbia</a> : 'District of Columbia'}</h3>
           <p>{dc.data.summary} Deadline: {dc.data.deadline}. {dc.data.tableSources.map((t, i) => <>{i > 0 && ' · '}<a href={t.url} rel="noopener">{t.title}</a></>)}. Checked {fmtDate(dc.data.checked)}.</p>
         </aside>
       )}

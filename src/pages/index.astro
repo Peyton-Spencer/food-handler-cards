@@ -79,6 +79,14 @@ const covered: [string, Place['kind'], string, string, string, string[]?][] = [
   ['Raleigh', 'City', 'north-carolina', 'local-county-check', 'Wake County checked; no local card'],
   ['Wake County', 'County', 'north-carolina', 'local-county-check', 'no local card'],
   ['Detroit', 'City', 'michigan', 'local-programs', 'no state or city card'],
+  ['Montgomery County', 'County', 'maryland', 'montgomery-county', 'county manager rule'],
+  ["Prince George's County", 'County', 'maryland', 'prince-georges-county', 'county manager rule', ['Prince Georges', 'Prince George']],
+  ['Baltimore County', 'County', 'maryland', 'baltimore-county', 'county manager rule'],
+  ['Baltimore', 'City', 'maryland', 'baltimore-city', 'Baltimore City manager rule', ['Baltimore City']],
+  ['Howard County', 'County', 'maryland', 'howard-county', 'county manager card'],
+  ['Cleveland County', 'County', 'oklahoma', 'cleveland-county', 'Norman and Moore card'],
+  ['Norman', 'City', 'oklahoma', 'cleveland-county', 'Cleveland County food handler card'],
+  ['Moore', 'City', 'oklahoma', 'cleveland-county', 'Cleveland County food handler card'],
 ];
 for (const [label, kind, stateId, anchor, note, alt] of covered) {
   if (byId[stateId]?.data.page) places.push(section(label, kind, stateId, anchor, note, alt));
@@ -95,7 +103,7 @@ for (let i = places.length - 1; i >= 0; i--) {
 }
 const dcEntry = states.find((s) => s.data.abbr === 'DC');
 if (dcEntry) {
-  places.push({ label: dcEntry.data.name, kind: 'State', sub: 'See the states list', href: `/states/#st-${dcEntry.id}`, guide: !!dcEntry.data.page, st: 'DC', stName: dcEntry.data.name, alt: ['DC', 'Washington DC', 'Washington D C'] });
+  places.push({ label: dcEntry.data.name, kind: 'State', sub: dcEntry.data.page ? 'Full guide' : 'See the states list', href: stateHref(dcEntry.data.name), guide: !!dcEntry.data.page, st: 'DC', stName: dcEntry.data.name, alt: ['DC', 'Washington DC', 'Washington D C'] });
 }
 // Common nicknames. Only for places already in the list.
 const ALIASES: Record<string, string[]> = { Philadelphia: ['Philly'], 'Los Angeles': ['LA'], 'New York': ['NYC', 'New York City'], 'Las Vegas': ['Vegas'], 'San Francisco': ['SF'] };

@@ -63,7 +63,7 @@ const related = [
         <CountyMap
           fips={entry.data.fips}
           label={`Map of ${entry.data.name} counties; highlighted counties run their own food handler program`}
-          highlight={Object.fromEntries(counties.map((c) => [c.data.name.replace(/ County$/, ''), `/states/${c.id}/`]))}
+          highlight={{ ...Object.fromEntries(counties.map((c) => [c.data.name.replace(/ County$/, ''), `/states/${c.id}/`])), ...(entry.id === 'oklahoma' ? { Cleveland: '/states/oklahoma/#cleveland-county' } : {}) }}
         />
       )}
     </section>
