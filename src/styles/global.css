@@ -300,18 +300,19 @@ td.nv { color: #6e4f08; font-style: italic; }
 .related-grid a:hover { border-color: var(--brand); }
 .rel-name { font-weight: 750; color: var(--brand-ink); }
 .rel-note { font-size: .9rem; color: var(--muted); line-height: 1.4; }
-.related-guides { margin-top: 2.4rem; background: var(--brand-deep); color: #dcebe4; border-radius: 20px; padding: 1.4rem; }
-.related-guides h2 { display: flex; align-items: center; gap: .5rem; color: #fff; margin: 0 0 1rem; font-size: 1.6rem; }
-.related-guides h2 .icon { color: var(--accent); }
-.related-guides ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-.related-guides li { margin: 0; }
-.related-guides a { display: flex; gap: .7rem; align-items: flex-start; height: 100%; padding: .85rem; border-radius: 14px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .14); text-decoration: none; color: #e7f2ed; }
-.related-guides a:hover { background: rgb(255 255 255 / .13); border-color: var(--accent); color: #fff; }
-.rg-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: var(--brand-deep); }
-.rg-text { display: flex; flex-direction: column; gap: .1rem; }
-.rg-kind { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
-.rg-name { font-weight: 800; font-size: 1.05rem; }
-.rg-note { font-size: .9rem; color: #c3dacf; line-height: 1.4; }
+.related-guides { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink); }
+.related-guides h2 { color: var(--ink); margin: 0 0 .7rem; font-size: 1.4rem; }
+.related-guides ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .related-guides ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.related-guides li { margin: 0; min-width: 0; }
+.related-guides ul a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; height: 100%; padding: .5rem .75rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.related-guides ul a:hover { background: var(--brand-soft); border-color: var(--brand); }
+.related-guides ul a:hover .rg-name { text-decoration: underline; }
+.rg-name { font-weight: 700; font-size: .98rem; line-height: 1.3; color: var(--brand-ink); }
+.rg-note { display: block; font-size: .875rem; color: var(--muted); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.related-guides .rg-all { margin: .35rem 0 0; padding: 0; }
+.related-guides .rg-all a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--brand-ink); font-weight: 700; text-decoration: none; }
+.rg-all-label { text-decoration: underline; }
 
 /* footer */
 .site-footer { margin-top: 0; background: #e9e4d6; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .95rem; }

@@ -6,8 +6,7 @@ import Faq from '../components/Faq.astro';
 import Sources from '../components/Sources.astro';
 import AffiliateProviders from '../components/AffiliateProviders.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
-import Icon from '../components/Icon.astro';
-import { allGuides } from '../lib/guides';
+import { relatedGuides } from '../lib/guides';
 import { SITE_URL, fmtDate, isoDate, plain } from '../lib/site';
 
 interface Props {
@@ -23,10 +22,14 @@ interface Props {
 const { path, data, crumbs, headings, related = [], kicker, state } = Astro.props;
 const url = new URL(path, SITE_URL).href;
 const toc = headings.filter((h) => h.depth === 2);
-const guides = (await allGuides())
-  .filter((g) => g.href !== path)
-  .sort((a, b) => Number(b.state === state) - Number(a.state === state));
-const ICON = { 'State guide': 'building', 'County guide': 'pin', Certification: 'card' } as const;
+const guides = await relatedGuides(path, state);
+const shorten = (text: string, max = 110) => {
+  const t = plain(text);
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return (space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, '') + '…';
+};
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -97,17 +100,18 @@ if (data.faqs?.length) {
       {related.map((r) => <RelatedLinks title={r.title} links={r.links} />)}
       {guides.length > 0 && (
         <section class="related-guides" aria-labelledby="rg-h">
-          <h2 id="rg-h"><Icon name="book" size={26} />Related guides</h2>
+          <h2 id="rg-h">Related guides</h2>
           <ul>
             {guides.map((g) => (
               <li>
                 <a href={g.href}>
-                  <span class="rg-ico"><Icon name={ICON[g.kind]} size={20} /></span>
-                  <span class="rg-text"><span class="rg-kind">{g.kind}</span><span class="rg-name">{g.name}</span>{g.note && <span class="rg-note">{g.note}</span>}</span>
+                  <span class="rg-name">{g.name}</span>{' '}
+                  {g.note && <span class="rg-note" title={plain(g.note)}>{shorten(g.note)}</span>}
                 </a>
               </li>
             ))}
           </ul>
+          <p class="rg-all"><a href="/states/"><span class="rg-all-label">See all states</span> <span aria-hidden="true">→</span></a></p>
         </section>
       )}
     </div>
@@ -127,7 +131,7 @@ if (data.faqs?.length) {
         {guides.length > 0 && (
           <div class="toc-guides">
             <p class="toc-h">Related guides</p>
-            <ul>{guides.slice(0, 6).map((g) => <li><a href={g.href}>{g.name}</a></li>)}</ul>
+            <ul>{guides.map((g) => <li><a href={g.href}>{g.name}</a></li>)}</ul>
           </div>
         )}
       </div>
