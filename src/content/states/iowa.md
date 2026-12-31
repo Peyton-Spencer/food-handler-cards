@@ -119,8 +119,6 @@ Temporary food establishment and farmers market workers, including volunteers, s
 
 ## Local inspections and business licenses
 
-Temporary food establishments and farmers markets still have rules for workers, including volunteers. Workers keep their hands and clothes clean and work under a person in charge ([481 IAC 31.5(1)][rule]). They stay off work with open cuts, sores or communicable diseases. Each worker signs a logbook, which the person in charge keeps for 30 days ([same section][rule]).
-
 Local governments may not regulate, license or inspect food establishments except as [Iowa Code §137F.3][code] provides. A local government can agree with the director to enforce the state chapter in its area.
 
 The food license in Iowa Code chapter 137F belongs to the business. The business needs this license from the department or a local authority before it operates. The license expires one year after issue ([Iowa Code §137F.4][code]). For a food service establishment such as a restaurant, DIAL lists an annual fee of $150 to $400 based on gross sales ([DIAL food service establishments][fse]).
